@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>問 AI</title>
+<style>
+body{margin:0;padding:24px 18px;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang TC",sans-serif;color:#222;background:#fff}
+h1{font-size:17px;margin:0 0 10px}
+#q{border:1px solid #d5d9e0;border-radius:10px;padding:12px;margin:0 0 14px;word-break:break-word;-webkit-user-select:all;user-select:all}
+.b{display:block;width:100%;box-sizing:border-box;text-align:center;font:inherit;font-weight:600;border-radius:10px;padding:12px;margin:0 0 10px;border:1px solid #2f6fdd;background:#2f6fdd;color:#fff;text-decoration:none}
+.b.o{background:transparent;color:#2f6fdd}
+p{font-size:13px;color:#777;margin:10px 0 0}
+@media (prefers-color-scheme:dark){body{background:#111;color:#ddd}#q{border-color:#333}p{color:#999}}
+</style>
+</head>
+<body>
+<!-- 問AI 中繼頁：scan.html／index.html 的 🔍AI 先連到這裡，再由程式轉去 Google AI 模式。
+     直接點 google.com 連結時，iPhone 會把連結交給 Google App，而 App 會丟掉問題（2026/11/30）；
+     由程式轉址不會觸發 App 接手，所以留在 Safari、問題會帶到。只接受 q 文字，網址固定是 Google。 -->
+<h1>🔍 問 Google AI</h1>
+<div id="q">…</div>
+<button class="b" id="cp" type="button">📋 複製問題</button>
+<a class="b o" id="go" href="https://www.google.com/search?udm=50&hl=zh-TW">再開一次 Google AI ›</a>
+<p>正常會自動跳到 Google AI 並帶入問題。如果跳到 Google App 而且沒有問題：回到這頁按「複製問題」，再到 App 貼上。</p>
+<script>
+(function(){
+  var q=(new URLSearchParams(location.search).get('q')||'').replace(/\s+/g,' ').trim().slice(0,300);
+  var u='https://www.google.com/search?udm=50&hl=zh-TW'+(q?'&q='+encodeURIComponent(q):'');
+  document.getElementById('q').textContent=q||'（沒有帶到問題）';
+  document.getElementById('go').href=u;
+  var cp=document.getElementById('cp');
+  cp.onclick=function(){
+    var ok=function(){cp.textContent='✓ 已複製'},ng=function(){cp.textContent='複製失敗，請長按上面文字'};
+    try{navigator.clipboard.writeText(q).then(ok,ng)}catch(e){ng()}
+  };
+  if(q&&!/[?&]stay=1/.test(location.search))location.replace(u);
+})();
+</script>
+</body>
+</html>
