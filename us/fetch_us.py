@@ -70,6 +70,16 @@ CN = {
     "ACN": "埃森哲", "IBM": "IBM", "CSCO": "思科", "DELL": "戴爾", "HPQ": "惠普", "COHU": "Cohu", "NVT": "nVent",
     "VICR": "Vicor", "RMBS": "Rambus", "SYNA": "新突思 Synaptics", "HUBB": "哈伯", "PWR": "廣達服務 Quanta",
     "ROK": "羅克韋爾", "ISRG": "直覺手術", "LMT": "洛克希德馬丁", "RTX": "雷神 RTX", "AVAV": "AeroVironment", "KTOS": "克拉托斯",
+    # 2026-11-30 那斯達克 100 補檔（67 檔）
+    "AAPL": "蘋果", "TSLA": "特斯拉", "WMT": "沃爾瑪", "GOOG": "字母 Google C", "COST": "好市多", "PANW": "帕羅奧圖", "NFLX": "網飛", "AMGN": "安進",
+    "CRWD": "CrowdStrike", "GILD": "吉利德", "PEP": "百事", "TMUS": "T-Mobile", "SHOP": "Shopify", "VRTX": "福泰製藥", "ADP": "ADP", "SBUX": "星巴克",
+    "BKNG": "Booking", "STX": "希捷", "MAR": "萬豪", "WDC": "威騰", "ADBE": "Adobe", "REGN": "再生元", "CSX": "CSX 鐵路", "INTU": "直覺 Intuit",
+    "FTNT": "Fortinet", "MNST": "魔爪", "CTAS": "信達思", "MRNA": "莫德納", "CMCSA": "康卡斯特", "CDNS": "益華", "SNPS": "新思", "MDLZ": "億滋",
+    "ABNB": "Airbnb", "MELI": "美卡多", "ORLY": "奧萊利", "ROST": "羅斯百貨", "HON": "漢威聯合", "AEP": "美國電力", "DASH": "DoorDash", "FAST": "快扣",
+    "DDOG": "Datadog", "PCAR": "帕卡", "IDXX": "愛德士", "ADSK": "歐特克", "PDD": "拼多多", "HONA": "漢威航太", "FANG": "響尾蛇能源", "CCEP": "可口可樂歐洲",
+    "XEL": "埃克西爾能源", "PYPL": "PayPal", "KDP": "胡椒博士", "BKR": "貝克休斯", "EXC": "愛克斯龍", "ROP": "儒博", "FER": "法羅里奧", "TTWO": "Take-Two",
+    "TRI": "湯森路透", "PAYX": "沛齊", "MSTR": "Strategy", "WDAY": "Workday", "GEHC": "奇異醫療", "ODFL": "老道明貨運", "DXCM": "德康", "CPRT": "科帕特",
+    "NBIS": "Nebius", "AXON": "Axon", "ALNY": "艾拉倫",
     "JPM": "摩根大通", "BAC": "美國銀行", "MS": "摩根士丹利", "WFC": "富國銀行", "USB": "美國合眾銀行", "DHI": "霍頓房屋", "LEN": "萊納房屋",
 }
 # 2026-11-21 batch17：追蹤名單與主題改由台股 data/themes.json 產生（有 us 欄的主題；一檔的本籍＝第一個出現的主題、對應台股＝該主題全部成份股），
@@ -106,6 +116,16 @@ try:
 except Exception as e:   # 讀不到台股 themes.json：用上面寫死的舊清單
     print("themes.json 讀取失敗，改用內建清單：", e, file=sys.stderr)
 CFG = {t: dict(theme=th, flags=f, tw=tw, cn=CN.get(t, "")) for th, items, tw in THEMES for t, f in items}
+# 2026-11-30 指數成份補檔：指數主題（us/data/ndx.json 那斯達克 100、sox.json 費半）裡不屬於任何產業主題的成份股也每日追蹤，
+# 但另存 us/data/index_x.json（不進 index.json），首頁財報卡／美−台落差這些只看產業主題股的地方不會被 60 多檔非科技股洗版
+IDX_X = []
+for _f in ("ndx.json", "sox.json"):
+    try:
+        for _t in json.loads((Path(__file__).resolve().parent / "data" / _f).read_text("utf-8"))["w"]:
+            if _t not in CFG:
+                CFG[_t] = dict(theme="📈 指數成份", flags="", tw=[], cn=CN.get(_t, "")); IDX_X.append(_t)
+    except Exception as e:
+        print(_f, "讀取失敗：", e, file=sys.stderr)
 STOCKS = list(CFG)
 PRICE_ALIAS = {"ECHO": ["SATS"]}   # 改過代號：舊代號的股價接在前面，歷史才不會斷
 ADR = {"TSM": 5}   # 1 ADR = n 股普通股：SEC 的 EPS／股數是普通股，股價是 ADR → EPS × n、股數 ÷ n，本益比／淨值比／市值才對得上
@@ -643,11 +663,13 @@ def main():
             bad.append(tk)
             print(f"{tk:5} FAILED: {e}", file=sys.stderr)
         time.sleep(0.5)
-    idx = OUT / "index.json"
-    old = json.loads(idx.read_text("utf-8")) if idx.exists() else []
+    idx, idx_x = OUT / "index.json", OUT / "index_x.json"
+    old = [s for p in (idx, idx_x) if p.exists() for s in json.loads(p.read_text("utf-8"))]
     m = {s["id"]: s for s in old if s["id"] in CFG}
     m.update({s["id"]: s for s in ok})
-    idx.write_text(json.dumps([m[t] for t in STOCKS if t in m], ensure_ascii=False), "utf-8")
+    xs = set(IDX_X)
+    idx.write_text(json.dumps([m[t] for t in STOCKS if t in m and t not in xs], ensure_ascii=False), "utf-8")
+    idx_x.write_text(json.dumps([m[t] for t in IDX_X if t in m], ensure_ascii=False), "utf-8")
     print(f"完成 {len(ok)}／{len(ids)}，失敗：{bad}")
     if not ok:
         sys.exit(1)
