@@ -1331,7 +1331,7 @@ async function load(id){
 // 內建主題代號：沿用台股站同名主題的 id（#t/pcb，主題頁「台股同主題 →」連得過去）；雲端資本支出台股沒有，自訂 cloud
 const TID={'🛰️ 低軌衛星':'leo','💿 矽晶圓／基板':'wafer','⚡ 被動元件':'passive','🪢 連接器／線材':'conn','🧪 半導體材料':'semimat','🟩 PCB／EMS':'pcb','💡 矽光子／CPO':'cpo','🧱 先進封裝／設備':'pkg','🎯 AI 晶片／記憶體':'ai','☁️ 雲端資本支出':'cloud','🖥️ 伺服器':'server','❄️ 散熱／電源':'thermal','🔀 網通／傳輸':'net','🔌 電力':'power','🏭 晶圓代工':'foundry','🧩 類比／IC 設計':'icd','🧠 AI 應用軟體':'aisw'};
 // 預設順序：美股站自己的，不再跟台股站連動（不讀台股的 themeCfg／themes.json）。✏️ 編輯排過就以那份為準
-const DEF_ORDER=['ndx','sox','pcb','ai','cpo','pkg','foundry','icd','server','thermal','net','power','passive','conn','wafer','semimat','leo','cloud','aisw'];
+const DEF_ORDER=['ndx','sox','dji','pcb','ai','cpo','pkg','foundry','icd','server','thermal','net','power','passive','conn','wafer','semimat','leo','cloud','aisw'];
 const rankOf=t=>{const i=ORDER_IDS.indexOf(TID[t]);return i<0?999:i};   // 搜尋結果依首頁主題順序分組
 // 同義代號／俗名 → 本站代號（舊代號、另一股別、常見簡稱）
 const ALIAS={FB:'META',GOOG:'GOOGL',SPACEX:'SPCX',NVIDIA:'NVDA',BROADCOM:'AVGO',MICRON:'MU',GOOGLE:'GOOGL',ALPHABET:'GOOGL',AMAZON:'AMZN',MICROSOFT:'MSFT',FACEBOOK:'META',SUPERMICRO:'SMCI',VERTIV:'VRT',ARISTA:'ANET',ASTERA:'ALAB',LUMENTUM:'LITE',COHERENT:'COHR',FABRINET:'FN',CREDO:'CRDO',MARVELL:'MRVL',APPLIED:'AMAT',LAM:'LRCX',AMKOR:'AMKR',SANDISK:'SNDK'};
@@ -1390,7 +1390,8 @@ function homeRender(){
 }
 // ---------- 產業主題：首頁卡片與主題頁 #t/{id}（數字在瀏覽器用 data/{T}.json 算，不改後端） ----------
 // 主題內細分：主題頁每檔標「做什麼」，同主題裡的上下游一眼分得出來
-const ROLE={AAPL:'iPhone／服務',TSLA:'電動車／機器人',WMT:'量販零售',GOOG:'Google（C 股）',COST:'會員制量販',PANW:'資安平台',NFLX:'串流影音',AMGN:'生技製藥',CRWD:'端點資安',GILD:'生技製藥',PEP:'飲料零食',TMUS:'電信',SHOP:'電商平台',VRTX:'生技製藥',ADP:'薪資服務',SBUX:'咖啡連鎖',BKNG:'線上訂房',STX:'硬碟 HDD',MAR:'飯店',WDC:'硬碟 HDD',ADBE:'創意軟體',REGN:'生技製藥',CSX:'鐵路貨運',INTU:'財稅軟體',FTNT:'網路資安',MNST:'能量飲料',CTAS:'制服租賃',MRNA:'mRNA 疫苗',CMCSA:'有線電視／寬頻',CDNS:'EDA',SNPS:'EDA／IP',MDLZ:'零食',ABNB:'短租平台',MELI:'拉美電商',ORLY:'汽車零件零售',ROST:'折扣零售',HON:'工業自動化',AEP:'電力公用事業',DASH:'外送平台',FAST:'工業扣件通路',DDOG:'雲端監控',PCAR:'重型卡車',IDXX:'動物診斷',ADSK:'設計軟體',PDD:'中國電商',HONA:'航太（漢威分拆）',FANG:'頁岩油',CCEP:'可樂裝瓶',XEL:'電力公用事業',PYPL:'線上支付',KDP:'飲料',BKR:'油田服務',EXC:'電力公用事業',ROP:'工業軟體',FER:'基建／收費公路',TTWO:'遊戲',TRI:'資訊服務',PAYX:'薪資服務',MSTR:'比特幣持有',WDAY:'人資軟體',GEHC:'醫療影像',ODFL:'零擔貨運',DXCM:'血糖監測',CPRT:'事故車拍賣',NBIS:'AI 雲端（Neocloud）',AXON:'執法科技',ALNY:'RNAi 製藥',
+const ROLE={GS:'投資銀行',CAT:'工程機械',HD:'居家修繕零售',AXP:'信用卡',SHW:'塗料',UNH:'健康保險',V:'支付網路',MCD:'速食連鎖',TRV:'產物保險',BA:'飛機製造',JNJ:'製藥／醫材',CVX:'石油',MMM:'工業多角化',PG:'日用品',DIS:'娛樂媒體',MRK:'製藥',KO:'飲料',NKE:'運動用品',
+  AAPL:'iPhone／服務',TSLA:'電動車／機器人',WMT:'量販零售',GOOG:'Google（C 股）',COST:'會員制量販',PANW:'資安平台',NFLX:'串流影音',AMGN:'生技製藥',CRWD:'端點資安',GILD:'生技製藥',PEP:'飲料零食',TMUS:'電信',SHOP:'電商平台',VRTX:'生技製藥',ADP:'薪資服務',SBUX:'咖啡連鎖',BKNG:'線上訂房',STX:'硬碟 HDD',MAR:'飯店',WDC:'硬碟 HDD',ADBE:'創意軟體',REGN:'生技製藥',CSX:'鐵路貨運',INTU:'財稅軟體',FTNT:'網路資安',MNST:'能量飲料',CTAS:'制服租賃',MRNA:'mRNA 疫苗',CMCSA:'有線電視／寬頻',CDNS:'EDA',SNPS:'EDA／IP',MDLZ:'零食',ABNB:'短租平台',MELI:'拉美電商',ORLY:'汽車零件零售',ROST:'折扣零售',HON:'工業自動化',AEP:'電力公用事業',DASH:'外送平台',FAST:'工業扣件通路',DDOG:'雲端監控',PCAR:'重型卡車',IDXX:'動物診斷',ADSK:'設計軟體',PDD:'中國電商',HONA:'航太（漢威分拆）',FANG:'頁岩油',CCEP:'可樂裝瓶',XEL:'電力公用事業',PYPL:'線上支付',KDP:'飲料',BKR:'油田服務',EXC:'電力公用事業',ROP:'工業軟體',FER:'基建／收費公路',TTWO:'遊戲',TRI:'資訊服務',PAYX:'薪資服務',MSTR:'比特幣持有',WDAY:'人資軟體',GEHC:'醫療影像',ODFL:'零擔貨運',DXCM:'血糖監測',CPRT:'事故車拍賣',NBIS:'AI 雲端（Neocloud）',AXON:'執法科技',ALNY:'RNAi 製藥',
   SPCX:'火箭發射＋星鏈',ASTS:'手機直連衛星',RKLB:'小型火箭＋衛星',ECHO:'頻譜＋衛星服務',IRDM:'低軌衛星通訊',GSAT:'衛星通訊（Apple）',VSAT:'衛星寬頻',
   WOLF:'碳化矽 SiC',COHR:'光通訊＋SiC 基板',ENTG:'半導體材料',VSH:'分離式＋被動元件',LFUS:'電路保護',APH:'連接器',TEL:'連接器／感測器',LIN:'工業／電子氣體',Q:'CMP／光阻材料',
   TTMI:'PCB 製造',SANM:'EMS 代工',JBL:'EMS 代工',CLS:'EMS＋自有交換器',
@@ -1434,7 +1435,7 @@ let BASE=[],THEMES=[],ORDER_IDS=[],ALLM={};
 // 費城半導體指數（data/sox.json，手動維護）：w＝{代號:權重%}。指數主題 idx:true，成份股可跟產業主題重疊
 // 產業主題跟台股站同步（batch17）：TWT＝台股 themes.json（讀不到就退回舊版：依 index.json 分組）、TWN＝台股代號→名稱（../data/list.json）
 let TWT=null,TWN={};const TWF='../data/themes.json';
-let SOX={w:{}},NDX={w:{}},IXC=SOX;const soxW=id=>IXC.w[id];
+let SOX={w:{}},NDX={w:{}},DJI={w:{}},IXC=SOX;const soxW=id=>IXC.w[id];
 const ixTheme=(J,id,name,x)=>{const k=Object.keys(J.w).sort((a,b)=>J.w[b]-J.w[a]);return k.length?[{id,name,stocks:k.map(u=>[u,ROLE[u]||'']),tw:[],dem:false,idx:true,...x}]:[]};
 const tracked=id=>IDX.some(s=>s.id===id);   // 每日追蹤的 46 檔（有股價、本益比）
 const stockOf=id=>IDX.find(s=>s.id===id)||ALLM[id]||{id,name:'',tw:[],unk:true};
@@ -1456,8 +1457,9 @@ function baseThemes(){if(!TWT)return baseThemesOld();
     g.push({id,name:src.name||(bm[id]||{}).name||id,stocks:src.us.map(u=>[u,ROLE[u]||ov[u]||'']),tw:(src.stocks||[]).map(x=>[x[0],TWN[x[0]]||x[0]]),dem:false})});
   // 美股獨有（台股沒有對應主題）：放最後
   g.push({id:'cloud',name:'☁️ 雲端資本支出',stocks:['MSFT','GOOGL','AMZN','META','ORCL'].map(u=>[u,ROLE[u]||'']),tw:[],dem:true,uso:true});
+  g.unshift(...ixTheme(DJI,'dji','🏭 道瓊 30',{uso:true}));
   { const sw=Object.keys(SOX.w).sort((a,b)=>SOX.w[b]-SOX.w[a]);if(sw.length)g.unshift({id:'sox',name:'🏛️ 費城半導體',stocks:sw.map(u=>[u,ROLE[u]||'']),tw:[],dem:false,idx:true,uso:true}); }
-  g.unshift(...ixTheme(NDX,'ndx','📈 那斯達克 100',{uso:true}));   // 指數主題排在台股同步主題最前面：那斯達克 100 → 費半 → 低軌衛星…
+  g.unshift(...ixTheme(NDX,'ndx','📈 那斯達克 100',{uso:true}));   // 指數主題排在台股同步主題最前面：那斯達克 100 → 費半 → 道瓊 30 → 低軌衛星…
   // 每檔的「本籍」主題＝第一個有它的產業主題：個股頁對應台股、搜尋分組用（同一檔可以同時在好幾個主題）
   const hm={};g.forEach(t=>{if(!t.idx)t.stocks.forEach(([u])=>{if(!hm[u])hm[u]=t})});
   Object.keys(TID).forEach(k=>delete TID[k]);g.forEach(t=>TID[t.name]=t.id);
@@ -1465,7 +1467,7 @@ function baseThemes(){if(!TWT)return baseThemesOld();
   return g}
 function baseThemesOld(){const g=[];IDX.forEach(s=>{const id=TID[s.theme];if(!id)return;let t=g.find(x=>x.id===id);
     if(!t)g.push(t={id,name:s.theme,stocks:[],tw:s.tw||[],dem:!!s.dem});t.stocks.push([s.id,ROLE[s.id]||''])});
-  g.push(...ixTheme(NDX,'ndx','📈 那斯達克 100',{}));
+  g.push(...ixTheme(NDX,'ndx','📈 那斯達克 100',{}),...ixTheme(DJI,'dji','🏭 道瓊 30',{}));
   const sw=Object.keys(SOX.w).sort((a,b)=>SOX.w[b]-SOX.w[a]);if(sw.length)g.push({id:'sox',name:'🏛️ 費城半導體',stocks:sw.map(u=>[u,ROLE[u]||'']),tw:[],dem:false,idx:true});
   const r=id=>{const i=DEF_ORDER.indexOf(id);return i<0?99:i};return g.sort((a,b)=>r(a.id)-r(b.id))}
 function allThemes(){
@@ -1549,7 +1551,7 @@ let CUR_T=null,LAST_T=null,LAST_TS=null;try{LAST_T=sessionStorage.getItem('lastT
 function themeRender(tid){
   const t=THEMES.find(x=>x.id===tid);if(!t){location.replace('#');return}
   CUR_T=tid;LAST_T=tid;try{sessionStorage.setItem('lastTheme',tid)}catch(e){}
-  IXC=t.id==='ndx'?NDX:SOX;
+  IXC=t.id==='ndx'?NDX:t.id==='dji'?DJI:SOX;
   document.title=`${t.name.replace(/^\S+\s/,'')} 美股估值看板`;$('tName').textContent=t.name;$('tEdit').href='#edit/'+tid;
   const it=itemsOf(t),ids=it.map(s=>s.id),A={};['ry','ey','pe','peg','pb','mtd'].forEach(k=>A[k]=agg(it,k));
   const sm=median(ids.map(i=>sal(i,'med')));
@@ -1560,7 +1562,7 @@ function themeRender(tid){
     (t.idx?(()=>{const w=ids.map(soxW),top=w.slice().sort((a,b)=>b-a).slice(0,5).reduce((a,b)=>a+b,0);let sw=0,sm2=0,up=0,nn=0;
       ids.forEach(i=>{const m=(ST[i]||{}).mtd,c=stockOf(i).chg;if(m!=null&&soxW(i)){sw+=soxW(i);sm2+=soxW(i)*m}if(c!=null){nn++;if(c>0)up++}});const wm=sw?sm2/sw:null;
       return `<br>指數權重（${IXC.lbl||'Nasdaq '+(IXC.asof?+IXC.asof.slice(5,7)+'/'+ +IXC.asof.slice(8):'')}）：前 5 大合計 <b>${fmt(top,1)}%</b>・權重加權本月至今 ${wm==null?'—':`<b class="${sgc(wm)}">${pct(wm,1)}</b>`}・最新交易日上漲 <b>${up}</b>／${nn} 檔`+
-        `<br><span style="color:var(--warm)">${t.id==='ndx'?`⚠️ ${ids.length} 個代號橫跨科技、消費、生技、公用事業，上面的本益比／PEG 中位數只當參考；這頁看的是權重股誰在帶、上漲家數夠不夠廣，估值請回各產業主題看。`:'⚠️ 30 檔混了 AI、類比、設備、代工不同循環，上面的本益比／PEG 中位數只當參考；估值請回各產業主題看。'}</span>`})():'')+
+        `<br><span style="color:var(--warm)">${t.id==='dji'?'⚠️ 道瓊是股價加權：股價高的（例如 GS、CAT）權重大，跟公司市值大小無關；30 檔橫跨金融、消費、醫療、工業，上面的本益比／PEG 中位數只當參考，估值請回各產業主題看。':t.id==='ndx'?`⚠️ ${ids.length} 個代號橫跨科技、消費、生技、公用事業，上面的本益比／PEG 中位數只當參考；這頁看的是權重股誰在帶、上漲家數夠不夠廣，估值請回各產業主題看。`:'⚠️ 30 檔混了 AI、類比、設備、代工不同循環，上面的本益比／PEG 中位數只當參考；估值請回各產業主題看。'}</span>`})():'')+
     (lqs.length>1?`<br>最新季 ${lqs[0]}～${lqs[lqs.length-1]}：財報季各家進度不同，中位數會混到兩季`:lqs.length?`<br>最新季 ${lqs[0]}`:'');
   // 本主題財報：近 10 天已公布（✅）＋未來 45 天
   const tdy=etToday(),ev=[];ids.forEach(id=>(EARN.e[id]||[]).forEach(x=>{const dd=dayDiff(tdy,x[0]);if(dd>=-10&&dd<=45)ev.push([id,x,dd])}));
@@ -1570,7 +1572,7 @@ function themeRender(tid){
   const nx=ids.filter(id=>!tracked(id)).length;
   if(LAST_TS!==tid){TS=tsGet(tid);LAST_TS=tid}if(t.idx&&!TS)TS='w:-1';loadPx(t);
   tTable(t);twRender(t);
-  $('tFoot').innerHTML=`美股財報動能＝三項的主題中位數：營收加速（最新季年增 − 上一季年增，百分點）、EPS 驚喜率與首日反應（各檔最近一次有預估的財報；首日還沒收盤的不算）；全正 🟢、全負 🔴、其他 🟡，只描述美股這邊，不是買賣訊號。營收＝最新一季對比去年同季；EPS＝近四季合計對比前四季（「虧損」＝近四季合計 ≤ 0，「轉盈」＝前四季是虧損）；PEG＝本益比 ÷ EPS 年增，年增 &gt;300% 低基期不算${it.some(s=>s.cyc)?'；<span class="pill">循環</span> 股 PEG 參考性低，以淨值比河流為主':''}；本月＝最新收盤對比上月底。收盤為美元；市值＝最新季稀釋股數 × 收盤（全市場股票用 FinMind 即時抓的收盤；ADR 依每 ADR 股數換算）${fxOn()?'，台幣以固定匯率 '+FX.rate+' 換算':''}。點欄位標題可排序，每個主題會記住上次的排序（本益比連點：本益比 → EPS年增 → PEG；股票連點：${t.idx?'權重 → ':''}市值 → 薪酬中位數）。${t.idx?`權重＝${IXC.lbl?'指數權重（'+IXC.lbl+'，':'Nasdaq 公布的指數權重（'+(IXC.asof||'')+'，'}手動更新）。`:''}${it.some(s=>sal(s.id,'med')!=null)?'<span class="cap sal" style="display:inline">薪</span>＝員工年度總薪酬中位數（全球全體員工、含股票，DEF 14A 揭露），跟台股「非主管全時」口徑不同。':''}`+
+  $('tFoot').innerHTML=`美股財報動能＝三項的主題中位數：營收加速（最新季年增 − 上一季年增，百分點）、EPS 驚喜率與首日反應（各檔最近一次有預估的財報；首日還沒收盤的不算）；全正 🟢、全負 🔴、其他 🟡，只描述美股這邊，不是買賣訊號。營收＝最新一季對比去年同季；EPS＝近四季合計對比前四季（「虧損」＝近四季合計 ≤ 0，「轉盈」＝前四季是虧損）；PEG＝本益比 ÷ EPS 年增，年增 &gt;300% 低基期不算${it.some(s=>s.cyc)?'；<span class="pill">循環</span> 股 PEG 參考性低，以淨值比河流為主':''}；本月＝最新收盤對比上月底。收盤為美元；市值＝最新季稀釋股數 × 收盤（全市場股票用 FinMind 即時抓的收盤；ADR 依每 ADR 股數換算）${fxOn()?'，台幣以固定匯率 '+FX.rate+' 換算':''}。點欄位標題可排序，每個主題會記住上次的排序（本益比連點：本益比 → EPS年增 → PEG；股票連點：${t.idx?'權重 → ':''}市值 → 薪酬中位數）。${t.idx?t.id==='dji'?'權重＝股價 ÷ 30 檔股價合計（道瓊是股價加權，依最新收盤自動算，不必手動更新；換股才要改 dji.json）。':`權重＝${IXC.lbl?'指數權重（'+IXC.lbl+'，':'Nasdaq 公布的指數權重（'+(IXC.asof||'')+'，'}手動更新）。`:''}${it.some(s=>sal(s.id,'med')!=null)?'<span class="cap sal" style="display:inline">薪</span>＝員工年度總薪酬中位數（全球全體員工、含股票，DEF 14A 揭露），跟台股「非主管全時」口徑不同。':''}`+
     (nx?'<br><span class="pill o">全市場</span>＝不在每日追蹤清單：只有每週更新的財報，沒有本益比與本月漲跌，點進個股頁才即時抓股價。':'')}
 // ---------- 主題頁個股表（排版同台股站）----------
 // 市值＝最新季稀釋股數 × 收盤（百萬美元），跟著美元／台幣切換：美元顯示「億美元」、台幣顯示「≈ 億」
@@ -2044,7 +2046,9 @@ addEventListener('hashchange',route);
   try{const r=await fetch('data/earnings_auto.json?t='+Date.now());if(r.ok){AUTOQ=(await r.json()).q||{};CMPSET=new Set(Object.keys(AUTOQ))}}catch(e){}
   try{const r=await fetch('data/sox.json?t='+Date.now());if(r.ok){const j=await r.json();if(j&&j.w)SOX=j}}catch(e){}
   try{const r=await fetch('data/ndx.json?t='+Date.now());if(r.ok){const j=await r.json();if(j&&j.w)NDX=j}}catch(e){}
-  try{const r=await fetch('data/index_x.json?t='+Date.now());if(r.ok){const h=new Set(IDX.map(s=>s.id));(await r.json()).forEach(s=>{if(!h.has(s.id))IDX.push({...s,x:1})})}}catch(e){}   // 指數成份補檔：有完整數字，但不算進財報卡與美−台落差
+  try{const r=await fetch('data/dji.json?t='+Date.now());if(r.ok){const j=await r.json();if(j&&j.w)DJI=j}}catch(e){}
+  try{const r=await fetch('data/index_x.json?t='+Date.now());if(r.ok){const h=new Set(IDX.map(s=>s.id));(await r.json()).forEach(s=>{if(!h.has(s.id))IDX.push({...s,x:1})})}}catch(e){}
+  if(DJI.pw){const c=Object.keys(DJI.w).map(id=>[id,stockOf(id).close]).filter(x=>x[1]>0),sm=c.reduce((a,x)=>a+x[1],0);if(sm&&c.length===Object.keys(DJI.w).length)DJI.w=Object.fromEntries(c.map(([id,p])=>[id,p/sm*100]))}   // 道瓊股價加權：權重＝股價÷30 檔合計（有缺收盤就沿用 dji.json）   // 指數成份補檔：有完整數字，但不算進財報卡與美−台落差
   try{const [a,b]=await Promise.all([fetch(TWF+'?t='+Date.now()).then(r=>r.ok?r.json():null),fetch('../data/list.json?d='+new Date().toISOString().slice(0,10)).then(r=>r.ok?r.json():null)]);
     if(b)b.forEach(r=>TWN[r[0]]=r[1]);if(a&&Array.isArray(a.themes))TWT=a.themes}catch(e){}
   BASE=baseThemes();applyCfg();syStat();syncRun();
