@@ -140,8 +140,9 @@ function fugleRow(k, c, j) {
   const ts = sec ? tpe(sec) : { d: j.date ? String(j.date).replace(/-/g, "") : null, t: null };
   const last = num(j.lastPrice != null ? j.lastPrice : j.closePrice);
   const trial = !!j.isTrial;
-  const b1 = j.bids && j.bids[0] ? num(j.bids[0].price) : null;
-  const a1 = j.asks && j.asks[0] ? num(j.asks[0].price) : null;
+  const fpx = (A) => { for (const x of A || []) { const v = num(x && x.price); if (v != null) return v; } return null; };
+  const b1 = fpx(j.bids);
+  const a1 = fpx(j.asks);
   const tv = j.total && j.total.tradeVolume != null ? Number(j.total.tradeVolume) : null;
   return {
     k, c, n: j.name || c, d: ts.d, t: ts.t, ms: sec ? sec * 1000 : null,
@@ -216,7 +217,8 @@ const num = (v) => {
   const x = parseFloat(String(v).replace(/,/g, ""));
   return Number.isFinite(x) && x > 0 ? x : null;
 };
-const first = (s) => (typeof s === "string" ? num(s.split("_")[0]) : null);
+// 2026-11-30：鎖漲停時買一若是市價單，MIS 第一格是 0.0000 → 取第一個 >0 的價位（以前回 null，頁面掉到開盤價）
+const first = (s) => { if (typeof s !== "string") return null; for (const x of s.split("_")) { const v = num(x); if (v != null) return v; } return null; };
 
 function pick(m) {
   return {
