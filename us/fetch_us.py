@@ -132,6 +132,34 @@ for _f in ("ndx.json", "sox.json", "dji.json"):
         print(_f, "讀取失敗：", e, file=sys.stderr)
 STOCKS = list(CFG)
 PRICE_ALIAS = {"ECHO": ["SATS"]}   # 改過代號：舊代號的股價接在前面，歷史才不會斷
+# 2026-12-01：Visa 有 A／B／C 多類股，EPS 與股數只用 class A 維度申報，companyfacts 抓不到 → 用年報「淨利 ÷ class A 稀釋 EPS」推算各年稀釋股數，
+# 錨在會計年度中點，季與季之間線性內插，再算 季 EPS＝季淨利 ÷ 推算股數。值：{會計年度結束日: (全年淨利 百萬美元, 全年 GAAP 稀釋 EPS)}
+# FY23～FY26 已對過年報／財報新聞稿；FY20～FY22 來自歷年年報（未逐一重新查證）。每年 10 月底新年報出來要補一行
+SHARE_FIX = {"V": {"2020-09-30": (10866, 4.89), "2021-09-30": (12311, 5.63), "2022-09-30": (14957, 7.00),
+                   "2023-09-30": (17273, 8.28), "2024-09-30": (19743, 9.73), "2025-09-30": (20058, 10.20),
+                   "2026-09-30": (23504, 12.32)}}
+
+
+def share_fix(tk, Q):
+    fx = SHARE_FIX.get(tk)
+    if not fx:
+        return False
+    pts = sorted((D(e) - dt.timedelta(days=182), ni / ep) for e, (ni, ep) in fx.items())
+    def at(d):   # 兩錨點之間內插；最後一個錨點之後沿用最後一段的斜率外插（庫藏股持續減少股數）
+        segs = list(zip(pts, pts[1:]))
+        for (d0, s0), (d1, s1) in segs:
+            if d <= d1:
+                break
+        return s0 + (s1 - s0) * (d - d0).days / (d1 - d0).days
+    hit = False
+    for x in Q:
+        if x.get("eps") is None and x.get("ni") is not None:
+            mid = D(x["end"]) - dt.timedelta(days=45)
+            s = at(mid)
+            x["eps"], x["sh"], hit = round(x["ni"] / s, 3), round(s, 2), True
+    return hit
+
+
 ADR = {"TSM": 5}   # 1 ADR = n 股普通股：SEC 的 EPS／股數是普通股，股價是 ADR → EPS × n、股數 ÷ n，本益比／淨值比／市值才對得上
 
 YEARS = 6
@@ -143,7 +171,8 @@ UA = os.environ.get("SEC_UA") or "tw-valuation research jey2204-creator@users.no
 # 科目候選（依序）：us-gaap 與 ifrs-full 都找
 REV = ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax",
        "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet", "SalesRevenueGoodsNet",
-       "Revenue"]
+       "Revenue",
+       "RevenuesNetOfInterestExpense"]   # 2026-12-01：銀行／券商（GS、JPM、MS、WFC）只申報「扣除利息支出後淨收益」
 GP = ["GrossProfit"]
 COST = ["CostOfRevenue", "CostOfGoodsAndServicesSold", "CostOfGoodsSold", "CostOfSales"]
 OPI = ["OperatingIncomeLoss", "ProfitLossFromOperatingActivities"]
@@ -576,6 +605,7 @@ def build(tk, cik_map, today=None):
         print(f"{tk:5} ohlc FAILED: {e}", file=sys.stderr)
 
     Q, EQS = fin["q"], fin["eq"]
+    sfix = share_fix(tk, Q)
     if tk in ADR:   # 換算成每 ADR
         for x in Q:
             if x.get("eps") is not None:
@@ -629,6 +659,8 @@ def build(tk, cik_map, today=None):
         note.append("外國發行人只交年報（20-F／40-F），財報為年度資料")
     elif cik and len(Q) < 4:
         note.append(f"上市不久，財報只有 {len(Q)} 季，歷史資料不足")
+    if sfix:
+        note.append("EPS 與股數為推算：多類股公司只申報 class A 維度的 EPS，改用年報 淨利÷稀釋 EPS 推算股數（逐季內插）")
     if stale:
         note.append(f"SEC 最新財報只到 {Q[-1]['cal']}，資料過舊，本益比／淨值比不計算")
     if tk in ADR:
