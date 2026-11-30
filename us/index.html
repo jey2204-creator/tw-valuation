@@ -1455,9 +1455,9 @@ function baseThemes(){if(!TWT)return baseThemesOld();
     const ov=Object.fromEntries((src.ov||(bm[id]||{}).ov||[]).filter(x=>/^us/.test(x[0])).map(x=>[x[0].slice(2),x[1]]));
     g.push({id,name:src.name||(bm[id]||{}).name||id,stocks:src.us.map(u=>[u,ROLE[u]||ov[u]||'']),tw:(src.stocks||[]).map(x=>[x[0],TWN[x[0]]||x[0]]),dem:false})});
   // 美股獨有（台股沒有對應主題）：放最後
-  g.push(...ixTheme(NDX,'ndx','📈 那斯達克 100',{uso:true}));
-  const sw=Object.keys(SOX.w).sort((a,b)=>SOX.w[b]-SOX.w[a]);if(sw.length)g.push({id:'sox',name:'🏛️ 費城半導體',stocks:sw.map(u=>[u,ROLE[u]||'']),tw:[],dem:false,idx:true,uso:true});
   g.push({id:'cloud',name:'☁️ 雲端資本支出',stocks:['MSFT','GOOGL','AMZN','META','ORCL'].map(u=>[u,ROLE[u]||'']),tw:[],dem:true,uso:true});
+  { const sw=Object.keys(SOX.w).sort((a,b)=>SOX.w[b]-SOX.w[a]);if(sw.length)g.unshift({id:'sox',name:'🏛️ 費城半導體',stocks:sw.map(u=>[u,ROLE[u]||'']),tw:[],dem:false,idx:true,uso:true}); }
+  g.unshift(...ixTheme(NDX,'ndx','📈 那斯達克 100',{uso:true}));   // 指數主題排在台股同步主題最前面：那斯達克 100 → 費半 → 低軌衛星…
   // 每檔的「本籍」主題＝第一個有它的產業主題：個股頁對應台股、搜尋分組用（同一檔可以同時在好幾個主題）
   const hm={};g.forEach(t=>{if(!t.idx)t.stocks.forEach(([u])=>{if(!hm[u])hm[u]=t})});
   Object.keys(TID).forEach(k=>delete TID[k]);g.forEach(t=>TID[t.name]=t.id);
