@@ -154,7 +154,7 @@
  },
  "twse_stop": {
   "path": "/exchangeReport/BFI84U",
-  "rows": 27,
+  "rows": 26,
   "keys": [
    "Code",
    "Name",
@@ -185,10 +185,10 @@
     "Reason": "ETF分割"
    },
    {
-    "Code": "00939",
-    "Name": "統一台灣高息動能",
-    "StartDate": "1151125",
-    "EndDate": "1151130",
+    "Code": "00940",
+    "Name": "元大台灣價值高息",
+    "StartDate": "1151204",
+    "EndDate": "1151209",
     "Reason": "分配收益"
    }
   ]
@@ -342,7 +342,7 @@
    "B": 2,
    "L": 1733
   },
-  "stop": 42,
+  "stop": 41,
   "N": 142
  }
 }
