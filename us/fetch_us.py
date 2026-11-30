@@ -80,6 +80,10 @@ CN = {
     "XEL": "埃克西爾能源", "PYPL": "PayPal", "KDP": "胡椒博士", "BKR": "貝克休斯", "EXC": "愛克斯龍", "ROP": "儒博", "FER": "法羅里奧", "TTWO": "Take-Two",
     "TRI": "湯森路透", "PAYX": "沛齊", "MSTR": "Strategy", "WDAY": "Workday", "GEHC": "奇異醫療", "ODFL": "老道明貨運", "DXCM": "德康", "CPRT": "科帕特",
     "NBIS": "Nebius", "AXON": "Axon", "ALNY": "艾拉倫",
+    # 2026-12-01 道瓊 30 補檔（18 檔）
+    "GS": "高盛", "CAT": "開拓重工", "HD": "家得寶", "AXP": "美國運通", "SHW": "宣偉", "UNH": "聯合健康", "V": "Visa", "MCD": "麥當勞",
+    "TRV": "旅行家保險", "BA": "波音", "JNJ": "嬌生", "CVX": "雪佛龍", "MMM": "3M", "PG": "寶僑", "DIS": "迪士尼", "MRK": "默克",
+    "KO": "可口可樂", "NKE": "Nike",
     "JPM": "摩根大通", "BAC": "美國銀行", "MS": "摩根士丹利", "WFC": "富國銀行", "USB": "美國合眾銀行", "DHI": "霍頓房屋", "LEN": "萊納房屋",
 }
 # 2026-11-21 batch17：追蹤名單與主題改由台股 data/themes.json 產生（有 us 欄的主題；一檔的本籍＝第一個出現的主題、對應台股＝該主題全部成份股），
@@ -116,10 +120,10 @@ try:
 except Exception as e:   # 讀不到台股 themes.json：用上面寫死的舊清單
     print("themes.json 讀取失敗，改用內建清單：", e, file=sys.stderr)
 CFG = {t: dict(theme=th, flags=f, tw=tw, cn=CN.get(t, "")) for th, items, tw in THEMES for t, f in items}
-# 2026-11-30 指數成份補檔：指數主題（us/data/ndx.json 那斯達克 100、sox.json 費半）裡不屬於任何產業主題的成份股也每日追蹤，
+# 2026-11-30 指數成份補檔：指數主題（us/data/ndx.json 那斯達克 100、sox.json 費半、dji.json 道瓊 30）裡不屬於任何產業主題的成份股也每日追蹤，
 # 但另存 us/data/index_x.json（不進 index.json），首頁財報卡／美−台落差這些只看產業主題股的地方不會被 60 多檔非科技股洗版
 IDX_X = []
-for _f in ("ndx.json", "sox.json"):
+for _f in ("ndx.json", "sox.json", "dji.json"):
     try:
         for _t in json.loads((Path(__file__).resolve().parent / "data" / _f).read_text("utf-8"))["w"]:
             if _t not in CFG:
