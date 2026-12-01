@@ -94,6 +94,9 @@ CN = {
     "BLK": "貝萊德", "DE": "迪爾", "COP": "康菲石油", "PFE": "輝瑞", "SCHW": "嘉信理財", "DHR": "丹納赫", "TJX": "TJX",
     "T": "AT&T", "PGR": "前進保險", "UBER": "Uber", "MDT": "美敦力", "SPGI": "標普全球", "MO": "奧馳亞", "LOW": "勞氏",
     "MCK": "麥克森", "BMY": "必治妥施貴寶", "SYK": "史賽克", "PLD": "安博", "CME": "芝商所", "PH": "派克漢尼汾",
+    # 2026-12-01 標普 500 漲幅榜補進產業主題（BE 電力、FLEX 伺服器、HPE 品牌、P 記憶體、OKTA／AKAM 資訊服務）＋沒主題的 FDXF、URI
+    "BE": "布魯姆能源 Bloom", "FLEX": "偉創力", "HPE": "慧與", "P": "Everpure", "OKTA": "Okta", "AKAM": "阿卡邁",
+    "FDXF": "FedEx 貨運", "URI": "聯合租賃",
 }
 # 2026-11-21 batch17：追蹤名單與主題改由台股 data/themes.json 產生（有 us 欄的主題；一檔的本籍＝第一個出現的主題、對應台股＝該主題全部成份股），
 # 再加美股獨有的雲端資本支出；上面的 THEMES 只在讀不到 themes.json 時備用。旗標 C＝循環股、D＝需求層（個股頁 CapEx 圖）
@@ -132,7 +135,7 @@ CFG = {t: dict(theme=th, flags=f, tw=tw, cn=CN.get(t, "")) for th, items, tw in 
 # 2026-11-30 指數成份補檔：指數主題（us/data/ndx.json 那斯達克 100、sox.json 費半、dji.json 道瓊 30）裡不屬於任何產業主題的成份股也每日追蹤，
 # 但另存 us/data/index_x.json（不進 index.json），首頁財報卡／美−台落差這些只看產業主題股的地方不會被 60 多檔非科技股洗版
 IDX_X = []
-for _f in ("ndx.json", "sox.json", "dji.json", "brk.json", "spx.json"):   # brk＝波克夏 13F 持股（2026-12-01）；spx＝標普 500 前 100（2026-12-01）
+for _f in ("ndx.json", "sox.json", "dji.json", "brk.json", "spx.json", "extra.json"):   # brk＝波克夏 13F 持股（2026-12-01）；spx＝標普 500 前 100（2026-12-01）；extra＝沒主題但要追蹤的
     try:
         for _t in json.loads((Path(__file__).resolve().parent / "data" / _f).read_text("utf-8"))["w"]:
             if _t not in CFG:
