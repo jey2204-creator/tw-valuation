@@ -84,6 +84,9 @@ CN = {
     "GS": "高盛", "CAT": "開拓重工", "HD": "家得寶", "AXP": "美國運通", "SHW": "宣偉", "UNH": "聯合健康", "V": "Visa", "MCD": "麥當勞",
     "TRV": "旅行家保險", "BA": "波音", "JNJ": "嬌生", "CVX": "雪佛龍", "MMM": "3M", "PG": "寶僑", "DIS": "迪士尼", "MRK": "默克",
     "KO": "可口可樂", "NKE": "Nike",
+    "OXY": "西方石油", "MCO": "穆迪", "CB": "安達保險", "KHC": "卡夫亨氏", "DAL": "達美航空", "DVA": "德維特", "SIRI": "天狼星XM",
+    "KR": "克羅格", "VRSN": "威瑞信", "LLYVK": "Liberty Live", "ALLY": "Ally 金融", "NYT": "紐約時報", "BSP": "Bending Spoons",
+    "NUE": "紐柯鋼鐵", "LPX": "路易斯安那太平洋", "COF": "第一資本", "M": "梅西百貨", "NVR": "NVR", "JEF": "傑富瑞",
     "JPM": "摩根大通", "BAC": "美國銀行", "MS": "摩根士丹利", "WFC": "富國銀行", "USB": "美國合眾銀行", "DHI": "霍頓房屋", "LEN": "萊納房屋",
 }
 # 2026-11-21 batch17：追蹤名單與主題改由台股 data/themes.json 產生（有 us 欄的主題；一檔的本籍＝第一個出現的主題、對應台股＝該主題全部成份股），
@@ -123,7 +126,7 @@ CFG = {t: dict(theme=th, flags=f, tw=tw, cn=CN.get(t, "")) for th, items, tw in 
 # 2026-11-30 指數成份補檔：指數主題（us/data/ndx.json 那斯達克 100、sox.json 費半、dji.json 道瓊 30）裡不屬於任何產業主題的成份股也每日追蹤，
 # 但另存 us/data/index_x.json（不進 index.json），首頁財報卡／美−台落差這些只看產業主題股的地方不會被 60 多檔非科技股洗版
 IDX_X = []
-for _f in ("ndx.json", "sox.json", "dji.json"):
+for _f in ("ndx.json", "sox.json", "dji.json", "brk.json"):   # brk＝波克夏 13F 持股（2026-12-01）
     try:
         for _t in json.loads((Path(__file__).resolve().parent / "data" / _f).read_text("utf-8"))["w"]:
             if _t not in CFG:
