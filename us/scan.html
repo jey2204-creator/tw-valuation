@@ -152,7 +152,7 @@ function themesBuild(TWT,IX){
   const ix=(J,id,name)=>{if(!J||!J.w)return [];const w=Array.isArray(J.w)?Object.fromEntries(J.w):J.w;let W=w;
     if(J.pw){const c=Object.keys(w).map(u=>[u,lastC(u)]).filter(x=>x[1]>0),s=c.reduce((a,x)=>a+x[1],0);if(s&&c.length===Object.keys(w).length)W=Object.fromEntries(c.map(([u,p])=>[u,p/s*100]))}
     const k=Object.keys(W).sort((a,b)=>W[b]-W[a]);return k.length?[{id,name:J.name&&id==='brk'?J.name:name,stocks:k,w:W,idx:true,uso:true}]:[]};
-  g.unshift(...ix(IX.brk,'brk','🧓 波克夏 13F'));g.unshift(...ix(IX.dji,'dji','🏭 道瓊 30'));g.unshift(...ix(IX.sox,'sox','🏛️ 費城半導體'));g.unshift(...ix(IX.ndx,'ndx','📈 那斯達克 100'));
+  g.unshift(...ix(IX.brk,'brk','🧓 波克夏 13F'));g.unshift(...ix(IX.spx,'spx','🗽 標普前 100'));g.unshift(...ix(IX.dji,'dji','🏭 道瓊 30'));g.unshift(...ix(IX.sox,'sox','🏛️ 費城半導體'));g.unshift(...ix(IX.ndx,'ndx','📈 那斯達克 100'));
   // 手機上的美股主題設定：自訂主題排最上、改過的內建主題換成員、隱藏的不列
   const c=ls.get('usThemeCfg')||{},th=c.themes&&typeof c.themes==='object'?c.themes:{},hid=new Set(Array.isArray(c.hidden)?c.hidden:[]),gm=Object.fromEntries(g.map(t=>[t.id,t]));
   const ok=v=>v&&typeof v.name==='string'&&Array.isArray(v.stocks);
@@ -311,11 +311,11 @@ $('sortBar').addEventListener('click',e=>{const b=e.target.closest('button');if(
 let TWIDS=new Set();
 (async()=>{
   const J=u=>fetch(u+(u.includes('?')?'&':'?')+'t='+Math.floor(Date.now()/6e5)).then(r=>r.ok?r.json():null).catch(()=>null);
-  const [sc,tw,sox,ndx,dji,brk,hist]=await Promise.all([J('data/scan.json'),J('../data/themes.json'),J('data/sox.json'),J('data/ndx.json'),J('data/dji.json'),J('data/brk.json'),J('data/earnings_auto.json')]);
+  const [sc,tw,sox,ndx,dji,brk,spx,hist]=await Promise.all([J('data/scan.json'),J('../data/themes.json'),J('data/sox.json'),J('data/ndx.json'),J('data/dji.json'),J('data/brk.json'),J('data/spx.json'),J('data/earnings_auto.json')]);
   if(!sc||!sc.s){$('grid').innerHTML='<div class="empty">讀不到 data/scan.json</div>';return}
   SC=sc;const TWT=tw&&Array.isArray(tw.themes)?tw.themes:null;TWIDS=new Set((TWT||[]).map(t=>t.id));
   if(hist&&hist.q)Object.entries(hist.q).forEach(([c,a])=>HIST[c]=a.hist||[]);
-  THEMES=themesBuild(TWT,{sox,ndx,dji,brk});
+  THEMES=themesBuild(TWT,{sox,ndx,dji,brk,spx});
   $('themes').innerHTML=THEMES.map(t=>`<button class="ch" data-id="${esc(t.id)}" aria-pressed="false">${esc(t.name)}<small>${t.stocks.length}</small></button>`).join('');
   $('themes').addEventListener('click',e=>{const b=e.target.closest('.ch');if(b){const t=THEMES.find(x=>x.id===b.dataset.id);if(t)pick(t)}});
   const h=decodeURIComponent(location.hash.slice(1)).replace(/^t\//,'');let last='';try{last=sessionStorage.getItem('usScanT')||''}catch(e){}
