@@ -339,6 +339,9 @@ def split_factor(filed, splits):
     return f
 
 
+QLO, QHI = 80, 118   # 一季的天數範圍；上限 118 是為了 Kroger 這類 16 週第一季（112 天），2026-12-01 前是 100
+
+
 def quarters(rows):
     """把一個科目整理成 {季末日: (值, 公布日, 起日, 採用值的申報日)}。
     優先用 3 個月數值；沒有的用累計（YTD）相減（現金流量表只有 YTD），
@@ -349,7 +352,7 @@ def quarters(rows):
         if not s:
             continue
         n = days(s, e)
-        if 80 <= n <= 100:
+        if QLO <= n <= QHI:
             out[e] = (r["val"], r["first"], s, r["filed"])
         if n >= 80:
             cum.setdefault(s, []).append((e, n, r))
@@ -371,7 +374,7 @@ def quarters(rows):
             if not q[2] or q[2] <= s:
                 continue
             pe = (D(q[2]) - dt.timedelta(days=1)).isoformat()
-            if pe not in out and 80 <= days(s, pe) <= 100:
+            if pe not in out and QLO <= days(s, pe) <= QHI:
                 out[pe] = (r1["val"] - q[0], r1["first"], s, r1["filed"])
     for s, e, r in ann:
         if e in out:
@@ -385,7 +388,7 @@ def quarters(rows):
 
 def direct_quarters(rows):
     m = latest_by_period(rows)
-    return {e: (r["val"], r["first"], s, r["filed"]) for (s, e), r in m.items() if s and 80 <= days(s, e) <= 100}
+    return {e: (r["val"], r["first"], s, r["filed"]) for (s, e), r in m.items() if s and QLO <= days(s, e) <= QHI}
 
 
 def annuals(rows):
@@ -531,6 +534,18 @@ def build_fin(cik):
                          ocf=None if (oc := ocf.get(e, (None,))[0]) is None else round(oc / 1e6, 1),
                          inv=_m(inv.get(e, (None,))[0]), ar=_m(ar.get(e, (None,))[0]), sbc=_m(sbc.get(e, (None,))[0]),
                          cash=_m(_cash(e, cash_comb, cash, sti)), debt=_m(_debt(e, debt_t, debt_n, debt_c))))
+    # 2026-12-01：某季 EPS 與股數都沒申報（LEN FY25Q4：10-K 只有 A／B 股維度的 EPS）→ 淨利 ÷ 相鄰季（前一季優先）稀釋股數
+    for i, x in enumerate(rows):
+        if x["eps"] is None and x["ni"] is not None and not x["sh"]:
+            nb = [y["sh"] for y in (rows[i - 1:i] + rows[i + 1:i + 2]) if y["sh"] and abs(days(x["end"], y["end"])) < 200]
+            if nb:
+                x["sh"] = nb[0]
+                x["eps"] = round(x["ni"] / nb[0], 3)
+    # 2026-12-01：16 週第一季（Kroger）用期中點標日曆季會撞號（Q2、Q3 都標成 Q3）→ 年底在 1～2 月的公司改用「會計年度 − 1＋會計季」
+    if freq == "Q" and fye and int(fye[5:7]) in (1, 2) and len({x["cal"] for x in rows}) < len(rows):
+        for x in rows:
+            fy, fq = int(x["fis"][2:4]), x["fis"][-1]
+            x["cal"] = f"{fy - 1:02d}Q{fq}"
     eqs = sorted((e, v / 1e6, f) for e, (v, f, _, _) in eq.items())
     return dict(name=cf.get("entityName", ""), freq=freq, fye=fye, splits=splits, q=rows,
                 eq=[[e, round(v, 1), f] for e, v, f in eqs if e >= rows[0]["end"][:4] + "-01-01"] if rows else [])
