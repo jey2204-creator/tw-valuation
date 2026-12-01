@@ -151,7 +151,8 @@ function themesBuild(TWT,IX){
   g.push({id:'cloud',name:'☁️ 雲端資本支出',stocks:['MSFT','GOOGL','AMZN','META','ORCL'],uso:true});
   const ix=(J,id,name)=>{if(!J||!J.w)return [];const w=Array.isArray(J.w)?Object.fromEntries(J.w):J.w;let W=w;
     if(J.pw){const c=Object.keys(w).map(u=>[u,lastC(u)]).filter(x=>x[1]>0),s=c.reduce((a,x)=>a+x[1],0);if(s&&c.length===Object.keys(w).length)W=Object.fromEntries(c.map(([u,p])=>[u,p/s*100]))}
-    const k=Object.keys(W).sort((a,b)=>W[b]-W[a]);return k.length?[{id,name:J.name&&id==='brk'?J.name:name,stocks:k,w:W,idx:true,uso:true}]:[]};
+    const k=Object.keys(W).sort((a,b)=>W[b]-W[a]),ob=(J.obs||[]).filter(u=>W[u]==null);   // obs＝觀察列（標普前 100），接在最後
+    return k.length?[{id,name:J.name&&id==='brk'?J.name:name,stocks:[...k,...ob],w:W,obs:new Set(ob),idx:true,uso:true}]:[]};
   g.unshift(...ix(IX.brk,'brk','🧓 波克夏 13F'));g.unshift(...ix(IX.spx,'spx','🗽 標普前 100'));g.unshift(...ix(IX.dji,'dji','🏭 道瓊 30'));g.unshift(...ix(IX.sox,'sox','🏛️ 費城半導體'));g.unshift(...ix(IX.ndx,'ndx','📈 那斯達克 100'));
   // 手機上的美股主題設定：自訂主題排最上、改過的內建主題換成員、隱藏的不列
   const c=ls.get('usThemeCfg')||{},th=c.themes&&typeof c.themes==='object'?c.themes:{},hid=new Set(Array.isArray(c.hidden)?c.hidden:[]),gm=Object.fromEntries(g.map(t=>[t.id,t]));
@@ -201,7 +202,7 @@ function nmB(n){const L=[...String(n)].length;return `<b${L>=7?' class="n5"':L>=
 function etag(r){const e=r.le;if(!e||r.erAge>N-1)return '';const v=e.rx;
   return `<span class="tg ${v==null?'n':v>=0?'b':'s'}" title="${e.fq} 財報首日${v==null?'':' '+pp(v)}${e.sp!=null?'・EPS 驚喜 '+pp(e.sp):''}">財${v==null?'':(v>=0?'▲':'▼')+(Math.abs(v)<1?Math.abs(v).toFixed(1):Math.min(99,Math.round(Math.abs(v))))}</span>`}
 function xtag(r){return r.cross===1?'<span class="tg b" title="近 20 日 50 日線上穿 200 日線">金叉</span>':r.cross===-1?'<span class="tg s" title="近 20 日 50 日線下穿 200 日線">死叉</span>':''}
-function wtag(r){return cur.w&&cur.w[r.c]!=null?`<span class="tg o" title="${esc(cur.name)} 權重">${cur.w[r.c]>=10?Math.round(cur.w[r.c]):cur.w[r.c].toFixed(1)}%</span>`:''}
+function wtag(r){if(cur.obs&&cur.obs.has(r.c))return '<span class="tg o" title="不在權重前 100，觀察名單">觀察</span>';return cur.w&&cur.w[r.c]!=null?`<span class="tg o" title="${esc(cur.name)} 權重">${cur.w[r.c]>=10?Math.round(cur.w[r.c]):cur.w[r.c].toFixed(1)}%</span>`:''}
 
 function render(){
   const DK=ROWS.reduce((m,r)=>r.d>m?r.d:m,'');ROWS.forEach(r=>r.st=r.d<DK);   // 以這個主題裡最新那天為基準
