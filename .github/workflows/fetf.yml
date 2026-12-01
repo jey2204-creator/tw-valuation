@@ -1,0 +1,38 @@
+name: 外資買賣ETF
+# 外資 ETF 頁（beta_fetf.html／data/fetf.json）。來源：證交所 T86（ETF）、櫃買三大法人；收盤價沿用 data/rank（成交值成交量排行）。
+on:
+  workflow_run:               # 跟在「成交值成交量排行」後面跑（那時 data/rank 已有當天 ETF 收盤）
+    workflows: ["成交值成交量排行"]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ["fetch_fetf.py", ".github/workflows/fetf.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fetf
+  cancel-in-progress: false
+jobs:
+  fetf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python fetch_fetf.py
+      - name: 提交
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p data/fetf; touch data/fetf.json; git add data/fetf.json data/fetf
+          git diff --cached --quiet && exit 0
+          git commit -m "fetf: $(TZ=Asia/Taipei date '+%F %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep 10
+          done
+          exit 1
