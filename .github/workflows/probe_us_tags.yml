@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       tickers:
-        description: "代號（空白分隔）"
+        description: "代號或 CIK 數字（空白分隔）"
         required: true
       pattern:
         description: "科目名稱正規表示式（不分大小寫）"
@@ -28,9 +28,10 @@ jobs:
           cik = {v["ticker"].upper(): int(v["cik_str"]) for v in tick.values()}
           pat = re.compile(sys.argv[2], re.I)
           for t in sys.argv[1].split():
-              cf = F.sec(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik[t]:010d}.json")
-              print(f"===== {t} =====")
-              for ns in ("us-gaap", "ifrs-full"):
+              c = int(t) if t.isdigit() else cik[t]   # 數字＝直接給 CIK（查舊公司實體）
+              cf = F.sec(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{c:010d}.json")
+              print(f"===== {t} CIK {c} {cf.get('entityName')} =====")
+              for ns in sorted(cf["facts"]):   # 含公司自訂科目（例如 brk:）
                   for n, node in sorted(cf["facts"].get(ns, {}).items()):
                       if not pat.search(n): continue
                       rows = [r for u, l in node["units"].items() for r in l if r.get("form") in F.QFORMS | F.AFORMS]
