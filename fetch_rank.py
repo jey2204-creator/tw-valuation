@@ -357,6 +357,7 @@ def build_etf(recs, names):
     except Exception:
         AJ = {}
     AEV, ACASH = AJ.get("ev") or {}, AJ.get("cash") or {}
+    yw = {}
     a0 = dt.date(int(kd[-1][:4]), int(kd[-1][4:6]), int(kd[-1][6:]))
     y365 = f"{a0 - dt.timedelta(days=350):%Y%m%d}"   # 350 天：季配同月份的去年那次（差 364 天）不重複算
     def ser(c):
@@ -394,6 +395,15 @@ def build_etf(recs, names):
         last = raw[-1][0] if raw[-1] else None
         yl = round(sum(v for _, v in cs) / last * 100, 2) if cs and last else (0 if ACASH else None)
         px[c] = [cl[-1], chg(1), chg(5), chg(20), chg(60), vr, round(val(a[-1]), 2), round(sum(v20) / len(v20), 2) if v20 else None, yl, len(cs)]
+        # 2026-12-01 殖利率 ⚠️（世杰：00830 殖 13% 是單次大額配息）：只看殖利率 ≥ 8%；年配只配 1 次＝'y'；
+        # 配 2 次以上、最大一次 ≥ 第二大那次 2 倍＝'x'。附 [類型, 最大那次日期, 金額, 占近 12 月合計 %]
+        if cs and last and yl and yl >= 8:                   # 殖利率 < 8% 不標（不會被誤當高息）
+            vs = [v for _, v in cs]
+            md_, mv = max(cs, key=lambda x: x[1])
+            sec = sorted(vs)[-2] if len(vs) >= 2 else 0          # 第二大那次（階梯式調高、月配都不會被標）
+            kind = "y" if len(vs) == 1 else "x" if len(vs) >= 2 and sec > 0 and mv >= 2 * sec else None
+            if kind:
+                yw[c] = [kind, md_, round(mv, 2), round(mv / sum(vs) * 100)]
         cat[c] = note.split("｜")[0]
     order = [[c, n] for c, n, _ in ETF_THEME if c in px]          # 順序＝ETF_THEME（類別內依規模）
     # 2026-11-22 除息提醒：預估下次除息＝過去除息日 + 1 年（取今天之後最早那天），附上次配息金額；已公告的由網頁讀 data/exdiv.json
@@ -419,7 +429,7 @@ def build_etf(recs, names):
     div = {c: v for c, v in div.items() if v}
     dump(OUT / "etf.json", {"asof": kd[-1], "n": len(order), "stocks": order, "adj": bool(AEV), "div": div, "nx": nx, "d20": kd[-21] if len(kd) > 20 else kd[0],
                             "aum": {c: v for c, _, v in ETF_THEME if c in px}, "aumAsof": ETF_AUM_ASOF,
-                            "nm": {c: names.get(c, [c, ""]) for c, _ in order}, "px": px})
+                            "nm": {c: names.get(c, [c, ""]) for c, _ in order}, "px": px, "yw": yw})
     print(f"etf.json: {len(order)}/{len(ETF_THEME)} 檔，資料日 {kd[-1]}")
 
 
