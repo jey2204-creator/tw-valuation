@@ -28,6 +28,9 @@ rep("  try{const r=await fetch('data/dji.json?t='+Date.now());if(r.ok){const j=a
     "  try{const r=await fetch('data/dji.json?t='+Date.now());if(r.ok){const j=await r.json();if(j&&j.w)DJI=j}}catch(e){}\n"
     "  try{const r=await fetch('data/brk.json?t='+Date.now());if(r.ok){const j=await r.json();if(j&&j.w)BRK=j}}catch(e){}")
 rep("const ROLE={","const ROLE={OXY:'石油',MCO:'信評',CB:'產物保險',KHC:'食品',DAL:'航空',DVA:'洗腎服務',SIRI:'衛星廣播',KR:'超市',VRSN:'網域註冊',LLYVK:'演唱會（Live Nation）',ALLY:'車貸銀行',NYT:'新聞媒體',BSP:'軟體併購',NUE:'鋼鐵',LPX:'建材',COF:'信用卡銀行',M:'百貨',NVR:'住宅建商',JEF:'投資銀行',\n  ")
+# 個股列：權重後面標本季變化（緊湊與一般模式都標）
+rep("t.idx&&k!=='cap'&&soxW(id)!=null?fmt(soxW(id),2)+'%':","t.idx&&k!=='cap'&&soxW(id)!=null?fmt(soxW(id),2)+'%'+(t.id==='brk'&&(BRK.chg||{})[id]?' '+BRK.chg[id]:''):")
+rep("<span class=\"cap\">權重 ${fmt(soxW(id),2)}%</span>`:''}","<span class=\"cap\">權重 ${fmt(soxW(id),2)}%${t.id==='brk'&&(BRK.chg||{})[id]?' '+BRK.chg[id]:''}</span>`:''}")
 if prod:
     open('us/index.html','w',encoding='utf-8').write(s);print('prod ok');sys.exit()
 s=s.replace('<title>','<title>[測試] ',1)
