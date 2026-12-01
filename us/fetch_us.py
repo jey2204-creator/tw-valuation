@@ -88,6 +88,12 @@ CN = {
     "KR": "克羅格", "VRSN": "威瑞信", "LLYVK": "Liberty Live", "ALLY": "Ally 金融", "NYT": "紐約時報", "BSP": "Bending Spoons",
     "NUE": "紐柯鋼鐵", "LPX": "路易斯安那太平洋", "COF": "第一資本", "M": "梅西百貨", "NVR": "NVR", "JEF": "傑富瑞",
     "JPM": "摩根大通", "BAC": "美國銀行", "MS": "摩根士丹利", "WFC": "富國銀行", "USB": "美國合眾銀行", "DHI": "霍頓房屋", "LEN": "萊納房屋",
+    # 2026-12-01 標普 500 前 100 補檔（34 檔）
+    "BRK-B": "波克夏 B", "LLY": "禮來", "XOM": "艾克森美孚", "MA": "萬事達卡", "ABBV": "艾伯維", "GE": "奇異航太", "PM": "菲利普莫里斯",
+    "TMO": "賽默飛", "VZ": "威訊", "C": "花旗", "ABT": "亞培", "WELL": "Welltower", "NEE": "新紀元能源", "UNP": "聯合太平洋",
+    "BLK": "貝萊德", "DE": "迪爾", "COP": "康菲石油", "PFE": "輝瑞", "SCHW": "嘉信理財", "DHR": "丹納赫", "TJX": "TJX",
+    "T": "AT&T", "PGR": "前進保險", "UBER": "Uber", "MDT": "美敦力", "SPGI": "標普全球", "MO": "奧馳亞", "LOW": "勞氏",
+    "MCK": "麥克森", "BMY": "必治妥施貴寶", "SYK": "史賽克", "PLD": "安博", "CME": "芝商所", "PH": "派克漢尼汾",
 }
 # 2026-11-21 batch17：追蹤名單與主題改由台股 data/themes.json 產生（有 us 欄的主題；一檔的本籍＝第一個出現的主題、對應台股＝該主題全部成份股），
 # 再加美股獨有的雲端資本支出；上面的 THEMES 只在讀不到 themes.json 時備用。旗標 C＝循環股、D＝需求層（個股頁 CapEx 圖）
@@ -126,7 +132,7 @@ CFG = {t: dict(theme=th, flags=f, tw=tw, cn=CN.get(t, "")) for th, items, tw in 
 # 2026-11-30 指數成份補檔：指數主題（us/data/ndx.json 那斯達克 100、sox.json 費半、dji.json 道瓊 30）裡不屬於任何產業主題的成份股也每日追蹤，
 # 但另存 us/data/index_x.json（不進 index.json），首頁財報卡／美−台落差這些只看產業主題股的地方不會被 60 多檔非科技股洗版
 IDX_X = []
-for _f in ("ndx.json", "sox.json", "dji.json", "brk.json"):   # brk＝波克夏 13F 持股（2026-12-01）
+for _f in ("ndx.json", "sox.json", "dji.json", "brk.json", "spx.json"):   # brk＝波克夏 13F 持股（2026-12-01）；spx＝標普 500 前 100（2026-12-01）
     try:
         for _t in json.loads((Path(__file__).resolve().parent / "data" / _f).read_text("utf-8"))["w"]:
             if _t not in CFG:
