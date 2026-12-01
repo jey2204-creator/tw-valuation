@@ -585,7 +585,12 @@ def fill_missing(cik, cf):
 CIK_OLD = {2115436: [34088], 2012383: [1364742]}
 
 
-def build_fin(cik):
+# 2026-12-01：已生效、但 SEC 還沒用新股數重述財報的分割（下一份 10-Q 才會重述，split_events() 抓不到；FinMind 股價又已經回溯調整，
+# price_splits() 也看不到跳空）→ 手動補。{代號: [(新股數開始交易日, 倍數)]}。之後 SEC 重述時偵測到的同倍數分割（400 天內）會被這筆取代，不會重複除
+SPLIT_MANUAL = {"SNDK": [("2026-11-20", 8)]}   # Sandisk 1 拆 8：11/19 收盤後生效、11/20 起以新股數交易（10/29 8-K）
+
+
+def build_fin(cik, tk=None):
     cf = sec(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")
     for oc in CIK_OLD.get(cik, []):
         try:
@@ -607,6 +612,9 @@ def build_fin(cik):
     except Exception as e:
         print("fill_missing 失敗：", cik, e, file=sys.stderr)
     splits = split_events(cf)
+    for d, n in SPLIT_MANUAL.get(tk, []):
+        splits = [(d2, n2) for d2, n2 in splits if not (n2 == n and 0 <= days(d, d2) <= 400)] + [(d, n)]
+    splits.sort()
     usd = lambda u: u == "USD"
     ps = lambda u: "/" in u and u.upper().startswith("USD")
     sh = lambda u: u == "shares"
@@ -746,7 +754,7 @@ def build(tk, cik_map, today=None):
     today = today or dt.date.today()
     cfg = CFG.get(tk, dict(theme="", flags="", tw=[]))
     cik = cik_map.get(tk)
-    fin = build_fin(cik) if cik else dict(name="", freq="Q", fye=None, splits=[], q=[], eq=[])
+    fin = build_fin(cik, tk) if cik else dict(name="", freq="Q", fye=None, splits=[], q=[], eq=[])
     px = finmind("USStockPrice", tk, f"{today.year - YEARS}-01-01")
     for old in PRICE_ALIAS.get(tk, []):
         have = {r["date"] for r in px}
