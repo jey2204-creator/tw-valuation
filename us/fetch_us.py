@@ -58,7 +58,7 @@ CN = {
     "CRDO": "Credo", "CIEN": "思佳訊 Ciena", "AAOI": "應用光電",
     "AMKR": "艾克爾", "AMAT": "應用材料", "KLAC": "科磊", "ONTO": "安圖 Onto",
     "CAMT": "康特 Camtek", "LRCX": "科林研發", "FORM": "福達 FormFactor",
-    "NVDA": "輝達", "AMD": "超微", "MU": "美光", "ARM": "安謀", "SNDK": "晟碟 Sandisk",
+    "NVDA": "輝達", "AMD": "超微", "MU": "美光", "ARM": "安謀", "SNDK": "閃迪 Sandisk",
     "MSFT": "微軟", "GOOGL": "字母 Google", "AMZN": "亞馬遜", "META": "Meta",
     "SMCI": "美超微", "VRT": "維諦 Vertiv", "ETN": "伊頓",
     "ANET": "Arista", "ALAB": "Astera Labs", "GEV": "奇異威諾華",
