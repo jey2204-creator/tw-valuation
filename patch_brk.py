@@ -11,7 +11,7 @@ def rep(old,new,n=1):
     assert s.count(old)==n,(s.count(old),old[:70]);s=s.replace(old,new)
 rep("let SOX={w:{}},NDX={w:{}},DJI={w:{}},IXC=SOX;",
     "let SOX={w:{}},NDX={w:{}},DJI={w:{}},BRK={w:{}},IXC=SOX;\n"
-    "const brkTheme=x=>ixTheme(BRK,'brk','🧓 波克夏 13F',x).map(t=>({...t,stocks:t.stocks.map(([u,r])=>[u,((BRK.chg||{})[u]?BRK.chg[u]+' ':'')+r])}));   // 細分欄前面標本季變化")
+    "const brkTheme=x=>ixTheme(BRK,'brk','🧓 波克夏 13F',x).map(t=>({...t,stocks:t.stocks.map(([u,r])=>[u,((BRK.chg||{})[u]?BRK.chg[u]+' ':'')+r])}));\n")
 rep("  IXC=t.id==='ndx'?NDX:t.id==='dji'?DJI:SOX;","  IXC=t.id==='ndx'?NDX:t.id==='dji'?DJI:t.id==='brk'?BRK:SOX;")
 rep("  g.unshift(...ixTheme(DJI,'dji','🏭 道瓊 30',{uso:true}));",
     "  g.unshift(...brkTheme({uso:true}));\n  g.unshift(...ixTheme(DJI,'dji','🏭 道瓊 30',{uso:true}));")

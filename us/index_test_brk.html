@@ -1437,7 +1437,8 @@ let BASE=[],THEMES=[],ORDER_IDS=[],ALLM={};
 // 產業主題跟台股站同步（batch17）：TWT＝台股 themes.json（讀不到就退回舊版：依 index.json 分組）、TWN＝台股代號→名稱（../data/list.json）
 let TWT=null,TWN={};const TWF='../data/themes.json';
 let SOX={w:{}},NDX={w:{}},DJI={w:{}},BRK={w:{}},IXC=SOX;
-const brkTheme=x=>ixTheme(BRK,'brk','🧓 波克夏 13F',x).map(t=>({...t,stocks:t.stocks.map(([u,r])=>[u,((BRK.chg||{})[u]?BRK.chg[u]+' ':'')+r])}));   // 細分欄前面標本季變化const soxW=id=>IXC.w[id];
+const brkTheme=x=>ixTheme(BRK,'brk','🧓 波克夏 13F',x).map(t=>({...t,stocks:t.stocks.map(([u,r])=>[u,((BRK.chg||{})[u]?BRK.chg[u]+' ':'')+r])}));
+const soxW=id=>IXC.w[id];
 const ixTheme=(J,id,name,x)=>{const k=Object.keys(J.w).sort((a,b)=>J.w[b]-J.w[a]);return k.length?[{id,name,stocks:k.map(u=>[u,ROLE[u]||'']),tw:[],dem:false,idx:true,...x}]:[]};
 const tracked=id=>IDX.some(s=>s.id===id);   // 每日追蹤的 46 檔（有股價、本益比）
 const stockOf=id=>IDX.find(s=>s.id===id)||ALLM[id]||{id,name:'',tw:[],unk:true};
