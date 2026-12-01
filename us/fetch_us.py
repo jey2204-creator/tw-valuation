@@ -149,16 +149,27 @@ SHARE_FIX = {"V": {"2020-09-30": (10866, 4.89), "2021-09-30": (12311, 5.63), "20
                    "2026-09-30": (23504, 12.32)}}
 
 
+# 2026-12-01：直接給股數錨點（百萬股，錨在日期上）。BRK-B：SEC 沒有 EPS／股數事實（只有 2013 年以前），用「平均約當 B 股股數」
+# （＝A 股約當 ×1500）；2024、2025 全年與 26Q2 來自 Berkshire 財報新聞稿／10-Q，26Q3 用 10/28 流通股數估；2020～2023 依每年買回金額估算（未逐一查證）
+SHARE_SET = {"BRK-B": {"2020-07-01": 2400, "2021-07-01": 2290, "2022-07-01": 2200, "2023-07-01": 2170,
+                       "2024-07-01": 2156.58, "2025-07-01": 2157.34, "2026-05-15": 2154.66, "2026-08-15": 2135}}
+
+
 def share_fix(tk, Q):
     fx = SHARE_FIX.get(tk)
-    if not fx:
+    if tk in SHARE_SET:
+        pts = sorted((D(d), v) for d, v in SHARE_SET[tk].items())
+    elif not fx:
         return False
-    pts = sorted((D(e) - dt.timedelta(days=182), ni / ep) for e, (ni, ep) in fx.items())
+    else:
+        pts = sorted((D(e) - dt.timedelta(days=182), ni / ep) for e, (ni, ep) in fx.items())
     def at(d):   # 兩錨點之間內插；最後一個錨點之後沿用最後一段的斜率外插（庫藏股持續減少股數）
         segs = list(zip(pts, pts[1:]))
         for (d0, s0), (d1, s1) in segs:
             if d <= d1:
                 break
+        if tk in SHARE_SET and not pts[0][0] <= d <= pts[-1][0]:   # 錨點範圍外：用最近的錨點值，不外插
+            return pts[0][1] if d < pts[0][0] else pts[-1][1]
         return s0 + (s1 - s0) * (d - d0).days / (d1 - d0).days
     hit = False
     for x in Q:
@@ -470,8 +481,125 @@ def _debt(e, dt_, dn, dc):
     return (n or 0) + (c or 0)
 
 
+# 2026-12-01：companyfacts 有時漏收某些公司的新財報（C 停在 25Q4、NEE／PLD 停在 26Q1，但 10-Q 都已申報且有 XBRL）。
+# 補法：submissions 裡比 companyfacts 最晚申報日還新的 10-Q／10-K，直接讀那份財報的 XBRL instance（*_htm.xml），
+# 只取沒有維度（segment）的 us-gaap／ifrs-full 事實，轉成 companyfacts 同格式塞進 cf，後面推算流程不用改
+XNS = {"http://fasb.org/us-gaap/": "us-gaap", "http://xbrl.ifrs.org/taxonomy/": "ifrs-full"}
+
+
+def http_raw(url, tries=3):
+    req = urllib.request.Request(url, headers={"Accept-Encoding": "gzip", "User-Agent": UA})
+    for i in range(tries):
+        try:
+            time.sleep(0.15)
+            with urllib.request.urlopen(req, timeout=120) as r:
+                b = r.read()
+                return gzip.decompress(b) if r.headers.get("Content-Encoding") == "gzip" else b
+        except Exception as e:
+            if i == tries - 1:
+                raise RuntimeError(f"{url}: {e}")
+            time.sleep(4 * (i + 1))
+
+
+def xbrl_instance(cik, acc, form, filed):
+    """讀單一財報的 XBRL instance → {ns: {科目: {單位: [事實]}}}"""
+    import xml.etree.ElementTree as ET
+    base = f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/"
+    items = [x["name"] for x in sec(base + "index.json")["directory"]["item"]]
+    xs = [n for n in items if n.endswith("_htm.xml")] or \
+         [n for n in items if n.endswith(".xml") and not n.startswith("FilingSummary") and not any(n.endswith(f"_{k}.xml") for k in ("cal", "def", "lab", "pre"))]
+    if not xs:
+        return {}
+    root = ET.fromstring(http_raw(base + xs[0]))
+    XI = "{http://www.xbrl.org/2003/instance}"
+    ctx, unit = {}, {}
+    for c in root.iter(XI + "context"):
+        if c.find(f"{XI}entity/{XI}segment") is not None or c.find(f"{XI}scenario") is not None:
+            continue
+        p = c.find(XI + "period")
+        st, en, ins = p.find(XI + "startDate"), p.find(XI + "endDate"), p.find(XI + "instant")
+        ctx[c.get("id")] = dict(start=st.text.strip(), end=en.text.strip()) if en is not None else dict(end=ins.text.strip())
+    ms = lambda el: (el.text or "").strip().split(":")[-1]
+    for u in root.iter(XI + "unit"):
+        d = u.find(XI + "divide")
+        if d is not None:
+            unit[u.get("id")] = ms(d.find(f"{XI}unitNumerator/{XI}measure")) + "/" + ms(d.find(f"{XI}unitDenominator/{XI}measure"))
+        else:
+            m = u.find(XI + "measure")
+            unit[u.get("id")] = ms(m) if m is not None else ""
+    out, seen = {}, set()
+    for el in root:
+        cr, ur = el.get("contextRef"), el.get("unitRef")
+        if not cr or cr not in ctx or not ur or not el.tag.startswith("{"):
+            continue
+        uri, name = el.tag[1:].split("}")
+        ns = next((v for k, v in XNS.items() if uri.startswith(k)), None)
+        if not ns or el.text is None or el.get("{http://www.w3.org/2001/XMLSchema-instance}nil") == "true":
+            continue
+        try:
+            v = float(el.text.strip())
+        except ValueError:
+            continue
+        k = (ns, name, cr, ur)
+        if k in seen:
+            continue
+        seen.add(k)
+        r = dict(ctx[cr], val=int(v) if v.is_integer() else v, accn=acc, form=form, filed=filed, fy=None, fp=None)
+        out.setdefault(ns, {}).setdefault(name, {}).setdefault(unit[ur], []).append(r)
+    return out
+
+
+def fill_missing(cik, cf):
+    """companyfacts 漏收的新財報：從 submissions 找出來逐份讀 instance 補進 cf。回傳補了幾份"""
+    last = max((r.get("filed", "") for ns in cf.get("facts", {}).values() for node in ns.values()
+                for lst in node.get("units", {}).values() for r in lst), default="")
+    try:
+        r = sec(f"https://data.sec.gov/submissions/CIK{cik:010d}.json")["filings"]["recent"]
+    except Exception as e:
+        print("submissions 讀取失敗：", cik, e, file=sys.stderr); return 0
+    n = 0
+    for i, form in enumerate(r["form"]):
+        if form not in ("10-Q", "10-K") or not r["isXBRL"][i] or r["filingDate"][i] <= last:
+            continue
+        try:
+            add = xbrl_instance(cik, r["accessionNumber"][i], form, r["filingDate"][i])
+        except Exception as e:
+            print("XBRL instance 讀取失敗：", cik, r["accessionNumber"][i], e, file=sys.stderr); continue
+        for ns, tags in add.items():
+            for nm, units in tags.items():
+                node = cf.setdefault("facts", {}).setdefault(ns, {}).setdefault(nm, {"units": {}})
+                for u, rows in units.items():
+                    node.setdefault("units", {}).setdefault(u, []).extend(rows)
+        n += 1
+    return n
+
+
+# 2026-12-01：換成控股公司新登記（新 CIK）的公司，舊 CIK 的歷史財報接在前面（同一期間 merged() 會取最新申報那筆）
+# XOM：2026 年 5 月起由 ExxonMobil Holdings（2115436）申報，舊 Exxon Mobil Corp（34088）到 26Q1；BLK：2024 年 10 月起新 BlackRock（2012383），舊 BlackRock Finance（1364742）到 24Q2
+CIK_OLD = {2115436: [34088], 2012383: [1364742]}
+
+
 def build_fin(cik):
     cf = sec(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")
+    for oc in CIK_OLD.get(cik, []):
+        try:
+            of = sec(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{oc:010d}.json")
+        except Exception as e:
+            print("舊 CIK", oc, "讀取失敗：", e, file=sys.stderr); continue
+        for ns, tags in of.get("facts", {}).items():
+            dst = cf.setdefault("facts", {}).setdefault(ns, {})
+            for n, node in tags.items():
+                d = dst.setdefault(n, {"units": {}})
+                for u, rows in node.get("units", {}).items():
+                    d.setdefault("units", {}).setdefault(u, [])
+                    d["units"][u] = rows + d["units"][u]
+    try:
+        k = fill_missing(cik, cf)
+        if k:
+            print(f"CIK {cik}：companyfacts 漏收，直接讀 {k} 份財報 XBRL 補上")
+            cf["_filled"] = k
+    except Exception as e:
+        print("fill_missing 失敗：", cik, e, file=sys.stderr)
     splits = split_events(cf)
     usd = lambda u: u == "USD"
     ps = lambda u: "/" in u and u.upper().startswith("USD")
@@ -684,7 +812,8 @@ def build(tk, cik_map, today=None):
     elif cik and len(Q) < 4:
         note.append(f"上市不久，財報只有 {len(Q)} 季，歷史資料不足")
     if sfix:
-        note.append("EPS 與股數為推算：多類股公司只申報 class A 維度的 EPS，改用年報 淨利÷稀釋 EPS 推算股數（逐季內插）")
+        note.append("EPS 與股數為推算：SEC 沒有 B 股 EPS，用 淨利 ÷ 平均約當 B 股股數（A 股 ×1500，逐季內插）" if tk in SHARE_SET else
+                    "EPS 與股數為推算：多類股公司只申報 class A 維度的 EPS，改用年報 淨利÷稀釋 EPS 推算股數（逐季內插）")
     if stale:
         note.append(f"SEC 最新財報只到 {Q[-1]['cal']}，資料過舊，本益比／淨值比不計算")
     if tk in ADR:
