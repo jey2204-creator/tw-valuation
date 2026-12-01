@@ -551,15 +551,18 @@ def xbrl_instance(cik, acc, form, filed):
 
 def fill_missing(cik, cf):
     """companyfacts 漏收的新財報：從 submissions 找出來逐份讀 instance 補進 cf。回傳補了幾份"""
-    last = max((r.get("filed", "") for ns in cf.get("facts", {}).values() for node in ns.values()
-                for lst in node.get("units", {}).values() for r in lst), default="")
+    # 已收的財報＝損益科目（營收／淨利／EPS 任一）有事實的申報編號；只看近 450 天的 10-Q／10-K
+    # （不能用「最晚申報日」判斷：companyfacts 也收 8-K、S-8 等表單，日期會比漏收的 10-Q 還新）
+    have = {r.get("accn") for ns in ("us-gaap", "ifrs-full") for nm in REV + NI + EPS
+            for lst in cf.get("facts", {}).get(ns, {}).get(nm, {}).get("units", {}).values() for r in lst}
+    last = (dt.date.today() - dt.timedelta(days=450)).isoformat()
     try:
         r = sec(f"https://data.sec.gov/submissions/CIK{cik:010d}.json")["filings"]["recent"]
     except Exception as e:
         print("submissions 讀取失敗：", cik, e, file=sys.stderr); return 0
     n = 0
     for i, form in enumerate(r["form"]):
-        if form not in ("10-Q", "10-K") or not r["isXBRL"][i] or r["filingDate"][i] <= last:
+        if form not in ("10-Q", "10-K") or not r["isXBRL"][i] or r["filingDate"][i] <= last or r["accessionNumber"][i] in have:
             continue
         try:
             add = xbrl_instance(cik, r["accessionNumber"][i], form, r["filingDate"][i])
