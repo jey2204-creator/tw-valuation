@@ -31,6 +31,10 @@ jobs:
               c = int(t) if t.isdigit() else cik[t]   # 數字＝直接給 CIK（查舊公司實體）
               cf = F.sec(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{c:010d}.json")
               print(f"===== {t} CIK {c} {cf.get('entityName')} =====")
+              sub = F.sec(f"https://data.sec.gov/submissions/CIK{c:010d}.json")
+              r = sub["filings"]["recent"]
+              fl = [(r["filingDate"][i], r["form"][i], r["reportDate"][i], r["isXBRL"][i]) for i in range(len(r["form"])) if r["form"][i] in ("10-Q", "10-K", "8-K12B", "10-Q/A", "10-K/A")][:6]
+              print("  最近申報：", fl, " 前名：", [x.get("name") for x in sub.get("formerNames", [])][:3])
               for ns in sorted(cf["facts"]):   # 含公司自訂科目（例如 brk:）
                   for n, node in sorted(cf["facts"].get(ns, {}).items()):
                       if not pat.search(n): continue
