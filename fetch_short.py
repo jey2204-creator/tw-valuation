@@ -11,6 +11,10 @@
    "r": {代號: [停券起日(最後回補日), 停券迄日, 原因]}}
   不在 s 裡的股票＝不是信用交易股（不能融券）。
 診斷 data/short_diag.json（欄位名稱、筆數、找到的 OpenAPI 路徑）。
+2026-12-01：券資比前 50（掃描頁「🩳 券資比前50」）→ data/srk/YYYYMMDD.json（每個交易日一檔，不再改動）＋ data/srk.json（網頁讀這個）
+  券資比% ＝ 融券餘額 ÷ 融資餘額 × 100；門檻 融資餘額 ≥ 500 張（避免分母太小灌出假的高券資比）、不含 ETF、只收 list.json 的上市櫃股票。
+  日檔：{"L":[[代號,券資比%,融券張,融券增減,融資張]…前 100],"O":[…]}；srk.json：{asof, days:[新→舊 最多 30 天], top:50, min:500, d:{日期:{L:[…前50],O:[…前50]}}}
+  第一次執行往回補近 30 個交易日（交易日取 data/rank/ 的日檔）；之後每次只補缺的，最多 SRK_BUDGET 秒。
 用法：python fetch_short.py
 """
 import json, sys, time, datetime as dt
@@ -236,6 +240,70 @@ def stop_list(rows):
     return out
 
 
+SRK, SRK_DAYS, SRK_TOP, SRK_MIN, SRK_BUDGET = OUT / "srk", 30, 50, 500, 6 * 60
+
+
+def srk_rows(s, mk):
+    """{代號:[融券,限額,增減,融資,…]} → {"L":[…],"O":[…]} 依券資比排序，各留前 100"""
+    rows = {"L": [], "O": []}
+    for c, v in s.items():
+        m = {"上市": "L", "上櫃": "O"}.get(mk.get(c))
+        sb, dv, mb = v[0], v[2], v[3]
+        if not m or c.startswith("00") or not mb or mb < SRK_MIN or not sb:
+            continue
+        rows[m].append([c, round(sb / mb * 100, 1), int(sb), int(dv or 0), int(mb)])
+    return {m: sorted(r, key=lambda x: -x[1])[:SRK_TOP * 2] for m, r in rows.items()}
+
+
+def srk(s_today, md):
+    T0 = time.time()
+    try:
+        mk = {r[0]: r[2] for r in json.loads((OUT / "list.json").read_text("utf-8"))}
+    except Exception as e:
+        diag["srk"] = f"ERR list.json {e}"
+        return
+    SRK.mkdir(parents=True, exist_ok=True)
+    if md and s_today:
+        r = srk_rows(s_today, mk)
+        if r["L"] and r["O"]:
+            (SRK / f"{md}.json").write_text(json.dumps(r, separators=(",", ":")), "utf-8")
+    tdays = sorted({f.stem for f in (OUT / "rank").glob("2*.json")}, reverse=True)[:SRK_DAYS]
+    have = {f.stem for f in SRK.glob("2*.json")}
+    got, errs = 0, []
+    for ds in [d for d in tdays if d not in have and (not md or d < md)]:
+        if time.time() - T0 > SRK_BUDGET or len(errs) >= 4:
+            break
+        d = dt.date(int(ds[:4]), int(ds[4:6]), int(ds[6:]))
+        try:
+            L, O = twse_margin(d), tpex_margin(d)
+        except Exception as e:
+            errs.append(f"{ds}: {e}"[:120])
+            continue
+        if not L or not O:
+            errs.append(f"{ds}: 上市{'有' if L else '無'} 上櫃{'有' if O else '無'}")
+            continue
+        r = srk_rows({**L, **O}, mk)
+        (SRK / f"{ds}.json").write_text(json.dumps(r, separators=(",", ":")), "utf-8")
+        got += 1
+    files = sorted(SRK.glob("2*.json"), reverse=True)
+    for f in files[SRK_DAYS + 10:]:
+        f.unlink()
+    days = [f.stem for f in files[:SRK_DAYS]]
+    d = {}
+    for ds in days:
+        try:
+            r = json.loads((SRK / f"{ds}.json").read_text("utf-8"))
+        except Exception:
+            continue
+        d[ds] = {m: r.get(m, [])[:SRK_TOP] for m in ("L", "O")}
+    days = [x for x in days if x in d]
+    if days:
+        (OUT / "srk.json").write_text(json.dumps({"asof": days[0], "days": days, "top": SRK_TOP, "min": SRK_MIN, "d": d},
+                                                ensure_ascii=False, separators=(",", ":")), "utf-8")
+    diag["srk"] = {"days": len(days), "asof": days[0] if days else None, "backfill": got, "errs": errs[:8], "sec": int(time.time() - T0)}
+    print("srk:", json.dumps(diag["srk"], ensure_ascii=False))
+
+
 def main():
     today = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).date()
     s, md = {}, None
@@ -295,6 +363,10 @@ def main():
         res[c] = [int(sb), int(sl) if sl is not None else None, int(dv), int(mb) if mb is not None else None, m]
     out = {"upd": dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M"), "md": md, "fd": fd, "s": res, "r": stop}
     (OUT / "short.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    try:
+        srk(s, md)
+    except Exception as e:
+        diag["srk"] = f"ERR {e}"[:200]
     diag["out"] = {"md": md, "fd": fd, "n": len(res), "flat": len(flat), "flatmarks": {k: sum(1 for v in flat.values() if k in v) for k in "FXBL"}, "stop": len(stop), "N": sum(1 for v in res.values() if "N" in v[4])}
     (OUT / "short_diag.json").write_text(json.dumps(diag, ensure_ascii=False, indent=1), "utf-8")
     print(json.dumps(diag["out"], ensure_ascii=False))
