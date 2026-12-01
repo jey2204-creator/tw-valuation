@@ -318,7 +318,7 @@ body.dense #tList.ix td.sk .cd{max-width:2.4em}body.dense .lst .sub{font-size:10
 .pill.o{background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:500}
 /* ---- ✏️ 編輯主題：#edit 主題清單、#edit/{id} 單一主題。存在這支手機的 localStorage usThemeCfg，跟台股站的設定分開 ---- */
 h2.sec .act{font-size:12.5px;font-weight:700;letter-spacing:0;color:var(--accent);text-decoration:none;white-space:nowrap}
-#themePage .top .sp{font-size:13px}
+#themePage .top .sp{font-size:13px}#tScan+#tEdit{margin-left:0}
 .ehead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:12px;font-size:13px}
 .ehead a{color:var(--accent);text-decoration:none}
 .ed h1{font-size:22px;font-weight:900;margin:6px 0 0;line-height:1.3}
@@ -405,7 +405,7 @@ html{scroll-behavior:smooth}
 
 <!-- ===== 主題頁：#t/主題代號（與台股站相同） ===== -->
 <div id="themePage" hidden>
-  <div class="top"><a href="#">← 全部主題</a><button type="button" class="dns" id="tDense"></button><a class="sp" id="tEdit" href="#edit">✏️ 編輯這個主題</a></div>
+  <div class="top"><a href="#">← 全部主題</a><button type="button" class="dns" id="tDense"></button><a class="sp" id="tScan" href="scan.html" title="這個主題的成份股 K 線小卡一次看">📊 K線</a><a class="sp" id="tEdit" href="#edit">✏️ 編輯這個主題</a></div>
   <h1 id="tName"></h1>
   <p class="tsum" id="tSum"></p>
   <div class="tearn" id="tEarn"></div>
@@ -1552,7 +1552,7 @@ function themeRender(tid){
   const t=THEMES.find(x=>x.id===tid);if(!t){location.replace('#');return}
   CUR_T=tid;LAST_T=tid;try{sessionStorage.setItem('lastTheme',tid)}catch(e){}
   IXC=t.id==='ndx'?NDX:t.id==='dji'?DJI:SOX;
-  document.title=`${t.name.replace(/^\S+\s/,'')} 美股估值看板`;$('tName').textContent=t.name;$('tEdit').href='#edit/'+tid;
+  document.title=`${t.name.replace(/^\S+\s/,'')} 美股估值看板`;$('tName').textContent=t.name;$('tEdit').href='#edit/'+tid;$('tScan').href='scan.html#'+encodeURIComponent(tid);
   const it=itemsOf(t),ids=it.map(s=>s.id),A={};['ry','ey','pe','peg','pb','mtd'].forEach(k=>A[k]=agg(it,k));
   const sm=median(ids.map(i=>sal(i,'med')));
   const b=(a,f,c)=>a.v==null?(ST_OK?'—':'…'):`<b class="${c||''}">${f(a.v)}</b>${cvT(a)}`;
