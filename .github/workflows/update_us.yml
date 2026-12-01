@@ -38,6 +38,10 @@ jobs:
           SEC_UA: ${{ secrets.SEC_UA }}
           FORCE: ${{ github.event.inputs.force_salary || '' }}
         run: python us/fetch_salary.py ${{ github.event.inputs.tickers }}
+      - name: K 線掃描小檔 → scan.json（掃描頁一次讀整面）
+        if: always()
+        continue-on-error: true
+        run: python us/build_scan.py
       - name: 有變動才提交
         if: always()
         run: |

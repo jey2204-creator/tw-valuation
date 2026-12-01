@@ -49,6 +49,10 @@ jobs:
       - name: 美股每檔財報動能＋近一月 → sig.json（台股站主題表的美股燈號）
         if: always()
         run: python us/build_sig.py
+      - name: K 線掃描小檔 → scan.json（掃描頁一次讀整面）
+        if: always()
+        continue-on-error: true
+        run: python us/build_scan.py
       - name: 有變動才提交
         if: always()
         run: |
