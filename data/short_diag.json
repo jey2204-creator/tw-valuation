@@ -1,6 +1,6 @@
 {
  "mL": {
-  "rows": 1314,
+  "rows": 1312,
   "fields": [
    "代號",
    "名稱",
@@ -27,8 +27,9 @@
   ],
   "notes": []
  },
+ "mL_err": "The read operation timed out",
  "mO": {
-  "rows": 924,
+  "rows": 923,
   "fields": [
    "代號",
    "名稱",
@@ -64,7 +65,7 @@
    "11OX  BC",
    "11OX A",
    "61      D",
-   "62   A CD",
+   "62   A  D",
    "@",
    "OX",
    "OX        !",
@@ -294,7 +295,7 @@
    "Reason"
   ],
   "first": {
-   "Date": "1151130",
+   "Date": "1151201",
    "SecuritiesCompanyCode": "00950B",
    "CompanyName": "凱基A級公司債",
    "ShortSaleSuspensionStartDate": "1151126",
@@ -303,7 +304,7 @@
   },
   "sample": [
    {
-    "Date": "1151130",
+    "Date": "1151201",
     "SecuritiesCompanyCode": "00959B",
     "CompanyName": "大華投等美債15Y+",
     "ShortSaleSuspensionStartDate": "1151127",
@@ -311,7 +312,7 @@
     "Reason": ""
    },
    {
-    "Date": "1151130",
+    "Date": "1151201",
     "SecuritiesCompanyCode": "00966B",
     "CompanyName": "統一ESG投等債15+",
     "ShortSaleSuspensionStartDate": "1151126",
@@ -319,7 +320,7 @@
     "Reason": ""
    },
    {
-    "Date": "1151130",
+    "Date": "1151201",
     "SecuritiesCompanyCode": "00983B",
     "CompanyName": "大華優利美公債20",
     "ShortSaleSuspensionStartDate": "1151127",
@@ -329,12 +330,12 @@
   ]
  },
  "out": {
-  "md": "20261130",
+  "md": "20261126",
   "fd": {
    "twse": "20261201",
    "tpex": "20261201"
   },
-  "n": 2238,
+  "n": 2235,
   "flat": 2096,
   "flatmarks": {
    "F": 2096,
@@ -343,6 +344,6 @@
    "L": 1733
   },
   "stop": 41,
-  "N": 142
+  "N": 146
  }
 }
