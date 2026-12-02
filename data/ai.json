@@ -5803,6 +5803,19 @@
    "asof": "2026-11",
    "prev": null,
    "note": "太空 AI 供電屬題材，無 SpaceX 訂單公開證據；列無"
+  },
+  "6538": {
+   "nm": "倉和",
+   "lv": 0,
+   "pct": null,
+   "base": "無 AI 營收",
+   "kind": "none",
+   "what": "太陽能電池產線印刷耗材（網版）；美系客戶 26Q2 啟動產線",
+   "src": "優分析 2026/11/18（26Q3 法說）",
+   "url": "https://uanalyze.com.tw/articles/9326059948",
+   "asof": "2026-11",
+   "prev": null,
+   "note": "太陽能耗材，非 AI；美系客戶未具名，不能直接當 SpaceX 概念；列無"
   }
  }
 }
