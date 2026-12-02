@@ -1,5 +1,5 @@
 name: 外資買賣ETF
-# 外資 ETF 頁（beta_fetf.html／data/fetf.json）。來源：證交所 T86（ETF）、櫃買三大法人；收盤價沿用 data/rank（成交值成交量排行）。
+# 外資 ETF 頁（fetf.html／data/fetf.json）。來源：證交所 T86（ETF）、櫃買三大法人；收盤價沿用 data/rank（成交值成交量排行）。
 on:
   workflow_run:               # 跟在「成交值成交量排行」後面跑（那時 data/rank 已有當天 ETF 收盤）
     workflows: ["成交值成交量排行"]
