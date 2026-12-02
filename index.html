@@ -1747,9 +1747,9 @@ const FM='https://api.finmindtrade.com/api/v4/data';
 let LIST=[],WATCH=[];
 // ---- 投本比自動主題（2026-10-28）：data/itrust_top.json 由 Actions（itrust_top.yml）在 itrust/data.js 推送後抽出
 //      最新名單日的投信前20／外資前20／土洋同買前20，口徑同分享版排行頁預設（買超 ≥0.5 億、市值不限）。
-//      這三個主題每天自動換名單、不可編輯、不佔 ⭐自選 30 檔額度；要長期盯的股票仍由個股頁 ☆ 自己加。
+//      這三個主題每天自動換名單、不可編輯、不佔 ⭐自選 50 檔額度；要長期盯的股票仍由個股頁 ☆ 自己加。
 let NXL='明日';const apF=N=>{if(N.applyFrom)return N.applyFrom;const d=new Date(Date.UTC(+N.asof.slice(0,4),+N.asof.slice(4,6)-1,+N.asof.slice(6)));do{d.setUTCDate(d.getUTCDate()+1)}while(d.getUTCDay()%6===0);return d.toISOString().slice(0,10).replace(/-/g,'')};const nxLab=(af,td)=>{const D=s=>new Date(Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6)));return (D(af)-D(td))/864e5===1?'明日':'週'+'日一二三四五六'[D(af).getUTCDay()]};
-let TOP=null,NT=null,NTN=null;   /* NT＝今日適用的名單（同 XQ）；NTN＝今晚新公布、明日才適用的（沒有就是 null） */const AUTO_IDS=['etf','e50','hp50','itop','ftop','btop','isell','natt','npre','ndis','nend','npost'];const FAVT='_fav';let E50=null,HP50=null,ETFJ=null;const lowT=id=>id===FAVT||id==='fire'||id==='e50'||id==='hp50'||id==='etf';   /* lowT＝找「這檔屬於哪個主題」時最後才考慮的主題 */const isAuto=id=>AUTO_IDS.includes(id)||id===FAVT||id==='fire';
+let TOP=null,NT=null,NTN=null;   /* NT＝今日適用的名單（同 XQ）；NTN＝今晚新公布、明日才適用的（沒有就是 null） */const AUTO_IDS=['etf','e50','hp50','itop','ftop','btop','isell','natt','npre','ndis','nend','npost'];const FAVT='_fav',FAVMAX=50;   /* 2026-12-02：自選上限 30 → 50 */let E50=null,HP50=null,ETFJ=null;const lowT=id=>id===FAVT||id==='fire'||id==='e50'||id==='hp50'||id==='etf';   /* lowT＝找「這檔屬於哪個主題」時最後才考慮的主題 */const isAuto=id=>AUTO_IDS.includes(id)||id===FAVT||id==='fire';
 // ---- 自選加入紀錄（2026-11-17）：favMeta={代號:[加入日,加入時最新收盤,該收盤日期]}；沒紀錄的（舊自選）從第一次看到的那天起算 ----
 const twToday=()=>new Date(Date.now()+8*3600e3).toISOString().slice(0,10).replace(/-/g,'');
 function favMetaFix(){const f=store.get('fav')||[],m=store.get('favMeta')||{},o={};let ch=false;
@@ -3124,7 +3124,7 @@ function hotPaint(){
     return `<a href="#${id}">${nameOf(id)}</a> <span class="${sign(ch)}">${ch==null?'':pct(ch,1)}</span>${why?`<span class="sm">(${why})</span>`:''}`}).join('、'):'';
   $('hotFoot').innerHTML=MO?`範圍：產業主題＋自選共 ${pool.length} 檔。🔥＝月漲幅 &gt; 0、量比 (5 日均量 ÷ 20 日均量)≥ 1.5、且投信或外資 5 日買超 ≥ 5 日成交量的 1%。是「有資金在推」的訊號，不是買進訊號，要搭配估值位階看。<a href="fstats.html">📊 上榜後勝率統計 ›</a>`
     +(hasH?`<br><b>日期選單</b>可看之前哪些股票上榜 (從 ${ymd(days[0])} 起)；選了舊日期，「數字」預設最新，點一下看當天收盤的數字，還亮著 🔥 的＝今天仍符合。<b>上榜後</b>＝那天收盤 → 最新收盤。<b>🆕新進</b>＝前一個交易日還沒有 🔥；<b>連 N 天</b>＝連續符合的交易日數。<b>橘底 ⚠</b>＝這個進場時機過去抱 10 日輸大盤 2 個百分點以上；<b>短線</b>＝同時是注意股，過去 5 日有超額、10 日倒輸 (都依統計頁的數字即時判斷)。大戶/股東一律是最新一週。`:'')
-    +` 資料 ${ymd(MO.asof)} <span style="opacity:.5">v1202e</span>`:'第一次需要回補約 3 個月的歷史資料，Actions 跑完後就會出現。';
+    +` 資料 ${ymd(MO.asof)} <span style="opacity:.5">v1202h</span>`:'第一次需要回補約 3 個月的歷史資料，Actions 跑完後就會出現。';
 }
 document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='hotBox'&&e.target.open&&!FH)fhLoad().then(()=>{try{hotPaint()}catch(err){}})},true);
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='fhDay'){HDAY=e.target.value;hotPaint()}});
@@ -3188,7 +3188,7 @@ function showTheme(tid){
   $('tTbl').dataset.sort=TKEEP||'';TKEEP='';$('tTbl').dataset.note=t.auto?'1':'';table($('tTbl'),t.stocks);
   if(t.favt&&!NLOAD)ntLoad().then(()=>{if(decodeURIComponent(location.hash.slice(1))==='t/'+tid){applyCfg();showTheme(tid)}}).catch(()=>{});
   if(t.notice)$('tSum').innerHTML=`${ntHead(t.id)}${t.desc}。<b>列注意不是買進訊號</b>——常見高開低走；自選股出現在這裡請當減碼提醒。看原因全文與處置細節：<a href="notice.html#${t.id==='natt'?'att':t.id==='npre'?'pre':'dis'}">注意/處置頁 →</a><br>`+$('tSum').innerHTML;
-  else if(t.favt)$('tSum').innerHTML=`<span class="asof">⭐ 自選 ${ids.length}/30 檔・${store.get('syncCode')?'已開雲端同步':'只存在這支手機'}</span><br>${ids.length?'按右上「✏️ 編輯」可搜尋加入、拖曳排序、移除；個股頁按 ☆ 也會進來。股名下方「28天 +5.2%」＝加入自選幾天、加入後的漲跌 (點一下看基準日)。':'還沒有自選：按右上「✏️ 編輯」搜尋加入，或在個股頁按「☆ 加入自選」。'}<br>`+(ids.length?$('tSum').innerHTML:'');
+  else if(t.favt)$('tSum').innerHTML=`<span class="asof">⭐ 自選 ${ids.length}/${FAVMAX} 檔・${store.get('syncCode')?'已開雲端同步':'只存在這支手機'}</span><br>${ids.length?'按右上「✏️ 編輯」可搜尋加入、拖曳排序、移除；個股頁按 ☆ 也會進來。股名下方「28天 +5.2%」＝加入自選幾天、加入後的漲跌 (點一下看基準日)。':'還沒有自選：按右上「✏️ 編輯」搜尋加入，或在個股頁按「☆ 加入自選」。'}<br>`+(ids.length?$('tSum').innerHTML:'');
   else if(t.hp50)$('tSum').innerHTML=`<span class="asof">🔄 收盤日 ${HP50.asof.slice(0,4)}/${HP50.asof.slice(4,6)}/${HP50.asof.slice(6)}・每個交易日盤後自動更新，不可編輯、不佔自選額度</span><br>${t.desc}，第 50 名收盤 ${(HP50.stocks[HP50.stocks.length-1]||[])[1]??'—'} 元。<b>高價不代表貴</b>：股價高低跟股本大小有關，貴不貴請看本益比、PEG。名單每天跟著收盤換，中位數漲跌會受換股影響。${(()=>{const c=HP50.chg;if(!c||c.d!==HP50.asof||!c.prev)return '';const nm=a=>(a||[]).map(nameOf).join('、')||'無';return `<br>🔁 ${+c.d.slice(4,6)}/${+c.d.slice(6)} 對比 ${+c.prev.slice(4,6)}/${+c.prev.slice(6)}：新上榜 <strong>${nm(c.in)}</strong>・掉出 <strong>${nm(c.out)}</strong>`})()}<br>`+$('tSum').innerHTML;
   else if(t.e50)$('tSum').innerHTML=`<span class="asof">🔄 持股日 ${E50.asof.slice(0,4)}/${E50.asof.slice(4,6)}/${E50.asof.slice(6)}・盤後自動更新，換股會自動跟上</span><br>${t.desc}；每年 3/6/9/12 月換股。股名下方「權重59.34%」＝占 0050 淨值的比重；台積電一檔就占約六成，所以這裡的中位數不代表 0050 本身的表現，比較適合拿來一次掃大型股。${(()=>{const c=E50.chg;if(!c||!c.d)return '';const U=d=>Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6));if((U(E50.asof)-U(c.d))/864e5>45)return '';const nm=a=>(a||[]).map(nameOf).join('、')||'無';return `<br>🔁 最近換股 ${+c.d.slice(4,6)}/${+c.d.slice(6)}：納入 <strong>${nm(c.in)}</strong>・剔除 <strong>${nm(c.out)}</strong>`})()}<br>`+$('tSum').innerHTML;
   else if(t.fire)$('tSum').innerHTML=`<span class="asof">🔥 ${FCUR===MO.asof?'訊號日':'歷史'} ${ntMd(FCUR)} (${ntWk(FCUR)})・</span>${FCUR!==MO.asof&&FH&&MODE==='m'?` <button type="button" id="fTMode" class="ntm">數字 <i data-p="now" class="${FTMODE==='now'?'on':''}">最新</i><i data-p="day" class="${FTMODE==='day'?'on':''}">${ntMd(FCUR)}當日</i></button>`:''}<span class="asof">範圍 主題＋自選 ${FIREPOOL} 檔・盤後更新</span><br>${ids.length?'':`<b style="font-size:15px">${FCUR===MO.asof?'今天':'這天'}沒有命中</b><br>`}${FH?'':'⏳ 讀取歷史中…<br>'}🔥＝${t.desc}。是「有資金在推」的訊號，不是買進訊號，要搭配估值位階看。<b>🆕新進</b>＝前一交易日沒有；<b>連N天</b>＝連續符合天數；<b>至今</b>＝那天收盤 → 最新收盤 (已還原除權息)。標題旁切換日期，離開這頁回到最新。掉出名單、過去統計：首頁「🔥 主力訊號」列。<br>`+(ids.length?$('tSum').innerHTML:'')
@@ -3219,7 +3219,7 @@ function stockExtras(id){
   pnPaint(id,bt);
   $('peers').innerHTML=mine.map(t=>`<span>${t.name.split(' ')[0]}</span>`+t.stocks.map(([s])=>`<a href="#${s}" class="${s===id?'cur':''}">${nameOf(s)}</a>`).join('')).join('<br style="flex-basis:100%">');
 }
-$('fav').addEventListener('click',()=>{const id=D&&D.id;if(!id)return;let f=store.get('fav')||[];if(f.includes(id))f=f.filter(x=>x!==id);else if(f.length>=30){$('fav').textContent='自選已滿 30 檔';setTimeout(()=>stockExtras(id),2500);return}else f=[...f,id];store.set('fav',f);applyCfg();stockExtras(id)});
+$('fav').addEventListener('click',()=>{const id=D&&D.id;if(!id)return;let f=store.get('fav')||[];if(f.includes(id))f=f.filter(x=>x!==id);else if(f.length>=FAVMAX){$('fav').textContent='自選已滿 '+FAVMAX+' 檔';setTimeout(()=>stockExtras(id),2500);return}else f=[...f,id];store.set('fav',f);applyCfg();stockExtras(id)});
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));bkTrack(h);try{applyCfg()}catch(e){}
   const show=v=>{pnShut();if(v!=='stock'){$('pnav').hidden=true;document.body.classList.remove('pn')}document.body.dataset.view=v;['home','theme','tlist','tedit','flist','srank','hmap'].forEach(k=>$(k).hidden=v!==k)};
@@ -3354,7 +3354,7 @@ $('olist').addEventListener('click',e=>{
 // ---- 自選排序（#f）：fav = [代號…]，順序就是首頁自選表的預設順序 ----
 let favUndo=null;
 function renderFav(){
-  const f=store.get('fav')||[];$('fCnt').textContent=`${f.length}/30 檔`;
+  const f=store.get('fav')||[];$('fCnt').textContent=`${f.length}/${FAVMAX} 檔`;
   $('fRows').innerHTML=f.length?f.map(id=>`<div class="erow" data-id="${id}"><a class="grow" href="#${id}" style="color:inherit;text-decoration:none"><b>${esc(nameOf(id))} <span class="cd">${id}</span></b>${sv(id,'close')!=null?`<small>${fmt(sv(id,'close'),sv(id,'close')<100?2:sv(id,'close')<1000?1:0)}${cap(id)!=null?'・市值 '+capTxt(cap(id)):''}${favNote(id,1)}</small>`:`<small>${favNote(id,1).slice(1)}</small>`}</a><button type="button" class="ib" data-del aria-label="移除 ${esc(nameOf(id))}">✕</button><span class="drag" aria-hidden="true">⠿</span></div>`).join('')
     :'<p class="foot" style="padding:8px 12px">還沒有自選。在上面的搜尋框輸入代號或名稱加入。</p>';
 }
@@ -3372,7 +3372,7 @@ if(window.Sortable){
   Sortable.create($('eStocks'),{...SORT,draggable:'.erow',onEnd(){ED.stocks=[...$('eStocks').querySelectorAll('input[data-i]')].map(inp=>[ED.stocks[+inp.dataset.i][0],inp.value]);drawStocks()}});
 }
 $('bkCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('bk').value);$('bkMsg').textContent='已複製設定碼'}catch(e){$('bk').select();$('bkMsg').textContent='請長按選取後複製'}});
-$('bkLoad').addEventListener('click',()=>{try{const c=JSON.parse($('bk').value);if(!c||typeof c!=='object'||!('themes' in c))throw 0;cfgSave({order:c.order||[],hidden:c.hidden||[],themes:c.themes||{}});if(Array.isArray(c.fav))store.set('fav',c.fav.filter(x=>/^\d{4,6}[A-Z]?$/.test(x)).slice(0,30));renderOrder();$('bkMsg').textContent=Array.isArray(c.fav)?`已匯入 (含自選 ${c.fav.length} 檔)`:'已匯入 (這份設定碼沒有自選)'}catch(e){$('bkMsg').textContent='設定碼格式不對：請貼上完整的設定碼 ({ 開頭、} 結尾)'}});
+$('bkLoad').addEventListener('click',()=>{try{const c=JSON.parse($('bk').value);if(!c||typeof c!=='object'||!('themes' in c))throw 0;cfgSave({order:c.order||[],hidden:c.hidden||[],themes:c.themes||{}});if(Array.isArray(c.fav))store.set('fav',c.fav.filter(x=>/^\d{4,6}[A-Z]?$/.test(x)).slice(0,FAVMAX));renderOrder();$('bkMsg').textContent=Array.isArray(c.fav)?`已匯入 (含自選 ${c.fav.length} 檔)`:'已匯入 (這份設定碼沒有自選)'}catch(e){$('bkMsg').textContent='設定碼格式不對：請貼上完整的設定碼 ({ 開頭、} 結尾)'}});
 let oUndo=null;
 $('oReset').addEventListener('click',()=>{const c=cfgGet();if(!c.order.length){$('oMsg').textContent='目前已經是預設排序';return}
   oUndo=c.order.slice();c.order=[];cfgSave(c);renderOrder();
@@ -3447,7 +3447,7 @@ function eSearch(){
   const hit=LIST.filter(s=>s[0].startsWith(v)||s[1].toLowerCase().includes(lv)).sort((a,b)=>(b[0].startsWith(v)-a[0].startsWith(v))||a[0].localeCompare(b[0])).slice(0,12);
   box.innerHTML=hit.length?hit.map(s=>has.has(s[0])?row(s).replace('<button','<button disabled').replace('</button>','<span class="rmeta">已在清單</span></button>'):row(s)).join(''):'<div class="rhead">找不到符合的股票</div>';box.hidden=false;
 }
-// ---- 編輯自選頁搜尋加入（2026-11-17）：加在最後、可連續加；滿 30 檔要先移除 ----
+// ---- 編輯自選頁搜尋加入（2026-11-17）：加在最後、可連續加；滿 50 檔要先移除 ----
 function fSearch(){
   const v=$('fQ').value.trim(),box=$('fRes');if(!v){box.hidden=true;return}
   const lv=v.toLowerCase(),has=new Set(store.get('fav')||[]);
@@ -3459,9 +3459,9 @@ $('fQ').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('fRes').que
 $('fRes').addEventListener('mousedown',e=>e.preventDefault());
 $('fRes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
   const id=b.dataset.id,f=store.get('fav')||[];if(f.includes(id))return;
-  if(f.length>=30){$('fRes').hidden=true;$('fAddMsg').textContent='自選已滿 30 檔，先按 ✕ 移除不看的再加';return}
+  if(f.length>=FAVMAX){$('fRes').hidden=true;$('fAddMsg').textContent='自選已滿 '+FAVMAX+' 檔，先按 ✕ 移除不看的再加';return}
   store.set('fav',[...f,id]);applyCfg();$('fQ').value='';$('fRes').hidden=true;renderFav();$('fMsg').textContent='';
-  $('fAddMsg').textContent=`已加入 ${nameOf(id)} (${f.length+1}/30)，可以繼續輸入下一檔`;$('fQ').focus()});
+  $('fAddMsg').textContent=`已加入 ${nameOf(id)} (${f.length+1}/${FAVMAX})，可以繼續輸入下一檔`;$('fQ').focus()});
 $('eQ').addEventListener('input',eSearch);
 $('eQ').addEventListener('keydown',e=>{if(e.key==='Enter'){const b=$('eRes').querySelector('button:not([disabled])');if(b)b.click()}if(e.key==='Escape'){$('eRes').hidden=true}});
 $('eRes').addEventListener('mousedown',e=>e.preventDefault());
@@ -3579,7 +3579,7 @@ async function pull(){if(!code||busy)return;busy=true;paint();
     if(row.updated_at!==meta.ts){                    // 雲端比上次看到的新
       const L=local(),R=row.data||{};let fav=R.fav||[],cfg=('cfg' in R)?R.cfg:null,merged=false;
       if(meta.dirty){                                // 兩邊都改過 → 合併（聯集，雲端順序在前）
-        fav=[...fav,...L.fav.filter(x=>!fav.includes(x))].slice(0,30);
+        fav=[...fav,...L.fav.filter(x=>!fav.includes(x))].slice(0,50);
         if(L.cfg)cfg=L.cfg;merged=true;lastMerged=true}
       {const fm={...(R.fm||{})};Object.entries(L.fm||{}).forEach(([k,v])=>{if(!fm[k]||v[0]<fm[k][0])fm[k]=v});raw('favMeta',fm)}
       raw('fav',fav);if(cfg)raw('themeCfg',cfg);else{raw('themeCfg',null);try{localStorage.removeItem('themeCfg')}catch(e){}}

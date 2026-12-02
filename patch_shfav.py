@@ -7,7 +7,7 @@
 起因：世杰 12/2 21:42 貼掃描頁截圖說「我想快速加自選股」；21:45 選「照 ① 出 beta」。
 做法（只改 scan.html 前端）：
   - 放大卡（K 線與估值兩種）「🔍AI」左邊加 ☆/★ 鈕：點一下加入自選、再點一下移除；底部跳出提示。
-  - 跟首頁同一份 localStorage fav（上限 30）；同時寫 favMeta（加入日、最近一根收盤、該收盤日）
+  - 跟首頁同一份 localStorage fav（上限 50，12/2 22:00 世杰要求由 30 放寬）；同時寫 favMeta（加入日、最近一根收盤、該收盤日）
     → 首頁自選股主題的「加入天數／加入後漲跌」照常運作；有開雲端同步就把 syncMeta.dirty 設成 true，
     下次開首頁會自動上傳。
   - 同一次瀏覽內移除再加回 → 還原原本的加入日。
@@ -49,8 +49,8 @@ rep("""<article class="km${v?'':' vld'}${v&&v.mainPct>=80?' hot':''}" data-i="${
 
 # 3) 放大卡按鈕＋邏輯
 rep("function askA(r){if(r.ov)return ovAsk(r);return `<a class=\"askai\"",
-    "// ---- 2026-12-02：放大卡 ☆/★ 快速加自選（跟首頁同一份 fav／favMeta；上限 30） ----\n"
-    "const FVMAX=30,FVU={},fvList=()=>(store.get('fav')||[]).filter(x=>/^\\d{4,6}[A-Z]?$/.test(x)),fvOk=c=>/^\\d{4}$/.test(c)&&!isEtfC(c);\n"
+    "// ---- 2026-12-02：放大卡 ☆/★ 快速加自選（跟首頁同一份 fav／favMeta；上限 50） ----\n"
+    "const FVMAX=50,FVU={},fvList=()=>(store.get('fav')||[]).filter(x=>/^\\d{4,6}[A-Z]?$/.test(x)),fvOk=c=>/^\\d{4}$/.test(c)&&!isEtfC(c);\n"
     "const fvCls=c=>cur&&cur.id==='_fav'?'':fvList().includes(c)?' fv':'';\n"
     "const fvBtn=c=>{if(!fvOk(c))return '';const on=fvList().includes(c);return `<button type=\"button\" class=\"fvb\" data-c=\"${esc(c)}\" aria-pressed=\"${on}\" aria-label=\"${on?'從自選移除':'加入自選'}\">${on?'★':'☆'}</button>`};\n"
     "function fvToast(t){let el=$('fvT');if(!el){el=document.createElement('div');el.id='fvT';document.body.appendChild(el)}el.textContent=t;el.hidden=false;clearTimeout(fvToast.tm);fvToast.tm=setTimeout(()=>{el.hidden=true},2600)}\n"
@@ -67,7 +67,7 @@ rep("function askA(r){if(r.ov)return ovAsk(r);return `<a class=\"askai\"",
 
 # 4) 頁尾說明＋版本
 rep("紅框＝今天上漲且觸及前 20 日高；",
-    "紅框＝今天上漲且觸及前 20 日高；放大卡的 <b>☆</b>＝加入自選 (再點一下 ★ 移除；跟首頁 ⭐ 自選同一份、上限 30 檔；ETF 不能加)，小卡左上角 ★＝已在自選；")
+    "紅框＝今天上漲且觸及前 20 日高；放大卡的 <b>☆</b>＝加入自選 (再點一下 ★ 移除；跟首頁 ⭐ 自選同一份、上限 50 檔；ETF 不能加)，小卡左上角 ★＝已在自選；")
 rep('<span style="opacity:.5">v1202f</span>', f'<span style="opacity:.5">{VER}</span>')
 
 open(OUT, 'w', encoding='utf-8').write(s)
