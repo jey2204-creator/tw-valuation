@@ -357,6 +357,8 @@ details.ind.hot summary b{color:var(--up)}
 #home .hhead{padding-top:8px;row-gap:6px}
 #home .hhead h1{font-size:18px}
 #home .hnav{gap:3px}#home .hnav .ghost{font-size:12px;padding:2px 7px}
+.hnav .goth{font-family:inherit;line-height:inherit;cursor:pointer;background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700;-webkit-appearance:none;appearance:none;white-space:nowrap}
+#thSec{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 6px)}
 #home .search{margin-top:8px}
 #home .search input{padding-block:6px}
 #home .search+h2.sec{margin:10px 0 6px;align-items:center}
@@ -414,7 +416,7 @@ details.ind.hot summary b{color:var(--up)}
 <body>
 <div class="wrap">
 <section id="home" hidden>
-  <div class="hhead"><h1>台股估值看板</h1><span class="hnav"><a class="ghost" href="flash.html">快訊</a><a class="ghost" href="notice.html">注意</a><a class="ghost" href="health.html">體檢</a><a class="ghost" href="us/">美股</a><a class="ghost" href="jp/">日股</a><a class="ghost" href="kr/">韓股</a></span></div>
+  <div class="hhead"><h1>台股估值看板</h1><span class="hnav"><button type="button" class="ghost goth" id="goTh" aria-label="跳到產業主題">主題↓</button><a class="ghost" href="flash.html">快訊</a><a class="ghost" href="notice.html">注意</a><a class="ghost" href="health.html">體檢</a><a class="ghost" href="us/">美股</a><a class="ghost" href="jp/">日股</a><a class="ghost" href="kr/">韓股</a></span></div>
   <div class="search" role="search">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
     <input id="q2" type="search" inputmode="search" autocomplete="off" placeholder="輸入代號或名稱，例如 2454、聯發科" aria-label="搜尋股票">
@@ -422,7 +424,7 @@ details.ind.hot summary b{color:var(--up)}
   </div>
   <h2 class="sec"><span>⭐ 自選 <small class="asof" id="favAsof"></small><a class="act" href="#f" id="favEdit" hidden aria-label="自選排序" title="自選排序">✏️</a><a class="act" href="#e" id="favCloud" hidden aria-label="雲端同步" title="雲端同步">☁️</a></span><span class="segw"><span class="segm" data-seg></span><button type="button" class="dns" data-dense></button></span></h2><p class="asofN" id="asofNote" hidden></p>
   <div id="favBox"></div>
-  <h2 class="sec"><span>產業主題 <small><span id="sumAsof"></span>・中位數</small></span><span><button type="button" class="act" id="noteBtn" aria-expanded="false" aria-label="說明">ⓘ</button><a class="act" href="#h" aria-label="主題熱力圖" title="主題熱力圖">🗺️</a><a class="act" href="#e">✏️ 編輯</a></span></h2>
+  <h2 class="sec" id="thSec"><span>產業主題 <small><span id="sumAsof"></span>・中位數</small></span><span><button type="button" class="act" id="noteBtn" aria-expanded="false" aria-label="說明">ⓘ</button><a class="act" href="#h" aria-label="主題熱力圖" title="主題熱力圖">🗺️</a><a class="act" href="#e">✏️ 編輯</a></span></h2>
   <p class="note hnote" id="homeNote" hidden>點「✏️ 編輯」可新增主題、增減成份股、調整順序 (存在這支手機上)。數字為證交所/櫃買每日資料，本益比空白＝虧損或不適用。</p>
   <div class="tgrid" id="tgrid"></div>
   <div class="hub" id="hub"><a class="srlink" href="scan.html"><b>📈 K 線掃描</b><span>一面小卡掃 K、量、投信外資</span></a><a class="srlink" href="#h"><b>🗺️ 主題熱力圖</b><span>一屏看各主題日/週/月/季強弱</span></a>
@@ -3119,7 +3121,7 @@ function hotPaint(){
     return `<a href="#${id}">${nameOf(id)}</a> <span class="${sign(ch)}">${ch==null?'':pct(ch,1)}</span>${why?`<span class="sm">(${why})</span>`:''}`}).join('、'):'';
   $('hotFoot').innerHTML=MO?`範圍：產業主題＋自選共 ${pool.length} 檔。🔥＝月漲幅 &gt; 0、量比 (5 日均量 ÷ 20 日均量)≥ 1.5、且投信或外資 5 日買超 ≥ 5 日成交量的 1%。是「有資金在推」的訊號，不是買進訊號，要搭配估值位階看。<a href="fstats.html">📊 上榜後勝率統計 ›</a>`
     +(hasH?`<br><b>日期選單</b>可看之前哪些股票上榜 (從 ${ymd(days[0])} 起)；選了舊日期，「數字」預設最新，點一下看當天收盤的數字，還亮著 🔥 的＝今天仍符合。<b>上榜後</b>＝那天收盤 → 最新收盤。<b>🆕新進</b>＝前一個交易日還沒有 🔥；<b>連 N 天</b>＝連續符合的交易日數。<b>橘底 ⚠</b>＝這個進場時機過去抱 10 日輸大盤 2 個百分點以上；<b>短線</b>＝同時是注意股，過去 5 日有超額、10 日倒輸 (都依統計頁的數字即時判斷)。大戶/股東一律是最新一週。`:'')
-    +` 資料 ${ymd(MO.asof)} <span style="opacity:.5">v1202a</span>`:'第一次需要回補約 3 個月的歷史資料，Actions 跑完後就會出現。';
+    +` 資料 ${ymd(MO.asof)} <span style="opacity:.5">v1202b</span>`:'第一次需要回補約 3 個月的歷史資料，Actions 跑完後就會出現。';
 }
 document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='hotBox'&&e.target.open&&!FH)fhLoad().then(()=>{try{hotPaint()}catch(err){}})},true);
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='fhDay'){HDAY=e.target.value;hotPaint()}});
@@ -3479,6 +3481,11 @@ $('eDel').addEventListener('click',()=>{
 });
 $('eReset').addEventListener('click',()=>{const c=cfgGet();delete c.themes[ED.id];cfgSave(c);openEditor(ED.id);$('eMsg').textContent='已還原成預設成份股'});
 addEventListener('hashchange',route);
+(()=>{const b=document.getElementById('goTh'),t=document.getElementById('thSec');if(!b||!t)return;let ro=null,tm=0;
+ const stop=()=>{if(ro){ro.disconnect();ro=null}clearTimeout(tm)};
+ b.addEventListener('click',()=>{stop();const go=()=>t.scrollIntoView({block:'start'});go();
+  if(window.ResizeObserver){ro=new ResizeObserver(go);ro.observe(document.getElementById('home'));tm=setTimeout(stop,4000)}});
+ ['touchstart','wheel','keydown'].forEach(e=>addEventListener(e,stop,{passive:true}))})();
 (async()=>{
   try{const r=await fetch('data/index.json?t='+Date.now());if(r.ok)WATCH=await r.json()}catch(e){}
   try{const r=await fetch('data/list.json?t='+Date.now());if(r.ok)LIST=await r.json()}catch(e){}
