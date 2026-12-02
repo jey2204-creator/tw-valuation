@@ -1,4 +1,4 @@
-"""外資買賣超前 50（個股＋ETF）→ data/frk.json（2026-12-02，世杰：「想看外資買賣超前50名」→ 掃描頁「💵 外資買超前50／💸 外資賣超前50」）
+"""外資／投信買賣超前 50（個股＋ETF）→ data/frk.json（2026-12-02，世杰：「想看外資買賣超前50名」→ 掃描頁「💵 外資買超前50／💸 外資賣超前50」）
 
 不另外抓資料，全部用本站已有的檔案算（所以排在 fetch_fetf.py 後面跑，見 .github/workflows/fetf.yml）：
   個股外資買賣超股數  data/hist/日期.json 的 i[代號][0]（fetch_momentum：證交所 T86／櫃買三大法人，外陸資不含外資自營商）
@@ -19,6 +19,9 @@
                b:[金額買超前50代號], n:[金額賣超前50], bp:[股本%買超前50], np:[股本%賣超前50]}}},
    nm:{ETF代號:[名稱,市場]},
    xk:{days:[舊→新], d:{ETF代號:[[收,張,開,高,低] 或 0,…]}}}   ← 只放 rank.json 的 xk 沒有的 ETF（掃描頁畫 K 線用）
+2026-12-02 20:00 世杰：「想看投信買賣超前50名」→ 同一份檔多放投信（掃描頁「🏦 投信買超前50／🏧 投信賣超前50」）：
+  股數取 data/hist 的 i[代號][1]、data/fetf 的 i[代號][1]；口徑跟外資完全相同（預設金額、含 ETF；股本% 榜 ≥0.5 億、不含 ETF）。
+  d[日期][L|O] 多 tr（＝投信版的 r）、tb／tn／tbp／tnp（＝投信版的 b／n／bp／np）。
 用法：python fetch_frk.py
 """
 import json, re, datetime as dt
@@ -70,23 +73,23 @@ def main():
         m = {}
         p = rec.get("p") or {}
         for c, v in rec["i"].items():
-            if mkt.get(c) and v and v[0] and p.get(c) and p[c][0]:
-                m[c] = (v[0], p[c][0], mkt[c])
+            if mkt.get(c) and v and (v[0] or v[1]) and p.get(c) and p[c][0]:
+                m[c] = (v[0] or 0, p[c][0], mkt[c], v[1] or 0)
         e = load(OUT / "fetf" / f"{d}.json", {}).get("i") or {}
         px = load(OUT / "rank" / f"{d}.json", {}).get("e") or {}
         for c, v in e.items():
             mk = MK.get((names.get(c) or ["", ""])[1])
-            if ETF.match(c) and mk and v and v[0] and px.get(c) and px[c][0]:
-                m[c] = (v[0], px[c][0], mk)
+            if ETF.match(c) and mk and v and (v[0] or v[1]) and px.get(c) and px[c][0]:
+                m[c] = (v[0] or 0, px[c][0], mk, v[1] or 0)
         per[d] = m
     order = [d for d, _ in days]
 
-    def cons(c, i):
-        s = 1 if per[order[i]][c][0] > 0 else -1
+    def cons(c, i, w):
+        s = 1 if per[order[i]][c][w] > 0 else -1
         n = 0
         for k in range(i, len(order)):
             v = per[order[k]].get(c)
-            if not v or (v[0] > 0) != (s > 0):
+            if not v or not v[w] or (v[w] > 0) != (s > 0):
                 break
             n += 1
         return s * n
@@ -95,25 +98,30 @@ def main():
     for i, d in enumerate(order[:SHOW_DAYS]):
         day = {}
         for mk in ("L", "O"):
-            rows = []
-            for c, (v, px, m) in per[d].items():
-                if m != mk:
+            sec = {}
+            for w, pre, rk in ((0, "", "r"), (3, "t", "tr")):          # 0＝外資、3＝投信
+                rows = []
+                for c, v4 in per[d].items():
+                    v, px, m = v4[w], v4[1], v4[2]
+                    if m != mk or not v:
+                        continue
+                    amt = v * px / 1e8
+                    pct = None if ETF.match(c) or not sh.get(c) else v / sh[c] * 100
+                    rows.append((c, amt, v, pct))
+                if not rows:
                     continue
-                amt = v * px / 1e8
-                pct = None if ETF.match(c) or not sh.get(c) else v / sh[c] * 100
-                rows.append((c, amt, v, pct))
-            if not rows:
-                continue
-            b = [r[0] for r in sorted((r for r in rows if r[1] > 0), key=lambda r: -r[1])[:TOP]]
-            n = [r[0] for r in sorted((r for r in rows if r[1] < 0), key=lambda r: r[1])[:TOP]]
-            ok = [r for r in rows if r[3] is not None and abs(r[1]) >= MIN_AMT]
-            bp = [r[0] for r in sorted((r for r in ok if r[3] > 0), key=lambda r: -r[3])[:TOP]]
-            np_ = [r[0] for r in sorted((r for r in ok if r[3] < 0), key=lambda r: r[3])[:TOP]]
-            used = set(b) | set(n) | set(bp) | set(np_)
-            etfs |= {c for c in used if ETF.match(c)}
-            day[mk] = {"r": {c: [round(amt, 2), int(round(v / 1000)), None if pct is None else round(pct, 3), cons(c, i)]
-                             for c, amt, v, pct in rows if c in used},
-                       "b": b, "n": n, "bp": bp, "np": np_}
+                b = [r[0] for r in sorted((r for r in rows if r[1] > 0), key=lambda r: -r[1])[:TOP]]
+                n = [r[0] for r in sorted((r for r in rows if r[1] < 0), key=lambda r: r[1])[:TOP]]
+                ok = [r for r in rows if r[3] is not None and abs(r[1]) >= MIN_AMT]
+                bp = [r[0] for r in sorted((r for r in ok if r[3] > 0), key=lambda r: -r[3])[:TOP]]
+                np_ = [r[0] for r in sorted((r for r in ok if r[3] < 0), key=lambda r: r[3])[:TOP]]
+                used = set(b) | set(n) | set(bp) | set(np_)
+                etfs |= {c for c in used if ETF.match(c)}
+                sec[rk] = {c: [round(amt, 2), int(round(v / 1000)), None if pct is None else round(pct, 3), cons(c, i, w)]
+                           for c, amt, v, pct in rows if c in used}
+                sec.update({pre + "b": b, pre + "n": n, pre + "bp": bp, pre + "np": np_})
+            if sec.get("r"):
+                day[mk] = sec
         if day:
             out[d] = day
     show = [d for d in order[:SHOW_DAYS] if d in out]
