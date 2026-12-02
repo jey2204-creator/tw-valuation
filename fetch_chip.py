@@ -240,6 +240,13 @@ def collect(days):
         if fm.nreq >= MAX_REQ or time.time() - T0 > BUDGET:
             errs.append(f"達到單次上限（{fm.nreq} 次請求），下次繼續回補")
             break
+    try:                                                  # 2026-12-02：三大法人最終版重抓（見 fetch_momentum.inst_refresh）
+        fm.diag = diag
+        errs += fm.inst_refresh(lambda d: load(f"{d:%Y%m%d}"),
+                                lambda d, rec: (CHIP / f"{d:%Y%m%d}.json").write_text(json.dumps(rec, ensure_ascii=False, separators=(",", ":")), "utf-8"),
+                                (twse_inst, tpex_inst), "chip")
+    except Exception as e:
+        errs.append(f"inst_refresh: {e}")
     keep = {d for d, _ in days}
     for f in CHIP.glob("*.json"):
         if f.stem not in keep and f.stem < min(keep):

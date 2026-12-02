@@ -19,7 +19,7 @@
   🔥 = 月% > 0（日曆日、還原價）、量比 ≥ 1.5、且外資或投信 5 日買超 ≥ 5 日成交量的 1%
 用法：python fetch_momentum.py
 """
-import json, sys, time, datetime as dt
+import json, os, sys, time, datetime as dt
 from pathlib import Path
 import urllib.request, urllib.parse
 
@@ -498,9 +498,60 @@ def patch_summary(pdays):
     return f"收盤改用 {day}：{n} 檔"
 
 
+def inst_refresh(load, save, fns, label):
+    """2026-12-02：三大法人「最終版」重抓（世杰選方案 A）。
+    證交所／櫃買下午第一次公布後還會更正少數個股的投信買賣超（每天約 10～30 檔，外資沒差）；
+    本站每個交易日只在下午抓一次 → 存的是初版。這裡在當天 19:00 之後把最近 N 個交易日再抓一次整份覆蓋，
+    成功（上市、上櫃都抓到）就在日檔記 ifin=1，之後不再重抓。N＝環境變數 INST_REFRESH（預設 2；要回補歷史時手動給大一點）。
+    load(日期)→日檔 dict、save(日期, dict)、fns＝(上市函式, 上櫃函式)；fetch_chip.py 也用這個函式。"""
+    try:
+        n = int(os.environ.get("INST_REFRESH") or 2)
+    except ValueError:
+        n = 2
+    now = dt.datetime.utcnow() + dt.timedelta(hours=8)
+    done, errs, seen = [], [], 0
+    d = now.date()
+    for _ in range(n * 3 + 10):
+        if seen >= n or nreq >= MAX_REQ - 10:
+            break
+        day = d
+        d -= dt.timedelta(days=1)
+        if day.weekday() >= 5:
+            continue
+        rec = load(day)
+        if not rec or rec.get("closed") or not {"iL", "iO"} <= set(rec.get("src", [])):
+            continue
+        seen += 1
+        if rec.get("ifin") or now < dt.datetime(day.year, day.month, day.day, 19):
+            continue
+        try:
+            L, O = fns[0](day), fns[1](day)
+        except Exception as e:
+            errs.append(f"{label} 法人重抓 {day:%m/%d}: {str(e)[:80]}")
+            continue
+        if not L or not O:
+            errs.append(f"{label} 法人重抓 {day:%m/%d}: 上市 {'有' if L else '無'}／上櫃 {'有' if O else '無'}")
+            continue
+        new = {**O, **L}
+        old = rec.get("i") or {}
+        diff = sum(1 for c in set(new) | set(old) if list(new.get(c) or []) != list(old.get(c) or []))
+        rec["i"] = new
+        rec["ifin"] = 1
+        save(day, rec)
+        done.append(f"{day:%m/%d} 改 {diff} 檔")
+    diag["instRefresh"] = {"n": n, "done": done}
+    if done:
+        print(f"{label} 法人最終版重抓：{'、'.join(done)}")
+    return errs
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     errs = collect()
+    try:
+        errs += inst_refresh(load_day, save_day, (twse_inst, tpex_inst), "hist")
+    except Exception as e:
+        errs.append(f"inst_refresh: {e}")
     try:
         prune()
     except Exception as e:
