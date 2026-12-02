@@ -19,6 +19,10 @@ on:
         description: "填 1 ＝ 健康檢查送一則 Telegram 測試訊息"
         required: false
         default: ""
+      inst_refresh:
+        description: "三大法人重抓最近幾個交易日（預設 2；回補歷史時填大一點，例 22）"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency:                   # 排程延遲時可能好幾次擠在一起 → 排隊一次跑一個，避免 git push 互撞
@@ -59,11 +63,15 @@ jobs:
         id: mom
         continue-on-error: true
         timeout-minutes: 20
+        env:
+          INST_REFRESH: ${{ github.event.inputs.inst_refresh || '' }}
         run: python fetch_momentum.py 2>&1 | tee "$RUNNER_TEMP/mom.log"
       - name: 逐日籌碼＋K 線分片（法人、融資券、開高低、年線）
         id: chip
         continue-on-error: true
         timeout-minutes: 15
+        env:
+          INST_REFRESH: ${{ github.event.inputs.inst_refresh || '' }}
         run: python fetch_chip.py 2>&1 | tee "$RUNNER_TEMP/chip.log"
       - name: 集保大戶持股比（每週）
         id: tdcc

@@ -501,7 +501,8 @@ def patch_summary(pdays):
 def inst_refresh(load, save, fns, label):
     """2026-12-02：三大法人「最終版」重抓（世杰選方案 A）。
     證交所／櫃買下午第一次公布後還會更正少數個股的投信買賣超（每天約 10～30 檔，外資沒差）；
-    本站每個交易日只在下午抓一次 → 存的是初版。這裡在當天 19:00 之後把最近 N 個交易日再抓一次整份覆蓋，
+    本站每個交易日只在下午抓一次 → 存的是初版。這裡在當天 21:00 之後把最近 N 個交易日再抓一次整份覆蓋
+    （12/2 實測 19:04～21:06 之間還有 48 檔被更正 → 門檻從 19:00 延到 21:00），
     成功（上市、上櫃都抓到）就在日檔記 ifin=1，之後不再重抓。N＝環境變數 INST_REFRESH（預設 2；要回補歷史時手動給大一點）。
     load(日期)→日檔 dict、save(日期, dict)、fns＝(上市函式, 上櫃函式)；fetch_chip.py 也用這個函式。"""
     try:
@@ -522,7 +523,7 @@ def inst_refresh(load, save, fns, label):
         if not rec or rec.get("closed") or not {"iL", "iO"} <= set(rec.get("src", [])):
             continue
         seen += 1
-        if rec.get("ifin") or now < dt.datetime(day.year, day.month, day.day, 19):
+        if rec.get("ifin") or now < dt.datetime(day.year, day.month, day.day, 21):
             continue
         try:
             L, O = fns[0](day), fns[1](day)
