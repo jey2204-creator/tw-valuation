@@ -58,8 +58,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add us/data/earnings.json us/data/earnings_auto.json us/data/all/ us/data/sig.json
+          git add us/data/earnings.json us/data/earnings_auto.json us/data/all/ us/data/sig.json us/data/scan.json   # scan.json：上一步 build_scan.py 重算（2026-12-02 補，漏加會讓 pull --rebase 失敗）
           git diff --cached --quiet && exit 0
           git commit -m "us earnings: $(TZ=Asia/Taipei date +%F)"
-          git pull --rebase origin main
+          git pull --rebase --autostash origin main
           git push
