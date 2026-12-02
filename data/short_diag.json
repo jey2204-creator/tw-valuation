@@ -285,7 +285,7 @@
  },
  "tpex_stop": {
   "path": "/tpex_margin_trading_term",
-  "rows": 15,
+  "rows": 53,
   "keys": [
    "Date",
    "SecuritiesCompanyCode",
@@ -295,36 +295,36 @@
    "Reason"
   ],
   "first": {
-   "Date": "1151201",
-   "SecuritiesCompanyCode": "00950B",
-   "CompanyName": "凱基A級公司債",
-   "ShortSaleSuspensionStartDate": "1151126",
-   "ShortSaleSuspensionEndDate": "1151201",
+   "Date": "1151202",
+   "SecuritiesCompanyCode": "00687B",
+   "CompanyName": "國泰20年美債",
+   "ShortSaleSuspensionStartDate": "1151210",
+   "ShortSaleSuspensionEndDate": "1151215",
    "Reason": ""
   },
   "sample": [
    {
-    "Date": "1151201",
-    "SecuritiesCompanyCode": "00959B",
-    "CompanyName": "大華投等美債15Y+",
-    "ShortSaleSuspensionStartDate": "1151127",
-    "ShortSaleSuspensionEndDate": "1151202",
+    "Date": "1151202",
+    "SecuritiesCompanyCode": "00697B",
+    "CompanyName": "元大美債7-10",
+    "ShortSaleSuspensionStartDate": "1151215",
+    "ShortSaleSuspensionEndDate": "1151218",
     "Reason": ""
    },
    {
-    "Date": "1151201",
-    "SecuritiesCompanyCode": "00966B",
-    "CompanyName": "統一ESG投等債15+",
-    "ShortSaleSuspensionStartDate": "1151126",
-    "ShortSaleSuspensionEndDate": "1151201",
+    "Date": "1151202",
+    "SecuritiesCompanyCode": "00740B",
+    "CompanyName": "富邦全球投等債",
+    "ShortSaleSuspensionStartDate": "1151210",
+    "ShortSaleSuspensionEndDate": "1151215",
     "Reason": ""
    },
    {
-    "Date": "1151201",
-    "SecuritiesCompanyCode": "00983B",
-    "CompanyName": "大華優利美公債20",
-    "ShortSaleSuspensionStartDate": "1151127",
-    "ShortSaleSuspensionEndDate": "1151202",
+    "Date": "1151202",
+    "SecuritiesCompanyCode": "00741B",
+    "CompanyName": "富邦全球非投等債",
+    "ShortSaleSuspensionStartDate": "1151210",
+    "ShortSaleSuspensionEndDate": "1151215",
     "Reason": ""
    }
   ]
@@ -350,7 +350,7 @@
    "B": 0,
    "L": 1733
   },
-  "stop": 53,
+  "stop": 91,
   "N": 142
  }
 }
