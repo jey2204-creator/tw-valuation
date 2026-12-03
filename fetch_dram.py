@@ -30,7 +30,9 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent / "data"
 F, FH, FD = OUT / "dram.json", OUT / "dram_hist.json", OUT / "dram_diag.json"
 PAGE = "https://www.roundhillinvestments.com/etf/dram/"
-CANDS = []   # 12/4 實測：官網「Download CSV」的網址是 JS 動態填的，頁面原始碼裡沒有；猜的網址都回首頁 HTML → 目前實際用的是 B
+# 12/4 實測：官網「Download CSV」的網址是 JS 動態填的，頁面原始碼裡沒有；app.js 裡看得到同目錄的 …RU_DailyNAV.csv，
+#   持股檔照同一套命名試（整家公司所有 ETF 一個檔，用 Account 欄挑 DRAM）。試不到就用 B。
+CANDS = ["https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings.csv"]
 SA = "https://stockanalysis.com/etf/dram/holdings/"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
       "Accept": "text/html,application/xhtml+xml,text/csv,*/*;q=0.8", "Accept-Language": "en-US,en;q=0.9"}
@@ -112,6 +114,9 @@ def parse_csv(tx):
         return [], None
     H = [c.strip().lower() for c in rd[hi]]
     col = lambda *pats: next((i for i, c in enumerate(H) if any(re.search(p, c) for p in pats)), None)
+    ca = col(r"^account", r"^fund")
+    if ca is not None:   # 多檔 ETF 合在一個檔：只留 DRAM
+        rd = rd[:hi + 1] + [r for r in rd[hi + 1:] if len(r) > ca and r[ca].strip().upper() == "DRAM"]
     ci = {"sym": col(r"ticker", r"symbol"), "name": col(r"name", r"description"), "w": col(r"weight"), "sh": col(r"^shares$", r"shares|quantity"), "d": col(r"date")}
     if ci["w"] is None or ci["name"] is None:
         return [], None
@@ -212,7 +217,7 @@ def main():
         tot = round(sum(o["w"] for o in K.values()), 2)
         why = check(K, tot) if lines else (f"status {st}" if st != 200 else "解析不到")
         diag["try"].append({"src": "roundhill", "url": u, "status": st, "len": len(tx), "lines": len(lines), "n": len(K), "tot": tot, "asof": asof, "why": why,
-                            "head": re.sub(r"\s+", " ", tx[:300]) if why else ""})
+                            "head": re.sub(r"\s+", " ", tx[:400]) if why else ""})
         if not why:
             got = ("roundhill", lines, asof, K, cash, unk)
             break
