@@ -1,19 +1,7 @@
 {
- "at": "2026-12-04 06:28",
+ "at": "2026-12-04 06:35",
  "ok": true,
  "try": [
-  {
-   "src": "roundhill",
-   "url": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings.csv",
-   "status": 200,
-   "len": 70872,
-   "lines": 0,
-   "n": 0,
-   "tot": 0,
-   "asof": null,
-   "why": "解析不到",
-   "head": " <!doctype html> <html class=\"no-js\" lang=\"en\"> <head> <!-- Google Tag Manager --> <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })"
-  },
   {
    "src": "stockanalysis",
    "url": "https://stockanalysis.com/etf/dram/holdings/",
@@ -27,36 +15,6 @@
    "head": ""
   }
  ],
- "page": {
-  "len": 129512,
-  "csv": [],
-  "js": [
-   "../../assets/js/app.js",
-   "//js.hs-scripts.com/22110619.js",
-   "//js.hsforms.net/forms/embed/v2.js",
-   "/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
-   "https://cdnjs.cloudflare.com/ajax/libs/bluebird/3.3.5/bluebird.min.js",
-   "https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.29.2/feather.min.js",
-   "https://code.jquery.com/jquery-2.2.4.min.js",
-   "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
-   "https://www.google.com/recaptcha/api.js"
-  ],
-  "near": [
-   "none\"><path d=\"M5.97852 0V7.60446\" stroke=\"#5B5CF1\"/><path d=\"M9.35938 4.09375L5.97948 7.47365L2.59958 4.09375\" stroke=\"#5B5CF1\" stroke-linejoin=\"round\"/><path d=\"M0 13L13 13\" stroke=\"#5B5CF1\"/></svg>Download CSV</a></p> </div> <div class=\"cell small-12 medium-3 holdings-downloads\"> <p><a href=\"\" id=\"pdflinkb\" class=\"etf-body-button btn-doc\" data-navigation=\"DRAM Holdings PDF\" data-location=\"Holdings Download\"><svg xmlns=\"http://www.w3.o"
-  ]
- },
- "appjs": {
-  "status": 200,
-  "len": 1795463,
-  "csv": [
-   "alueOf(),parseFloat(b[4])]),m.push([ue()(b[3]).valueOf(),parseFloat(b[4])])))}if(f.sort(function(t,e){t=new Date(t[0]);return new Date(e[0])-t}),0!=m.length&&(_=m.slice(-1)[0],l=_[1],$.ajax({type:\"GET\",url:\"../../assets/data/FilepointRoundhill.40RU.RU_DailyNAV.csv\",crossOrigin:!0,dataType:\"text\",success:function(t){var e,i,n,o=l,r=ce.a.parse(t,{header:!0,dynamicTyping:!1}),t=$(\".fundname\").attr(\"id\"),a=\"TSW\"==t?\"TSLW",
-   "GT\"==g?\"MAGS\":\"TSW\"==g?\"TSLW\":\"NVW\"==g?\"NVDW\":\"WPAY\"==g?\"TOPW\":\"DRAG\"==g?\"MAGC\":$(\".fundname\").attr(\"id\"),C=[[\"Declaration\",\"Ex Date\",\"Record Date\",\"Pay Date\"]].concat(p),P=[],Y=0;Y<C.length;++Y)P.push(C[Y].join(\",\"));D=P.join(\"\\n\"),A=t+\"_Distribution_Calendar.csv\",$(\"#csvlinkdistri\").on(\"click\",function(t){t.preventDefault(),window.navigator.msSaveOrOpenBlob?(t=new Blob([D]),window.navigator.msSaveOrOpenBlob(t,A)):(",
-   "GS\":\"TSW\"==g?\"TSLW\":\"NVW\"==g?\"NVDW\":\"WPAY\"==g?\"TOPW\":\"DRAG\"==g?\"MAGC\":$(\".fundname\").attr(\"id\"),C=[[\"Declaration\",\"Ex Date\",\"Record Date\",\"Pay Date\"]].concat(p),P=[],Y=0;Y<C.length;++Y)P.push(C[Y].join(\",\"));D=P.join(\"\\n\"),A=t+\"_Distribution_Calendar.csv\",$(\"#csvlinkdistri\").on(\"click\",function(t){t.preventDefault(),window.navigator.msSaveOrOpenBlob?(t=new Blob([D]),window.navigator.msSaveOrOpenBlob(t,A)):((t=documen",
-   " be accurate. For more information, please consult the Fund's prospectus.\")+'\"']]),m=[],g=0;g<f.length;++g)m.push(f[g].join(\",\"));var y,v,b=m.join(\"\\n\"),_=new Date,w=new Date(t.date),t=(t.date?ue()(w):ue()(_)).format(\"MM-DD-YY\");y=b,v=a+\"-Intraday-Trades-\"+t+\".csv\",$(\"#intradaylink\").on(\"click\",function(t){t.preventDefault(),window.navigator.msSaveOrOpenBlob?(t=new Blob([y]),window.navigator.msSaveOrOpenBlob(t,v)):((",
-   "lized\"]||\"-\"==i.data[e][\"Since Inception Annualized\"]?$(\"#\"+n+\"-market-sia\").html(\"-\"):$(\"#\"+n+\"-market-sia\").html(i.data[e][\"Since Inception Annualized\"]+\"%\"))}function wo(){var t;0<$(\".RAM-etf\").length?t=\"../../assets/data/rex_data/RAM-performance-2026-06-30.csv\":0<$(\".etfHomeMain\").length&&(t=\"./../assets/data/rex_data/RAM-performance-2026-06-30.csv\"),$.ajax({type:\"GET\",url:t,crossOrigin:!0,dataType:\"text\",success",
-   "#\"+n+\"-market-sia\").html(i.data[e][\"Since Inception Annualized\"]+\"%\"))}function wo(){var t;0<$(\".RAM-etf\").length?t=\"../../assets/data/rex_data/RAM-performance-2026-06-30.csv\":0<$(\".etfHomeMain\").length&&(t=\"./../assets/data/rex_data/RAM-performance-2026-06-30.csv\"),$.ajax({type:\"GET\",url:t,crossOrigin:!0,dataType:\"text\",success:Mo,error:xo})}function xo(){console.log(\"Failed to load performance file.\")}function Mo(t"
-  ]
- },
  "src": "stockanalysis",
  "asof": "20261203",
  "n": 11,
