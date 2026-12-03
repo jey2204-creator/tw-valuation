@@ -1,12 +1,24 @@
 {
- "at": "2026-12-04 06:25",
+ "at": "2026-12-04 06:28",
  "ok": true,
  "try": [
+  {
+   "src": "roundhill",
+   "url": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings.csv",
+   "status": 200,
+   "len": 70872,
+   "lines": 0,
+   "n": 0,
+   "tot": 0,
+   "asof": null,
+   "why": "解析不到",
+   "head": " <!doctype html> <html class=\"no-js\" lang=\"en\"> <head> <!-- Google Tag Manager --> <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src= 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f); })"
+  },
   {
    "src": "stockanalysis",
    "url": "https://stockanalysis.com/etf/dram/holdings/",
    "status": 200,
-   "len": 98381,
+   "len": 98653,
    "lines": 25,
    "n": 11,
    "tot": 99.78,
