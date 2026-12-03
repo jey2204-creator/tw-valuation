@@ -2853,10 +2853,12 @@ function usSig(us){if(!USIG||!us||!us.length)return null;const N=us.length,D=USI
   const c=[mk('營收加速',0,v=>(v>0?'+':'')+fmt(v,0)+' 點'),mk('EPS 驚喜',1,v=>pct(v,1)),mk('首日反應',2,v=>pct(v,1))];
   const av=c.filter(x=>x.v!=null),pos=av.filter(x=>x.v>0).length,m=us.map(u=>(D[u]||[])[3]).filter(x=>x!=null);
   return{lt:av.length<2?'⚪':pos===av.length?'🟢':pos===0?'🔴':'🟡',c,tip:c.map(x=>`${x.lb} ${x.v==null?'—':(x.v>0?'✓ ':'✗ ')+x.f(x.v)}`).join('・'),m1:m.length*2>=N?median(m):null}}
-function usBadge(t,link){const us=t.us||[];if(!us.length)return '';const g=usSig(us);
+// 2026-12-03：族群 ETF（themes.json 的 etf 欄位，鍵＝'us'+代號）不算進財報動能；主題頁排最前標 📦
+const usEtf=t=>new Set(([t.etf,(BASE.find(x=>x.id===t.id)||{}).etf].find(Array.isArray)||[]).map(k=>String(k).slice(2))),usStk=t=>{const e=usEtf(t);return (t.us||[]).filter(u=>!e.has(u))};
+function usBadge(t,link){const us=usStk(t);if(!us.length)return '';const g=usSig(us);
   const tip=g?`美股財報動能 ${g.lt}：${g.tip}${g.m1!=null?'・美股近一月 '+pct(g.m1,0):''}`:'美股站也有這個主題';
   return link?`<a class="usf" href="us/index.html#t/${t.id}" title="${tip}（點了開美股同主題）" aria-label="美股同主題">${g?'美'+g.lt:'🇺🇸'}</a>`:`<span class="usf" title="${tip}">${g?'美'+g.lt:'🇺🇸'}</span>`}
-function usSigLine(t){const g=usSig(t.us||[]);if(!g)return '';const tw=median(t.stocks.map(x=>mv(x[0],'m')));
+function usSigLine(t){const g=usSig(usStk(t));if(!g)return '';const tw=median(t.stocks.map(x=>mv(x[0],'m')));
   return `美股財報動能 <b>${g.lt}</b>：${g.c.map(x=>`${x.lb} ${x.v==null?'—':`<span class="${x.v>0?'up':'dn'}">${x.v>0?'✓':'✗'} ${x.f(x.v)}</span>`}`).join('・')}`+
     (g.m1!=null?`<br>近一月：美股 <span class="${sign(g.m1)}">${pct(g.m1,0)}</span>${tw!=null?`・台股 <span class="${sign(tw)}">${pct(tw,0)}</span>・美−台 <b>${(g.m1-tw>0?'+':'')+fmt(g.m1-tw,0)}</b> 點`:''}`:'')+
     `<br><span style="font-size:11px">燈號只描述美股這季財報動能，台股可能落後或不跟，不是買進訊號</span>`}
@@ -3131,7 +3133,7 @@ function hotPaint(){
     return `<a href="#${id}">${nameOf(id)}</a> <span class="${sign(ch)}">${ch==null?'':pct(ch,1)}</span>${why?`<span class="sm">(${why})</span>`:''}`}).join('、'):'';
   $('hotFoot').innerHTML=MO?`範圍：產業主題＋自選共 ${pool.length} 檔。🔥＝月漲幅 &gt; 0、量比 (5 日均量 ÷ 20 日均量)≥ 1.5、且投信或外資 5 日買超 ≥ 5 日成交量的 1%。是「有資金在推」的訊號，不是買進訊號，要搭配估值位階看。<a href="fstats.html">📊 上榜後勝率統計 ›</a>`
     +(hasH?`<br><b>日期選單</b>可看之前哪些股票上榜 (從 ${ymd(days[0])} 起)；選了舊日期，「數字」預設最新，點一下看當天收盤的數字，還亮著 🔥 的＝今天仍符合。<b>上榜後</b>＝那天收盤 → 最新收盤。<b>🆕新進</b>＝前一個交易日還沒有 🔥；<b>連 N 天</b>＝連續符合的交易日數。<b>橘底 ⚠</b>＝這個進場時機過去抱 10 日輸大盤 2 個百分點以上；<b>短線</b>＝同時是注意股，過去 5 日有超額、10 日倒輸 (都依統計頁的數字即時判斷)。大戶/股東一律是最新一週。`:'')
-    +` 資料 ${ymd(MO.asof)} <span style="opacity:.5">v1202j</span>`:'第一次需要回補約 3 個月的歷史資料，Actions 跑完後就會出現。';
+    +` 資料 ${ymd(MO.asof)} <span style="opacity:.5">v1203a</span>`:'第一次需要回補約 3 個月的歷史資料，Actions 跑完後就會出現。';
 }
 document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='hotBox'&&e.target.open&&!FH)fhLoad().then(()=>{try{hotPaint()}catch(err){}})},true);
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='fhDay'){HDAY=e.target.value;hotPaint()}});
@@ -3186,7 +3188,7 @@ function showTheme(tid){
   const aiS=(()=>{const n=[3,2,1].map(l=>ids.filter(i=>ai(i)&&ai(i).lv===l).length);return n.some(Boolean)?`・🤖 AI <span class="ail3">高 <strong>${n[0]}</strong></span>/<span class="ail2">中 <strong>${n[1]}</strong></span>/<span class="ail1">低 <strong>${n[2]}</strong></span>`:''})();
   $('tSum').innerHTML=S?`${ids.length} 檔中位數：營收年增 <strong class="${sign(y)}">${pct(y)}</strong>・EPS 年增 (近四季) <strong class="${sign(ey)}">${pct(ey)}</strong>・本益比 <strong>${fmt(pe,1)}</strong>・PEG <strong>${fmt(pg,2)}</strong>・淨值比 <strong>${fmt(pb,2)}</strong>${sal}${aiS}${lead}`:'全市場數字尚未產生 (等 Actions 第一次執行)';
   {const jp=t.jp||(BASE.find(x=>x.id===t.id)||{}).jp||[],kr=t.kr||(BASE.find(x=>x.id===t.id)||{}).kr||[];
-   loadUsig();$('tUS').innerHTML=(t.us&&t.us.length?'對應美股 '+t.us.map(u=>`<a href="us/#${u}">${u}</a>`).join('')+`<span class="ussig" id="tUSsig" data-t="${t.id}">${usSigLine(t)}</span>`:'')+
+   loadUsig();$('tUS').innerHTML=(t.us&&t.us.length?'對應美股 '+(e=>t.us.filter(u=>e.has(u)).map(u=>`<a href="scan.html#${t.id}" title="族群 ETF (不是個股)：點了開掃描頁看 K 線">📦 ${u}</a>`).join('')+t.us.filter(u=>!e.has(u)).map(u=>`<a href="us/#${u}">${u}</a>`).join(''))(usEtf(t))+`<span class="ussig" id="tUSsig" data-t="${t.id}">${usSigLine(t)}</span>`:'')+
     (jp.length?`${t.us&&t.us.length?'<span style="flex-basis:100%;height:0"></span>':''}對應日股 `+jp.map(([c,n])=>`<a href="jp/#${c}">${c} ${esc(n)}</a>`).join(''):'')+
     (kr.length?`${(t.us&&t.us.length)||jp.length?'<span style="flex-basis:100%;height:0"></span>':''}對應韓股 `+kr.map(([c,n])=>`<a href="kr/#${c}">${c} ${esc(n)}</a>`).join(''):'')}
   paintSeg();
