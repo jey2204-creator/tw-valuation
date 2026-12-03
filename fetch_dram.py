@@ -30,9 +30,10 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent / "data"
 F, FH, FD = OUT / "dram.json", OUT / "dram_hist.json", OUT / "dram_diag.json"
 PAGE = "https://www.roundhillinvestments.com/etf/dram/"
-# 12/4 實測：官網「Download CSV」的網址是 JS 動態填的，頁面原始碼裡沒有；app.js 裡看得到同目錄的 …RU_DailyNAV.csv，
-#   持股檔照同一套命名試（整家公司所有 ETF 一個檔，用 Account 欄挑 DRAM）。試不到就用 B。
-CANDS = ["https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings.csv"]
+# 12/4 實測：官網「Download CSV」的網址是 JS 動態填的，頁面原始碼裡沒有；照 app.js 裡 …RU_DailyNAV.csv 的命名猜的持股檔網址
+#   （…RU_Holdings.csv、…RU_Holdings_DRAM.csv）都回首頁 HTML。所以來源 A 先關掉（OFFICIAL=False），實際用 B；之後找到網址填進 CANDS 再打開。
+OFFICIAL = False
+CANDS = []
 SA = "https://stockanalysis.com/etf/dram/holdings/"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
       "Accept": "text/html,application/xhtml+xml,text/csv,*/*;q=0.8", "Accept-Language": "en-US,en;q=0.9"}
@@ -191,36 +192,37 @@ def main():
     now = dt.datetime.utcnow() + dt.timedelta(hours=8)
     diag = {"at": now.strftime("%Y-%m-%d %H:%M"), "ok": False, "try": []}
     got = None
-    # A. Roundhill 官網 CSV：網址從頁面裡找
-    st, tx = get(PAGE)
-    found = []
-    if st == 200:
-        found = sorted(set(re.findall(r"""["'(]([^"'()\s]+\.csv[^"'()\s]*)""", tx)))
-        diag["page"] = {"len": len(tx), "csv": found[:20], "js": sorted(set(re.findall(r"""src=["']([^"']+\.js[^"']*)""", tx)))[:25],
-                        "near": [re.sub(r"\s+", " ", tx[max(0, m.start() - 200):m.start() + 300]) for m in list(re.finditer(r"Download CSV", tx))[:2]]}
-    else:
-        diag["page"] = {"status": st, "err": tx[:200]}
-    if st == 200 and not found:   # 找不到 CSV 連結時，順便看官網的 app.js 裡有沒有（診斷用，之後可據此補上來源 A）
-        js = next((u for u in diag["page"]["js"] if u.endswith("assets/js/app.js")), None)
-        if js:
-            s2, t2 = get("https://www.roundhillinvestments.com/assets/js/app.js", tries=1)
-            diag["appjs"] = {"status": s2, "len": len(t2), "csv": [re.sub(r"\s+", " ", t2[max(0, m.start() - 260):m.start() + 160]) for m in list(re.finditer(r"csvlink|\.csv", t2))[:6]]} if s2 == 200 else {"status": s2}
-    urls = []
-    for u in found:
-        if re.search(r"dram|holding", u, re.I):
-            u = u if u.startswith("http") else "https://www.roundhillinvestments.com" + ("" if u.startswith("/") else "/") + u
-            urls.append(u)
-    for u in urls + [c for c in CANDS if c not in urls]:
-        st, tx = get(u, tries=1)
-        lines, asof = parse_csv(tx) if st == 200 else ([], None)
-        K, cash, unk = build(lines)
-        tot = round(sum(o["w"] for o in K.values()), 2)
-        why = check(K, tot) if lines else (f"status {st}" if st != 200 else "解析不到")
-        diag["try"].append({"src": "roundhill", "url": u, "status": st, "len": len(tx), "lines": len(lines), "n": len(K), "tot": tot, "asof": asof, "why": why,
-                            "head": re.sub(r"\s+", " ", tx[:400]) if why else ""})
-        if not why:
-            got = ("roundhill", lines, asof, K, cash, unk)
-            break
+    if OFFICIAL:
+        # A. Roundhill 官網 CSV：網址從頁面裡找
+        st, tx = get(PAGE)
+        found = []
+        if st == 200:
+            found = sorted(set(re.findall(r"""["'(]([^"'()\s]+\.csv[^"'()\s]*)""", tx)))
+            diag["page"] = {"len": len(tx), "csv": found[:20], "js": sorted(set(re.findall(r"""src=["']([^"']+\.js[^"']*)""", tx)))[:25],
+                            "near": [re.sub(r"\s+", " ", tx[max(0, m.start() - 200):m.start() + 300]) for m in list(re.finditer(r"Download CSV", tx))[:2]]}
+        else:
+            diag["page"] = {"status": st, "err": tx[:200]}
+        if st == 200 and not found:   # 找不到 CSV 連結時，順便看官網的 app.js 裡有沒有（診斷用，之後可據此補上來源 A）
+            js = next((u for u in diag["page"]["js"] if u.endswith("assets/js/app.js")), None)
+            if js:
+                s2, t2 = get("https://www.roundhillinvestments.com/assets/js/app.js", tries=1)
+                diag["appjs"] = {"status": s2, "len": len(t2), "csv": [re.sub(r"\s+", " ", t2[max(0, m.start() - 260):m.start() + 160]) for m in list(re.finditer(r"csvlink|\.csv", t2))[:6]]} if s2 == 200 else {"status": s2}
+        urls = []
+        for u in found:
+            if re.search(r"dram|holding", u, re.I):
+                u = u if u.startswith("http") else "https://www.roundhillinvestments.com" + ("" if u.startswith("/") else "/") + u
+                urls.append(u)
+        for u in urls + [c for c in CANDS if c not in urls]:
+            st, tx = get(u, tries=1)
+            lines, asof = parse_csv(tx) if st == 200 else ([], None)
+            K, cash, unk = build(lines)
+            tot = round(sum(o["w"] for o in K.values()), 2)
+            why = check(K, tot) if lines else (f"status {st}" if st != 200 else "解析不到")
+            diag["try"].append({"src": "roundhill", "url": u, "status": st, "len": len(tx), "lines": len(lines), "n": len(K), "tot": tot, "asof": asof, "why": why,
+                                "head": re.sub(r"\s+", " ", tx[:400]) if why else ""})
+            if not why:
+                got = ("roundhill", lines, asof, K, cash, unk)
+                break
     # B. stockanalysis
     if not got:
         st, tx = get(SA)
