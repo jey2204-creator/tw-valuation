@@ -1753,7 +1753,7 @@ let LIST=[],WATCH=[];
 //      最新名單日的投信前20／外資前20／土洋同買前20，口徑同分享版排行頁預設（買超 ≥0.5 億、市值不限）。
 //      這三個主題每天自動換名單、不可編輯、不佔 ⭐自選 50 檔額度；要長期盯的股票仍由個股頁 ☆ 自己加。
 let NXL='明日';const apF=N=>{if(N.applyFrom)return N.applyFrom;const d=new Date(Date.UTC(+N.asof.slice(0,4),+N.asof.slice(4,6)-1,+N.asof.slice(6)));do{d.setUTCDate(d.getUTCDate()+1)}while(d.getUTCDay()%6===0);return d.toISOString().slice(0,10).replace(/-/g,'')};const nxLab=(af,td)=>{const D=s=>new Date(Date.UTC(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6)));return (D(af)-D(td))/864e5===1?'明日':'週'+'日一二三四五六'[D(af).getUTCDay()]};
-let TOP=null,NT=null,NTN=null;   /* NT＝今日適用的名單（同 XQ）；NTN＝今晚新公布、明日才適用的（沒有就是 null） */const AUTO_IDS=['etf','e50','a981','k816','hp50','itop','ftop','btop','isell','natt','npre','ndis','nend','npost'];const FAVT='_fav',FAVMAX=50;   /* 2026-12-02：自選上限 30 → 50 */let E50=null,HP50=null,ETFJ=null,A981=null,K816=null;const lowT=id=>id===FAVT||id==='fire'||id==='e50'||id==='a981'||id==='k816'||id==='hp50'||id==='etf';   /* lowT＝找「這檔屬於哪個主題」時最後才考慮的主題 */const isAuto=id=>AUTO_IDS.includes(id)||id===FAVT||id==='fire';
+let TOP=null,NT=null,NTN=null;   /* NT＝今日適用的名單（同 XQ）；NTN＝今晚新公布、明日才適用的（沒有就是 null） */const AUTO_IDS=['etf','e50','k816','a981','hp50','itop','ftop','btop','isell','natt','npre','ndis','nend','npost'];const FAVT='_fav',FAVMAX=50;   /* 2026-12-02：自選上限 30 → 50 */let E50=null,HP50=null,ETFJ=null,A981=null,K816=null;const lowT=id=>id===FAVT||id==='fire'||id==='e50'||id==='a981'||id==='k816'||id==='hp50'||id==='etf';   /* lowT＝找「這檔屬於哪個主題」時最後才考慮的主題 */const isAuto=id=>AUTO_IDS.includes(id)||id===FAVT||id==='fire';
 // ---- 自選加入紀錄（2026-11-17）：favMeta={代號:[加入日,加入時最新收盤,該收盤日期]}；沒紀錄的（舊自選）從第一次看到的那天起算 ----
 const twToday=()=>new Date(Date.now()+8*3600e3).toISOString().slice(0,10).replace(/-/g,'');
 function favMetaFix(){const f=store.get('fav')||[],m=store.get('favMeta')||{},o={};let ch=false;
@@ -1859,13 +1859,13 @@ document.addEventListener('change',e=>{if(e.target&&e.target.id==='fhTDay'){FDAY
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#fTMode');if(!b)return;e.preventDefault();const t=e.target.closest('i[data-p]');FTMODE=t?t.dataset.p:FTMODE==='day'?'now':'day';showTheme('fire')});
 let FIREPOOL=0;
 function autoThemes(){
-  if(!TOP||!TOP.lists)return [...etfTheme(),...e50Theme(),...a981Theme(),...k816Theme(),...hp50Theme()];
+  if(!TOP||!TOP.lists)return [...etfTheme(),...e50Theme(),...k816Theme(),...a981Theme(),...hp50Theme()];
   const md=TOP.asof?`${+TOP.asof.slice(4,6)}/${+TOP.asof.slice(6)}`:'';
   const note=(r,k)=>{const s=r.streak>1?`連${r.streak}`:'';   // 手機欄窄，備註只留「投0.77%・連3」
     const p=k==='both'?`投${r.p}%＋外${r.fp}%`:k==='is'?`投賣${Math.abs(r.p)}%`:`${k==='it'?'投':'外'}${r.p}%`;
     return [p,s].filter(Boolean).join('・')};
   const mk=(id,name,k,desc)=>{const L=TOP.lists[k]||[];return L.length?[{id,name:`${name} (${md})`,auto:true,desc,stocks:L.map(r=>[r.c,note(r,k)])}]:[]};
-  return [...etfTheme(),...e50Theme(),...a981Theme(),...k816Theme(),...hp50Theme(),...mk('itop','📈 投信買超前20','it','投信買超佔股本前 20 名 (買超金額 ≥0.5 億、市值不限)，排序＝投本比由高到低'),
+  return [...etfTheme(),...e50Theme(),...k816Theme(),...a981Theme(),...hp50Theme(),...mk('itop','📈 投信買超前20','it','投信買超佔股本前 20 名 (買超金額 ≥0.5 億、市值不限)，排序＝投本比由高到低'),
           ...mk('ftop','🌐 外資買超前20','fi','外資買超佔股本前 20 名 (買超金額 ≥0.5 億、市值不限)，排序＝外本比由高到低'),
           ...mk('btop','🤝 土洋同買前20','both','投信買超 (≥0.5 億) 且外資當天也淨買超，排序＝投本比＋外本比'),
           ...mk('isell','📉 投信賣超前20','is','投信賣超佔股本前 20 名 (賣超金額 ≥0.5 億、市值不限)，排序＝賣超佔股本％由大到小 (第 1 名＝賣最兇)'),
@@ -3154,7 +3154,7 @@ function hotPaint(){
     return `<a href="#${id}">${nameOf(id)}</a> <span class="${sign(ch)}">${ch==null?'':pct(ch,1)}</span>${why?`<span class="sm">(${why})</span>`:''}`}).join('、'):'';
   $('hotFoot').innerHTML=MO?`範圍：產業主題＋自選共 ${pool.length} 檔。🔥＝月漲幅 &gt; 0、量比 (5 日均量 ÷ 20 日均量)≥ 1.5、且投信或外資 5 日買超 ≥ 5 日成交量的 1%。是「有資金在推」的訊號，不是買進訊號，要搭配估值位階看。<a href="fstats.html">📊 上榜後勝率統計 ›</a>`
     +(hasH?`<br><b>日期選單</b>可看之前哪些股票上榜 (從 ${ymd(days[0])} 起)；選了舊日期，「數字」預設最新，點一下看當天收盤的數字，還亮著 🔥 的＝今天仍符合。<b>上榜後</b>＝那天收盤 → 最新收盤。<b>🆕新進</b>＝前一個交易日還沒有 🔥；<b>連 N 天</b>＝連續符合的交易日數。<b>橘底 ⚠</b>＝這個進場時機過去抱 10 日輸大盤 2 個百分點以上；<b>短線</b>＝同時是注意股，過去 5 日有超額、10 日倒輸 (都依統計頁的數字即時判斷)。大戶/股東一律是最新一週。`:'')
-    +` 資料 ${ymd(MO.asof)} <span style="opacity:.5">v1204c</span>`:'第一次需要回補約 3 個月的歷史資料，Actions 跑完後就會出現。';
+    +` 資料 ${ymd(MO.asof)} <span style="opacity:.5">v1204d</span>`:'第一次需要回補約 3 個月的歷史資料，Actions 跑完後就會出現。';
 }
 document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='hotBox'&&e.target.open&&!FH)fhLoad().then(()=>{try{hotPaint()}catch(err){}})},true);
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='fhDay'){HDAY=e.target.value;hotPaint()}});
@@ -3277,7 +3277,7 @@ function allThemes(){
   const ids=[...AUTO_IDS.filter(i=>bm[i]&&!c.order.includes(i)),...c.order.filter(i=>bm[i]||c.themes[i]),...BASE.map(t=>t.id),...Object.keys(c.themes)].filter((v,i,a)=>a.indexOf(v)===i&&(bm[v]||c.themes[v]));   // 自動主題沒被手動排序過時放最上面
   if(c.order.length&&!c.order.includes('hp50')&&ids.includes('hp50')){ids.splice(ids.indexOf('hp50'),1);const k=ids.indexOf('e50');ids.splice(k<0?0:k+1,0,'hp50')}   // 2026-11-21：高價股前50 接在 0050 後面
   if(c.order.length&&!c.order.includes('a981')&&ids.includes('a981')){ids.splice(ids.indexOf('a981'),1);const k=ids.indexOf('e50');ids.splice(k<0?0:k+1,0,'a981')}   // 2026-12-04：00981A成份股 接在 0050 後面
-  if(c.order.length&&!c.order.includes('k816')&&ids.includes('k816')){ids.splice(ids.indexOf('k816'),1);let k=ids.indexOf('a981');if(k<0)k=ids.indexOf('e50');ids.splice(k<0?0:k+1,0,'k816')}   // 2026-12-04：009816成份股 接在 00981A 後面
+  if(c.order.length&&!c.order.includes('k816')&&ids.includes('k816')){ids.splice(ids.indexOf('k816'),1);const k=ids.indexOf('e50');ids.splice(k<0?0:k+1,0,'k816')}   // 2026-12-04：009816成份股 接在 0050 後面（00981A 前面）
   if(c.order.length&&!c.order.includes('etf')&&ids.includes('etf')){ids.splice(ids.indexOf('etf'),1);const k=ids.indexOf('e50');ids.splice(k<0?0:k,0,'etf')}   // 2026-11-22：📦 ETF 排在 0050成份股前面
   if(!ids.includes(FAVT)){const k=ids.indexOf('etf');ids.splice(k<0?0:k,0,FAVT)}   // ⭐ 自選股：2026-12-01 改成預設在 📦 ETF 前面（原本在低軌衛星上方）
   if(ids.includes('fire')&&!c.order.includes('fire')){ids.splice(ids.indexOf('fire'),1);ids.splice(ids.indexOf(FAVT)+1,0,'fire')}   // 2026-12-01：🔥 主力訊號接在 ⭐ 自選股後面
