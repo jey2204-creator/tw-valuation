@@ -46,3 +46,7 @@ jobs:
         run: |
           curl -sS --max-time 30 "https://twse-live.jey2204.workers.dev/?s=tse_2330,otc_6488,tse_t00&src=fugle&p=1" | tee /tmp/f.json
           python3 -c "import json;j=json.load(open('/tmp/f.json'));assert j['ok'] and j['src']['fugle']>=2,j;[print(q['k'],q['n'],q['d'],q['t'],'價',q['z'],'昨',q['y'],'量',q['v']) for q in j['q']]"
+      - name: 煙霧測試（海外：村田、三星電機、東進世美肯；印出 Yahoo 實際延遲幾分鐘）
+        run: |
+          curl -sS --max-time 30 "https://twse-live.jey2204.workers.dev/?s=yh_6981.t,yh_009150.ks,yh_005290.kq&src=yahoo" | tee /tmp/o.json
+          python3 -c "import json,time;j=json.load(open('/tmp/o.json'));assert j['ok'] and j['n']>=2,j;[print(q['c'],q['d'],q['t'],'價',q['z'],'昨',q['y'],'開',q['o'],'量',q['v'],'延遲分',round((time.time()-q['ms']/1000)/60,1)) for q in j['q']]"

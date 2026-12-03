@@ -7,6 +7,8 @@
 // 用法：GET https://<你的 worker>.workers.dev/?s=tse_2330,otc_6510,tse_t00
 //   tse_＝上市、otc_＝上櫃；tse_t00＝加權指數。一次最多 40 檔（頁面每 20 檔發一次）。
 //   選填 &src=mis／fugle／yahoo：只用指定來源（測試用）；&p=1：目前分頁（富果優先）。
+//   2026-12-03：yh_＝海外（掃描頁海外龍頭小卡的日股／韓股盤中棒）：yh_6981.t、yh_009150.ks、yh_005290.kq，只走 Yahoo（延遲約 20 分），
+//     結果快取 45 秒；回傳的 c＝Yahoo 代號（大寫）、d＝交易所當地日期、t＝台北時間、v＝股數。
 // 回傳：{ok, t, n, q:[{k,c,n,d,t,ms,z,pz,o,h,l,y,v,u,w,a1,b1,src}], err, src:{mis,fugle,yahoo}, fb:{left,off}}
 //   d＝資料日期 YYYYMMDD、t＝資料時間；z＝最新成交價（沒有就 null，頁面會改用買賣價），v＝累計成交量（張）；src＝每檔的來源
 // 部署：push 到 main 後由 .github/workflows/itrust_live_worker.yml 自動部署到 https://twse-live.jey2204.workers.dev
@@ -25,6 +27,9 @@ const FG_PER_MIN = 54;         // 富果免費 60 次／分，自己限 54
 const FG_RESERVE = 24;         // 非目前分頁的請求，額度要剩 >24 才用富果
 const memo = new Map();
 const fgCache = new Map();     // k → {at, row}
+const YH_OV_TTL_MS = 45000;    // 海外（yh_）Yahoo 結果快取 45 秒
+const yhCache = new Map();     // k → {at, row}
+const isOv = (k) => k.startsWith("yh_");
 let misOffUntil = 0, fgOffUntil = 0, fgWin = 0, fgUsed = 0;
 
 const UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
@@ -43,7 +48,7 @@ export default {
     if (request.method !== "GET") return json({ ok: false, err: "GET only" }, 405, cors);
 
     const raw = (url.searchParams.get("s") || "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
-    const syms = [...new Set(raw)].filter((x) => /^(tse|otc)_[0-9a-z]{2,6}$/.test(x)).slice(0, MAX_SYMBOLS);
+    const syms = [...new Set(raw)].filter((x) => /^(tse|otc)_[0-9a-z]{2,6}$/.test(x) || /^yh_[0-9a-z]{4,6}\.(t|ks|kq)$/.test(x)).slice(0, MAX_SYMBOLS);
     if (!syms.length) {
       return json({ ok: false, err: "no symbols", usage: "?s=tse_2330,otc_6510,tse_t00" }, 400, cors);
     }
@@ -56,12 +61,13 @@ export default {
     if (hit && Date.now() - hit.at < MEMO_MS) return json(hit.body, 200, { ...cors, "X-Memo": "hit" });
 
     const q = [], err = [], ctx = { sub: 0 };
+    const tw = syms.filter((s) => !isOv(s));   // 台股才問 MIS／富果；yh_ 只走 Yahoo
     const pend = () => { const got = new Set(q.map((x) => x.k)); return syms.filter((s) => !got.has(s)); };
 
     // 1) 證交所 MIS（最近失敗過就先跳過）
-    if (src === "mis" || (!src && Date.now() >= misOffUntil)) {
+    if (tw.length && (src === "mis" || (!src && Date.now() >= misOffUntil))) {
       try {
-        q.push(...(await mis(syms, ctx)));
+        q.push(...(await mis(tw, ctx)));
         misOffUntil = 0;
       } catch (e) {
         err.push("MIS: " + String((e && e.message) || e));
@@ -69,17 +75,21 @@ export default {
       }
     }
     // 2) 富果
-    if ((src === "fugle" || !src) && pend().length) {
+    if ((src === "fugle" || !src) && pend().some((s) => !isOv(s))) {
       if (!key) err.push("Fugle: 沒有設定 FUGLE_API_KEY");
-      else q.push(...(await fugleMany(pend(), key, pri || src === "fugle", ctx, err)));
+      else q.push(...(await fugleMany(pend().filter((s) => !isOv(s)), key, pri || src === "fugle", ctx, err)));
     }
     // 3) Yahoo
     if ((src === "yahoo" || !src) && pend().length) {
+      const now = Date.now();
+      for (const s of pend()) { const c = isOv(s) && yhCache.get(s); if (c && now - c.at < YH_OV_TTL_MS) q.push(c.row); }
       const left = pend().slice(0, Math.max(0, SUB_MAX - ctx.sub));
       if (left.length < pend().length) err.push("連線數上限：" + (pend().length - left.length) + " 檔這次沒查");
       ctx.sub += left.length;
       const rows = await Promise.all(left.map((s) => yahoo(s).catch((e) => { err.push("Yahoo " + s + ": " + String((e && e.message) || e)); return null; })));
       q.push(...rows.filter(Boolean));
+      for (const r of rows) if (r && isOv(r.k)) yhCache.set(r.k, { at: Date.now(), row: r });
+      if (yhCache.size > 300) for (const [k, v] of yhCache) if (Date.now() - v.at > YH_OV_TTL_MS) yhCache.delete(k);
     }
     const cnt = (n) => q.filter((x) => x.src === n).length;
     const body = { ok: q.length > 0, t: Date.now(), n: q.length, q, err,
@@ -181,7 +191,8 @@ async function mis(part, ctx) {
 // Yahoo Finance v8 chart（不用金鑰；台股約延遲 20 分鐘）：上市 XXXX.TW、上櫃 XXXX.TWO、加權指數 ^TWII
 async function yahoo(k) {
   const [ex, c] = k.split("_");
-  const ys = c === "t00" ? "^TWII" : c.toUpperCase() + (ex === "otc" ? ".TWO" : ".TW");
+  const ov = ex === "yh";   // 海外：c 就是 Yahoo 代號（6981.t／009150.ks／005290.kq）
+  const ys = ov ? c.toUpperCase() : c === "t00" ? "^TWII" : c.toUpperCase() + (ex === "otc" ? ".TWO" : ".TW");
   const u = "https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(ys) + "?interval=1m&range=1d&includePrePost=false";
   const r = await fetch(u, { headers: { "User-Agent": UA, "Accept": "application/json" }, signal: AbortSignal.timeout(YH_MS) });
   const js = await safeJson(r);
@@ -198,6 +209,15 @@ async function yahoo(k) {
   const vol = m.regularMarketVolume != null ? m.regularMarketVolume : (qq.volume || []).reduce((a, b) => a + (b || 0), 0);
   const y = m.previousClose != null ? m.previousClose : m.chartPreviousClose;
   const ts = m.regularMarketTime ? tpe(m.regularMarketTime) : { d: null, t: null };
+  if (ov) {   // 日期用交易所當地時間（跟 data/ovs.json 的日 K 同一基準；日韓 UTC+9），時間仍給台北時間；量＝股數
+    const off = Number.isFinite(m.gmtoffset) ? m.gmtoffset : 9 * 3600;
+    return {
+      k, c: ys, n: m.shortName || m.longName || ys, d: m.regularMarketTime ? tpe(m.regularMarketTime + off - 8 * 3600).d : null, t: ts.t,
+      ms: m.regularMarketTime ? m.regularMarketTime * 1000 : null,
+      z: num(m.regularMarketPrice), pz: null, o: num(o), h: num(h), l: num(l), y: num(y),
+      v: vol != null ? Math.round(vol) : null, u: null, w: null, a1: null, b1: null, src: "yahoo",
+    };
+  }
   return {
     k, c, n: m.shortName || m.longName || c, d: ts.d, t: ts.t, ms: m.regularMarketTime ? m.regularMarketTime * 1000 : null,
     z: num(m.regularMarketPrice), pz: null, o: num(o), h: num(h), l: num(l), y: num(y),
