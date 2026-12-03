@@ -30,9 +30,7 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent / "data"
 F, FH, FD = OUT / "dram.json", OUT / "dram_hist.json", OUT / "dram_diag.json"
 PAGE = "https://www.roundhillinvestments.com/etf/dram/"
-CANDS = ["https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_DRAM.csv",
-         "https://www.roundhillinvestments.com/assets/data/DRAM_Holdings.csv",
-         "https://www.roundhillinvestments.com/assets/data/dram_holdings.csv"]
+CANDS = []   # 12/4 實測：官網「Download CSV」的網址是 JS 動態填的，頁面原始碼裡沒有；猜的網址都回首頁 HTML → 目前實際用的是 B
 SA = "https://stockanalysis.com/etf/dram/holdings/"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
       "Accept": "text/html,application/xhtml+xml,text/csv,*/*;q=0.8", "Accept-Language": "en-US,en;q=0.9"}
@@ -41,6 +39,8 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 SWAP = [("MICRON", "usMU"), ("SAMSUNG", "kr005930"), ("HYNIX", "kr000660"), ("CXMT", "cn688825"), ("CHANGXIN", "cn688825"),
         ("KIOXIA", "jp285A"), ("SANDISK", "usSNDK"), ("SEAGATE", "usSTX"), ("WESTERN DIGITAL", "usWDC"),
         ("NANYA", "2408"), ("WINBOND", "2344"), ("GIGADEVICE", "cn603986")]
+# swap 有時名稱只剩識別碼（12/4 實測有一筆「595112103 SWP」）→ 用 CUSIP／SEDOL 開頭認
+SWAPID = {"595112103": "usMU", "6771720": "kr005930", "6450267": "kr000660", "BTMTQT8": "cn688825"}
 # 不同代號、同一家公司：特別股、ADR → 併到普通股的鍵（股數單位不同，換算見 main）
 ALIAS = {"kr005935": "kr005930", "usSKHY": "kr000660"}
 # 顯示名（日／韓／陸股小卡用中文名；美股小卡本來就顯示代號，這裡給放大卡與首頁清單用）
@@ -76,9 +76,12 @@ def num(x):
 def key_of(sym, name):
     """一筆持股 → (鍵 或 None, 種類：'s' 現股／'w' swap／'c' 現金類／'?' 認不得)"""
     s, n = (sym or "").strip().upper(), (name or "").strip().upper()
-    if "SWAP" in n or ".TRS" in s or " TRS" in s:
+    if "SWAP" in n or ".TRS" in s or " TRS" in s or ".SWP" in s or n.endswith(" SWP"):
         for kw, k in SWAP:
             if kw in n:
+                return k, "w"
+        for pid, k in SWAPID.items():
+            if s.startswith(pid) or n.startswith(pid):
                 return k, "w"
         return None, "?"
     if CASH.search(n) or CASH.search(s) or re.match(r"^(WI)?B\.?\s?0", s) or not s or s in ("-", "N/A"):
@@ -192,6 +195,11 @@ def main():
                         "near": [re.sub(r"\s+", " ", tx[max(0, m.start() - 200):m.start() + 300]) for m in list(re.finditer(r"Download CSV", tx))[:2]]}
     else:
         diag["page"] = {"status": st, "err": tx[:200]}
+    if st == 200 and not found:   # 找不到 CSV 連結時，順便看官網的 app.js 裡有沒有（診斷用，之後可據此補上來源 A）
+        js = next((u for u in diag["page"]["js"] if u.endswith("assets/js/app.js")), None)
+        if js:
+            s2, t2 = get("https://www.roundhillinvestments.com/assets/js/app.js", tries=1)
+            diag["appjs"] = {"status": s2, "len": len(t2), "csv": [re.sub(r"\s+", " ", t2[max(0, m.start() - 260):m.start() + 160]) for m in list(re.finditer(r"csvlink|\.csv", t2))[:6]]} if s2 == 200 else {"status": s2}
     urls = []
     for u in found:
         if re.search(r"dram|holding", u, re.I):
