@@ -153,7 +153,7 @@
  },
  "twse_stop": {
   "path": "/exchangeReport/BFI84U",
-  "rows": 38,
+  "rows": 54,
   "keys": [
    "Code",
    "Name",
@@ -177,17 +177,17 @@
     "Reason": "分配收益"
    },
    {
+    "Code": "00404A",
+    "Name": "主動聯博動能50",
+    "StartDate": "1151210",
+    "EndDate": "1151215",
+    "Reason": "分配收益"
+   },
+   {
     "Code": "00713",
     "Name": "元大台灣高息低波",
     "StartDate": "1151215",
     "EndDate": "1151218",
-    "Reason": "分配收益"
-   },
-   {
-    "Code": "00730",
-    "Name": "富邦臺灣優質高息",
-    "StartDate": "1151210",
-    "EndDate": "1151215",
     "Reason": "分配收益"
    }
   ]
@@ -348,7 +348,7 @@
    "B": 0,
    "L": 1734
   },
-  "stop": 91,
+  "stop": 107,
   "N": 142
  }
 }
