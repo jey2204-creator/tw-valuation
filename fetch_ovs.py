@@ -148,6 +148,16 @@ def main():
                 want.setdefault(m + str(c), {"c": str(c), "m": m, "n": n})
     for c in EXTRA:
         want.setdefault("us" + c, {"c": c, "m": "us", "n": c, "cn": cn.get(c, "")})
+    # 2026-12-04：💾 DRAM成份股（data/dram.json，fetch_dram.py）的海外成份股也要有日 K（希捷 STX、威騰 WDC、兆易創新 603986…名單每天可能變）
+    try:
+        dj = json.load(open("data/dram.json", encoding="utf-8"))
+        for r in dj.get("stocks") or []:
+            k = str(r[0])
+            if k[:2] in SFX and k not in want:
+                nm = ((dj.get("nm") or {}).get(k) or [k[2:], k[2:]])[1]
+                want[k] = {"c": k[2:], "m": k[:2], "n": k[2:] if k[:2] == "us" else nm, **({"cn": cn.get(k[2:]) or nm} if k[:2] == "us" else {})}
+    except Exception:  # noqa
+        pass
     for w in want.values():
         if w["m"] == "us" and not w.get("cn") and w["c"] in CNX:
             w["cn"] = CNX[w["c"]]
