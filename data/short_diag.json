@@ -152,7 +152,7 @@
  },
  "twse_stop": {
   "path": "/exchangeReport/BFI84U",
-  "rows": 54,
+  "rows": 56,
   "keys": [
    "Code",
    "Name",
@@ -183,10 +183,10 @@
     "Reason": "分配收益"
    },
    {
-    "Code": "00713",
-    "Name": "元大台灣高息低波",
-    "StartDate": "1151215",
-    "EndDate": "1151218",
+    "Code": "00710B",
+    "Name": "復華彭博非投等債",
+    "StartDate": "1151211",
+    "EndDate": "1151216",
     "Reason": "分配收益"
    }
   ]
@@ -347,7 +347,7 @@
    "B": 0,
    "L": 1734
   },
-  "stop": 110,
+  "stop": 112,
   "N": 142
  }
 }
