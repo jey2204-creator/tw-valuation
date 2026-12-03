@@ -1,0 +1,337 @@
+{
+ "at": "2026-12-04 06:24",
+ "ok": true,
+ "try": [
+  {
+   "src": "roundhill",
+   "url": "https://www.roundhillinvestments.com/assets/data/FilepointRoundhill.40RU.RU_Holdings_DRAM.csv",
+   "status": 200,
+   "len": 70872,
+   "lines": 0,
+   "n": 0,
+   "tot": 0,
+   "asof": null,
+   "why": "解析不到",
+   "head": " <!doctype html> <html class=\"no-js\" lang=\"en\"> <head> <!-- Google Tag Manager --> <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=tru"
+  },
+  {
+   "src": "roundhill",
+   "url": "https://www.roundhillinvestments.com/assets/data/DRAM_Holdings.csv",
+   "status": 200,
+   "len": 70872,
+   "lines": 0,
+   "n": 0,
+   "tot": 0,
+   "asof": null,
+   "why": "解析不到",
+   "head": " <!doctype html> <html class=\"no-js\" lang=\"en\"> <head> <!-- Google Tag Manager --> <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=tru"
+  },
+  {
+   "src": "roundhill",
+   "url": "https://www.roundhillinvestments.com/assets/data/dram_holdings.csv",
+   "status": 200,
+   "len": 70872,
+   "lines": 0,
+   "n": 0,
+   "tot": 0,
+   "asof": null,
+   "why": "解析不到",
+   "head": " <!doctype html> <html class=\"no-js\" lang=\"en\"> <head> <!-- Google Tag Manager --> <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0], j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=tru"
+  },
+  {
+   "src": "stockanalysis",
+   "url": "https://stockanalysis.com/etf/dram/holdings/",
+   "status": 200,
+   "len": 98379,
+   "lines": 25,
+   "n": 11,
+   "tot": 99.77,
+   "asof": "20261203",
+   "why": "",
+   "head": ""
+  }
+ ],
+ "page": {
+  "len": 129512,
+  "csv": [],
+  "js": [
+   "../../assets/js/app.js",
+   "//js.hs-scripts.com/22110619.js",
+   "//js.hsforms.net/forms/embed/v2.js",
+   "/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js",
+   "https://cdnjs.cloudflare.com/ajax/libs/bluebird/3.3.5/bluebird.min.js",
+   "https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.29.2/feather.min.js",
+   "https://code.jquery.com/jquery-2.2.4.min.js",
+   "https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+   "https://www.google.com/recaptcha/api.js"
+  ],
+  "near": [
+   "none\"><path d=\"M5.97852 0V7.60446\" stroke=\"#5B5CF1\"/><path d=\"M9.35938 4.09375L5.97948 7.47365L2.59958 4.09375\" stroke=\"#5B5CF1\" stroke-linejoin=\"round\"/><path d=\"M0 13L13 13\" stroke=\"#5B5CF1\"/></svg>Download CSV</a></p> </div> <div class=\"cell small-12 medium-3 holdings-downloads\"> <p><a href=\"\" id=\"pdflinkb\" class=\"etf-body-button btn-doc\" data-navigation=\"DRAM Holdings PDF\" data-location=\"Holdings Download\"><svg xmlns=\"http://www.w3.o"
+  ]
+ },
+ "src": "stockanalysis",
+ "asof": "20261203",
+ "n": 11,
+ "tot": 99.77,
+ "cash": 34.65,
+ "unk": [
+  [
+   "595112103.SWP",
+   "595112103 SWP",
+   0.01
+  ]
+ ],
+ "shares": 11,
+ "lines": [
+  [
+   "KRX:005930",
+   "Samsung Electronics Co., Ltd.",
+   18.02,
+   16415098.0,
+   [
+    "kr005930",
+    "s"
+   ]
+  ],
+  [
+   "KRX:000660",
+   "SK hynix Inc.",
+   15.64,
+   2158308.0,
+   [
+    "kr000660",
+    "s"
+   ]
+  ],
+  [
+   "595112103.TRS 011928 NM",
+   "MICRON TECHNOLOGY, INC.-SWAP-NMRA-L",
+   11.97,
+   2235533.0,
+   [
+    "usMU",
+    "w"
+   ]
+  ],
+  [
+   "595112103.TRS 052427 GS",
+   "MICRON TECHNOLOGY, INC.-SWAP-GOLD-L",
+   11.65,
+   2174975.0,
+   [
+    "usMU",
+    "w"
+   ]
+  ],
+  [
+   "WIB.0 01.05.27",
+   "United States Treasury Bill 01/05/2027",
+   10.39,
+   1400000000.0,
+   [
+    null,
+    "c"
+   ]
+  ],
+  [
+   "6771720.TRS 112431 GS",
+   "SAMSUNG ELECTRONICS -SWAP-GOLD-L",
+   8.67,
+   7896879.0,
+   [
+    "kr005930",
+    "w"
+   ]
+  ],
+  [
+   "6450267.TRS 112431 GS",
+   "SK HYNIX INC-SWAP-GOLD-L",
+   7.75,
+   1069984.0,
+   [
+    "kr000660",
+    "w"
+   ]
+  ],
+  [
+   "B.0 12.03.26",
+   "United States Treasury Bill 12/03/2026",
+   7.44,
+   1000000000.0,
+   [
+    null,
+    "c"
+   ]
+  ],
+  [
+   "B.0 01.28.27",
+   "United States Treasury Bill 01/28/2027",
+   5.92,
+   800000000.0,
+   [
+    null,
+    "c"
+   ]
+  ],
+  [
+   "BTMTQT8.TRS 112531 GS",
+   "CXMT CORPORATION-SWAP-GOLD-L",
+   5.31,
+   120368182.0,
+   [
+    "cn688825",
+    "w"
+   ]
+  ],
+  [
+   "STX",
+   "Seagate Technology Holdings plc",
+   4.32,
+   1005917.0,
+   [
+    "usSTX",
+    "s"
+   ]
+  ],
+  [
+   "B.0 02.16.27",
+   "United States Treasury Bill 02/16/2027",
+   4.06,
+   550000000.0,
+   [
+    null,
+    "c"
+   ]
+  ],
+  [
+   "WDC",
+   "Western Digital Corporation",
+   3.75,
+   1557563.0,
+   [
+    "usWDC",
+    "s"
+   ]
+  ],
+  [
+   "B.0 02.04.27",
+   "United States Treasury Bill 02/04/2027",
+   3.33,
+   450000000.0,
+   [
+    null,
+    "c"
+   ]
+  ],
+  [
+   "B.0 02.23.27",
+   "United States Treasury Bill 02/23/2027",
+   2.95,
+   400000000.0,
+   [
+    null,
+    "c"
+   ]
+  ],
+  [
+   "SNDK",
+   "Sandisk Corporation",
+   2.85,
+   4247428.0,
+   [
+    "usSNDK",
+    "s"
+   ]
+  ],
+  [
+   "285A.JP",
+   "Kioxia Holdings Corp",
+   2.45,
+   5478831.0,
+   [
+    "jp285A",
+    "s"
+   ]
+  ],
+  [
+   "2408.TT",
+   "Nanya Technology Corp",
+   2.38,
+   29533347.0,
+   [
+    "2408",
+    "s"
+   ]
+  ],
+  [
+   "MU",
+   "Micron Technology, Inc.",
+   2.22,
+   414647.0,
+   [
+    "usMU",
+    "s"
+   ]
+  ],
+  [
+   "2344.TT",
+   "Winbond Electronics Corp",
+   1.01,
+   39460110.0,
+   [
+    "2344",
+    "s"
+   ]
+  ],
+  [
+   "603986.C1",
+   "GigaDevice Semiconductor Inc",
+   0.95,
+   3454763.0,
+   [
+    "cn603986",
+    "s"
+   ]
+  ],
+  [
+   "SKHY",
+   "SK hynix Inc.",
+   0.83,
+   850000.0,
+   [
+    "usSKHY",
+    "s"
+   ]
+  ],
+  [
+   "KRW",
+   "SOUTH KOREA WON",
+   0.56,
+   99299064877.0,
+   [
+    null,
+    "c"
+   ]
+  ],
+  [
+   "595112103.SWP",
+   "595112103 SWP",
+   0.01,
+   2114.0,
+   [
+    null,
+    "?"
+   ]
+  ],
+  [
+   "TWD",
+   "NEW TAIWAN DOLLAR",
+   0,
+   20170388.0,
+   [
+    null,
+    "c"
+   ]
+  ]
+ ]
+}
