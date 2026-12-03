@@ -82,6 +82,10 @@ def main():
         theme |= {r[0] for r in json.loads((OUT / "e50.json").read_text("utf-8")).get("stocks") or []}
     except Exception:
         pass
+    try:   # 2026-12-04：00981A 成份股自動主題（data/a981.json）
+        theme |= {r[0] for r in json.loads((OUT / "a981.json").read_text("utf-8")).get("stocks") or []}
+    except Exception:
+        pass
     try:   # 2026-11-21：高價股前50 自動主題（data/hp50.json，fetch_summary 產生）
         theme |= {r[0] for r in json.loads((OUT / "hp50.json").read_text("utf-8")).get("stocks") or []}
     except Exception:
