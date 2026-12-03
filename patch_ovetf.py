@@ -5,7 +5,9 @@
       python3 patch_ovetf.py prod   → 改 data/themes.json（各主題的 us、ov）＋ scan.html 頁尾版號；beta 頁改轉址
 
 起因：世杰 12/3 13:28 說其它產業主題也想看 ETF；14:21 選「照 ① 出 beta」（只做對得上的 9 個主題；半導體類的 SMH／SOXX 沒選）。
-排序：ETF 一律放最後一張。主題的 ov 若沒列完所有對應股，先把沒列到的照原順序補進 ov（理由留空 → 放大卡不顯示排序那行），ETF 才會真的排最後。
+12/3 19:13 世杰問 ETF 可否放左上角；19:15 選「照 ① 出 beta」→ ETF 固定排第一張、名稱前標 📦，👑 留給真正的龍頭（v2）。
+  themes.json 主題多一個 etf 欄位＝ETF 的鍵（["usDRAM"]）；掃描頁把 etf 排最前、不列入龍頭排名。記憶體的 DRAM（已在正式版）一起改。
+舊排序說明（ov 裡 ETF 仍寫在最後，掃描頁不看它的位置）：主題的 ov 若沒列完所有對應股，先把沒列到的照原順序補進 ov（理由留空 → 放大卡不顯示排序那行），ETF 才會真的排最後。
 資料：fetch_ovs.py 的 EXTRA 先把 9 檔抓進 data/ovs.json。
 """
 import json
@@ -24,11 +26,35 @@ MAP = {  # 主題 id: (ETF 代號, 理由 ≤14 字)
     'realty': ('ITB', '美國建商 ETF・族群總表'),
     'itsvc': ('IGV', '北美軟體 ETF・族群總表'),
 }
+HAVE = {'mem': 'DRAM'}   # 已在正式版 themes.json 的 ETF：只補 etf 欄位
 D = lambda x: json.dumps(x, ensure_ascii=False)
 
 s = open('scan.html', encoding='utf-8').read()
 assert s.count(OLDV) == 1, '版號不是 %s，先確認 scan.html 有沒有被別的修改動過' % OLDV
 s = s.replace(OLDV, VER)
+
+def rep(old, new, cnt=1):
+    global s
+    assert s.count(old) == cnt, (s.count(old), old[:80])
+    s = s.replace(old, new)
+
+
+assert 'OVE=' not in s, '已套用過'
+# 1) ovIds：etf 欄位的鍵排最前、不列入龍頭排名（👑 仍是第一個非 ETF）
+rep("OVN={};const o=t.ov||b.ov||[];o.forEach((x,i)=>{if(!OVN[x[0]])OVN[x[0]]=[i,x[1]||'']});",
+    "OVE=new Set(t.etf||b.etf||[]);OVN={};const o=t.ov||b.ov||[];let oi=0;o.forEach(x=>{if(!OVN[x[0]])OVN[x[0]]=[OVE.has(x[0])?-1:oi++,x[1]||'']});/* 2026-12-03：📦 族群 ETF 固定排第一張 */")
+rep("return o.length?L.map((x,i)=>[x,i]).sort((p,q)=>((OVN[p[0][0]]||[1e3+p[1]])[0])-((OVN[q[0][0]]||[1e3+q[1]])[0])).map(p=>p[0]):L}",
+    "return o.length||OVE.size?L.map((x,i)=>[x,i]).sort((p,q)=>(OVE.has(p[0][0])?-1:(OVN[p[0][0]]||[1e3+p[1]])[0])-(OVE.has(q[0][0])?-1:(OVN[q[0][0]]||[1e3+q[1]])[0])).map(p=>p[0]):L}")
+rep("OVB=null,OVF='a',OVN={};", "OVB=null,OVF='a',OVN={},OVE=new Set();")
+rep("return {ov:1,rk:(OVN[k]||[])[0],", "return {ov:1,etf:OVE.has(k),rk:(OVN[k]||[])[0],")
+# 2) 小卡：📦
+rep("""<div class="km-h"${r.nt?` title="龍頭排序第 ${r.rk+1}・${esc(r.nt)}"`:''}>${r.rk===0?'<span class="rk" title="這個主題的全球龍頭">👑</span>':''}""",
+    """<div class="km-h"${r.nt?` title="${r.etf?'族群 ETF':'龍頭排序第 '+(r.rk+1)}・${esc(r.nt)}"`:''}>${r.etf?'<span class="rk" title="這個主題的族群 ETF (不是個股)">📦</span>':r.rk===0?'<span class="rk" title="這個主題的全球龍頭">👑</span>':''}""")
+# 3) 放大卡
+rep("""${r.ov?(r.nt?`<span>${r.rk===0?'👑 ':'🌏 '}龍頭排序第 <b>${r.rk+1}</b>・${esc(r.nt)}</span>`:''):""",
+    """${r.ov?(r.etf?`<span>📦 <b>族群 ETF</b>${r.nt?'・'+esc(r.nt):''}</span>`:r.nt?`<span>${r.rk===0?'👑 ':'🌏 '}龍頭排序第 <b>${r.rk+1}</b>・${esc(r.nt)}</span>`:''):""")
+# 4) 頁尾說明
+rep("是主觀判斷、不是市值，點小卡放大可看每檔的理由)", "是主觀判斷、不是市值，點小卡放大可看每檔的理由；<b>📦＝族群 ETF</b>，固定排第一張、不列入排名)")
 
 raw = open('data/themes.json', encoding='utf-8').read()
 J = json.loads(raw)
@@ -44,12 +70,21 @@ for tid, (etf, note) in MAP.items():
     assert have <= set(keys), (tid, have - set(keys))
     t['ov'] = t['ov'] + [[k, ''] for k in keys if k not in have] + [['us' + etf, note]]
     t['us'] = t['us'] + [etf]
-    NEW[tid] = {'us': t['us'], 'ov': t['ov']}
+    t['etf'] = ['us' + etf]
+    NEW[tid] = {'us': t['us'], 'ov': t['ov'], 'etf': t['etf']}
     i = [n for n, l in enumerate(lines) if '"id": "%s"' % tid in l]
     assert len(i) == 1, (tid, i)
     for old, new in ((old_us, D(t['us'])), (old_ov, D(t['ov']))):
         assert lines[i[0]].count(old) == 1, (tid, old[:50])
-        lines[i[0]] = lines[i[0]].replace(old, new)
+        lines[i[0]] = lines[i[0]].replace(old, new + (', "etf": ' + D(t['etf']) if old == old_us else ''))
+for tid, etf in HAVE.items():
+    t = next(x for x in J['themes'] if x['id'] == tid)
+    assert etf in t['us'] and 'etf' not in t, tid
+    t['etf'] = ['us' + etf]
+    NEW[tid] = {'etf': t['etf']}
+    i = [n for n, l in enumerate(lines) if '"id": "%s"' % tid in l]
+    assert len(i) == 1 and lines[i[0]].count(D(t['us'])) == 1
+    lines[i[0]] = lines[i[0]].replace(D(t['us']), D(t['us']) + ', "etf": ' + D(t['etf']))
 raw2 = '\n'.join(lines)
 assert json.loads(raw2) == J
 
@@ -65,4 +100,4 @@ else:
     open('beta_scan_ovetf.html', 'w', encoding='utf-8').write(s)
 print('ok', 'prod' if PROD else 'beta')
 for k, v in NEW.items():
-    print(k, [x[0] for x in v['ov']])
+    print(k, v['etf'])
