@@ -25,6 +25,11 @@ DBG = {}
 DBGK = ("6981.T", "005930.KS", "688825.SS", "MU")
 KEEP = 130          # 跟台股分片一樣留 130 根（放大卡最多看 6 個月）
 SFX = {"us": [""], "jp": [".T"], "kr": [".KS", ".KQ"], "cn": [".SS", ".SZ"]}
+# 2026-12-03：記憶體主題加美股 ETF「DRAM」（Roundhill Memory ETF，2026/4/2 掛牌，全球首檔純記憶體 ETF）。
+#   EXTRA＝不在 themes.json 也要抓的美股代號（beta 階段先備好資料；正式版名單沒列到的鍵不會顯示）。
+#   CNX＝us/data/index.json 沒有的中文名（放大卡標題用）。
+EXTRA = ["DRAM"]
+CNX = {"DRAM": "Roundhill記憶體ETF"}
 
 
 def http(url, tries=3):
@@ -139,6 +144,11 @@ def main():
         for m in ("jp", "kr", "cn"):      # cn＝滬深 A 股（2026-11-18 加：長鑫科技 688825）
             for c, n in t.get(m) or []:
                 want.setdefault(m + str(c), {"c": str(c), "m": m, "n": n})
+    for c in EXTRA:
+        want.setdefault("us" + c, {"c": c, "m": "us", "n": c, "cn": cn.get(c, "")})
+    for w in want.values():
+        if w["m"] == "us" and not w.get("cn") and w["c"] in CNX:
+            w["cn"] = CNX[w["c"]]
     old = {}
     if os.path.exists(OUT):
         try:
