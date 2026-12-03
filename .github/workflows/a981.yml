@@ -31,7 +31,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/a981.json data/a981_diag.json 2>/dev/null || git add data/a981_diag.json
+          git add data/a981.json data/a981_hist.json data/a981_diag.json 2>/dev/null || git add data/a981_diag.json
           git diff --cached --quiet && exit 0
           git commit -m "a981: $(TZ=Asia/Taipei date '+%F %H:%M')"
           for i in 1 2 3; do

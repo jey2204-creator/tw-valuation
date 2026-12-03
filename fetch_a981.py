@@ -12,6 +12,9 @@
   {asof:"YYYYMMDD"（持股資料日）, src, updated, n, tot（股票權重合計 %）, fut（台指期權重 %，沒有就沒這欄）,
    stocks:[[代號, 權重%, 持有股數]…]（依權重由大到小；股數抓不到就是 null）,
    chg:{d:"YYYYMMDD", in:[代號…], out:[代號…]}（最近一次名單變動＝新進／出清；沒變動過就沒有）}
+2026-12-04 加每日持股變化（方案 ②）：每次把 {代號:股數} 存進 data/a981_hist.json（留 40 個持股日），跟「前一個持股日」比：
+   prev:"YYYYMMDD"（比較基準日；沒有前一天就沒這欄）、stocks 每列多第 4 格＝股數增減（新進的是 null）、
+   nw:[新進代號…]、out:[[出清代號, 前一天股數]…]
 每次執行的診斷寫在 data/a981_diag.json。
 用法：python fetch_a981.py
 """
@@ -20,6 +23,7 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parent / "data"
 F = OUT / "a981.json"
+FH = OUT / "a981_hist.json"
 URL = "https://www.moneydj.com/ETF/X/Basic/Basic0007B.xdjhtm?etfid=00981A.TW"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
       "Accept": "text/html, */*", "Accept-Language": "zh-TW,zh;q=0.9", "Referer": "https://www.moneydj.com/"}
@@ -106,6 +110,24 @@ def main():
         out["chg"] = {"d": out["asof"], "in": [c for c in n_ids if c not in o_ids], "out": [c for c in o_ids if c not in n_ids]}
     elif old.get("chg"):
         out["chg"] = old["chg"]
+    # 每日持股變化：跟前一個持股日的股數比（同一個持股日重跑不會跟自己比）
+    H = {}
+    try:
+        H = json.loads(FH.read_text("utf-8")).get("d") or {}
+    except Exception:
+        pass
+    cur = {c: s for c, _, s in rows if s}
+    if len(cur) >= len(rows) * 0.9:   # 股數幾乎都抓得到才算（抓不到股數的那天不存、也不比）
+        H[out["asof"]] = cur
+        pd = max((d for d in H if d < out["asof"]), default=None)
+        if pd:
+            P = H[pd]
+            out["prev"] = pd
+            out["stocks"] = [[c, w, s, (s - P[c]) if (s and c in P) else None] for c, w, s in out["stocks"]]
+            out["nw"] = [c for c, _, s in rows if s and c not in P]
+            out["out"] = [[c, P[c]] for c in P if c not in cur]
+        H = {d: H[d] for d in sorted(H)[-40:]}
+        FH.write_text(json.dumps({"d": H}, ensure_ascii=False, separators=(",", ":")), "utf-8")
     F.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), "utf-8")
     print(f"ok {len(rows)} 檔 asof={out['asof']} 股票 {tot}% 台指期 {fut} 丟掉 {drop}", out.get("chg") or "")
     return 0
