@@ -28,8 +28,10 @@ SFX = {"us": [""], "jp": [".T"], "kr": [".KS", ".KQ"], "cn": [".SS", ".SZ"]}
 # 2026-12-03：記憶體主題加美股 ETF「DRAM」（Roundhill Memory ETF，2026/4/2 掛牌，全球首檔純記憶體 ETF）。
 #   EXTRA＝不在 themes.json 也要抓的美股代號（beta 階段先備好資料；正式版名單沒列到的鍵不會顯示）。
 #   CNX＝us/data/index.json 沒有的中文名（放大卡標題用）。
-EXTRA = ["DRAM"]
-CNX = {"DRAM": "Roundhill記憶體ETF"}
+# 2026-12-03 下午：其它產業主題也加美股 ETF（9 檔，名單見 patch_ovetf.py 的 MAP）
+EXTRA = ["DRAM", "UFO", "BOTZ", "ITA", "TAN", "GRID", "XLF", "KBE", "ITB", "IGV"]
+CNX = {"DRAM": "Roundhill記憶體ETF", "UFO": "Procure太空ETF", "BOTZ": "機器人與AI ETF", "ITA": "美國航太軍工ETF", "TAN": "太陽能ETF",
+       "GRID": "智慧電網ETF", "XLF": "美國金融ETF", "KBE": "美國銀行ETF", "ITB": "美國房屋營建ETF", "IGV": "北美軟體ETF"}
 
 
 def http(url, tries=3):
