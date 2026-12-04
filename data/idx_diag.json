@@ -1,12 +1,12 @@
 {
- "at": "2026-12-05 01:55:57",
+ "at": "2026-12-05 01:59:52",
  "req": [
   {
    "tag": "twse-ohlc",
    "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json",
    "status": 200,
    "len": 440,
-   "sec": 1.2,
+   "sec": 1.0,
    "rows": 4
   },
   {
@@ -14,7 +14,7 @@
    "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json",
    "status": 200,
    "len": 875,
-   "sec": 4.2,
+   "sec": 4.3,
    "fields": [
     "日期",
     "成交股數",
@@ -38,7 +38,7 @@
    "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261101&response=json",
    "status": 200,
    "len": 1495,
-   "sec": 4.0,
+   "sec": 4.1,
    "rows": 21
   },
   {
@@ -46,7 +46,7 @@
    "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261101&response=json",
    "status": 200,
    "len": 2317,
-   "sec": 4.2,
+   "sec": 4.1,
    "fields": [
     "日期",
     "成交股數",
@@ -67,177 +67,17 @@
   },
   {
    "tag": "twse-ohlc",
-   "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261001&response=json",
+   "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20260201&response=json",
    "status": 200,
-   "len": 1371,
-   "sec": 4.8,
-   "rows": 19
-  },
-  {
-   "tag": "twse-val",
-   "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261001&response=json",
-   "status": 200,
-   "len": 2119,
-   "sec": 4.1,
-   "fields": [
-    "日期",
-    "成交股數",
-    "成交金額",
-    "成交筆數",
-    "發行量加權股價指數",
-    "漲跌點數"
-   ],
-   "sample": [
-    "115/10/30",
-    "13,112,939,113",
-    "939,605,267,660",
-    "6,365,634",
-    "45,211.83",
-    "-1,156.50"
-   ],
-   "rows": 19
-  },
-  {
-   "tag": "twse-ohlc",
-   "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20260901&response=json",
-   "status": 200,
-   "len": 1433,
+   "len": 937,
    "sec": 4.3,
-   "rows": 20
+   "rows": 12
   },
   {
    "tag": "twse-val",
-   "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20260901&response=json",
+   "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20260201&response=json",
    "status": 200,
-   "len": 2183,
-   "sec": 4.1,
-   "fields": [
-    "日期",
-    "成交股數",
-    "成交金額",
-    "成交筆數",
-    "發行量加權股價指數",
-    "漲跌點數"
-   ],
-   "sample": [
-    "115/09/30",
-    "10,656,764,192",
-    "921,492,702,613",
-    "4,253,963",
-    "47,940.13",
-    "308.17"
-   ],
-   "rows": 20
-  },
-  {
-   "tag": "twse-ohlc",
-   "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20260801&response=json",
-   "status": 200,
-   "len": 1495,
-   "sec": 4.6,
-   "rows": 21
-  },
-  {
-   "tag": "twse-val",
-   "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20260801&response=json",
-   "status": 200,
-   "len": 2275,
-   "sec": 4.1,
-   "fields": [
-    "日期",
-    "成交股數",
-    "成交金額",
-    "成交筆數",
-    "發行量加權股價指數",
-    "漲跌點數"
-   ],
-   "sample": [
-    "115/08/31",
-    "13,539,824,225",
-    "1,289,228,143,09",
-    "5,069,097",
-    "46,128.47",
-    "-202.98"
-   ],
-   "rows": 21
-  },
-  {
-   "tag": "twse-ohlc",
-   "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20260701&response=json",
-   "status": 200,
-   "len": 1557,
-   "sec": 4.5,
-   "rows": 22
-  },
-  {
-   "tag": "twse-val",
-   "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20260701&response=json",
-   "status": 200,
-   "len": 2390,
-   "sec": 4.8,
-   "fields": [
-    "日期",
-    "成交股數",
-    "成交金額",
-    "成交筆數",
-    "發行量加權股價指數",
-    "漲跌點數"
-   ],
-   "sample": [
-    "115/07/31",
-    "13,813,496,579",
-    "887,732,405,136",
-    "3,937,599",
-    "43,119.75",
-    "3,186.45"
-   ],
-   "rows": 22
-  },
-  {
-   "tag": "twse-ohlc",
-   "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20260601&response=json",
-   "status": 200,
-   "len": 1495,
-   "sec": 4.5,
-   "rows": 21
-  },
-  {
-   "tag": "twse-val",
-   "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20260601&response=json",
-   "status": 200,
-   "len": 2327,
-   "sec": 4.4,
-   "fields": [
-    "日期",
-    "成交股數",
-    "成交金額",
-    "成交筆數",
-    "發行量加權股價指數",
-    "漲跌點數"
-   ],
-   "sample": [
-    "115/06/30",
-    "13,140,347,237",
-    "1,266,062,228,02",
-    "5,227,628",
-    "46,125.91",
-    "1,126.01"
-   ],
-   "rows": 21
-  },
-  {
-   "tag": "twse-ohlc",
-   "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20260501&response=json",
-   "status": 200,
-   "len": 1433,
-   "sec": 4.2,
-   "rows": 20
-  },
-  {
-   "tag": "twse-val",
-   "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20260501&response=json",
-   "status": 200,
-   "len": 2234,
+   "len": 1523,
    "sec": 4.5,
    "fields": [
     "日期",
@@ -248,46 +88,14 @@
     "漲跌點數"
    ],
    "sample": [
-    "115/05/29",
-    "19,561,019,045",
-    "1,916,952,445,91",
-    "7,026,119",
-    "44,732.94",
-    "1,096.50"
+    "115/02/26",
+    "15,667,310,561",
+    "1,207,836,722,50",
+    "6,143,155",
+    "35,414.49",
+    "1.42"
    ],
-   "rows": 20
-  },
-  {
-   "tag": "twse-ohlc",
-   "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20260401&response=json",
-   "status": 200,
-   "len": 1433,
-   "sec": 4.2,
-   "rows": 20
-  },
-  {
-   "tag": "twse-val",
-   "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20260401&response=json",
-   "status": 200,
-   "len": 2202,
-   "sec": 4.5,
-   "fields": [
-    "日期",
-    "成交股數",
-    "成交金額",
-    "成交筆數",
-    "發行量加權股價指數",
-    "漲跌點數"
-   ],
-   "sample": [
-    "115/04/30",
-    "11,446,952,929",
-    "1,074,901,891,49",
-    "5,412,960",
-    "38,926.63",
-    "-376.87"
-   ],
-   "rows": 20
+   "rows": 12
   },
   {
    "tag": "tpex-val-new",
@@ -318,7 +126,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 444,
-   "sec": 3.1,
+   "sec": 4.5,
    "fields": [
     "日期",
     "開市",
@@ -342,7 +150,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F11%2F01&id=&response=json",
    "status": 200,
    "len": 1961,
-   "sec": 4.1,
+   "sec": 2.3,
    "fields": [
     "日期",
     "成交張數",
@@ -366,7 +174,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F11%2F01&id=&response=json",
    "status": 200,
    "len": 1453,
-   "sec": 2.5,
+   "sec": 3.9,
    "fields": [
     "日期",
     "開市",
@@ -384,374 +192,6 @@
     "17.32"
    ],
    "rows": 21
-  },
-  {
-   "tag": "tpex-val-new",
-   "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F10%2F01&id=&response=json",
-   "status": 200,
-   "len": 1861,
-   "sec": 2.8,
-   "fields": [
-    "日期",
-    "成交張數",
-    "金額（仟元）",
-    "筆數",
-    "櫃買指數",
-    "漲/跌"
-   ],
-   "sample": [
-    "115/10/30",
-    "875,008",
-    "198,182,091",
-    "949,521",
-    "370.26",
-    "-17.11"
-   ],
-   "rows": 19
-  },
-  {
-   "tag": "tpex-ohlc-new",
-   "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F10%2F01&id=&response=json",
-   "status": 200,
-   "len": 1327,
-   "sec": 2.3,
-   "fields": [
-    "日期",
-    "開市",
-    "最高",
-    "最低",
-    "收市",
-    "漲/跌"
-   ],
-   "sample": [
-    "2026/10/30",
-    "384.20",
-    "384.20",
-    "365.70",
-    "370.26",
-    "-17.11"
-   ],
-   "rows": 19
-  },
-  {
-   "tag": "tpex-val-new",
-   "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F09%2F01&id=&response=json",
-   "status": 200,
-   "len": 1896,
-   "sec": 2.2,
-   "fields": [
-    "日期",
-    "成交張數",
-    "金額（仟元）",
-    "筆數",
-    "櫃買指數",
-    "漲/跌"
-   ],
-   "sample": [
-    "115/09/30",
-    "996,932",
-    "232,219,046",
-    "1,108,698",
-    "417.07",
-    "4.82"
-   ],
-   "rows": 20
-  },
-  {
-   "tag": "tpex-ohlc-new",
-   "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F09%2F01&id=&response=json",
-   "status": 200,
-   "len": 1384,
-   "sec": 2.2,
-   "fields": [
-    "日期",
-    "開市",
-    "最高",
-    "最低",
-    "收市",
-    "漲/跌"
-   ],
-   "sample": [
-    "2026/09/30",
-    "414.21",
-    "419.03",
-    "414.21",
-    "417.07",
-    "4.82"
-   ],
-   "rows": 20
-  },
-  {
-   "tag": "tpex-val-new",
-   "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F08%2F01&id=&response=json",
-   "status": 200,
-   "len": 1946,
-   "sec": 2.2,
-   "fields": [
-    "日期",
-    "成交張數",
-    "金額（仟元）",
-    "筆數",
-    "櫃買指數",
-    "漲/跌"
-   ],
-   "sample": [
-    "115/08/31",
-    "972,598",
-    "321,192,715",
-    "1,138,307",
-    "401.7",
-    "-1.13"
-   ],
-   "rows": 21
-  },
-  {
-   "tag": "tpex-ohlc-new",
-   "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F08%2F01&id=&response=json",
-   "status": 200,
-   "len": 1438,
-   "sec": 2.5,
-   "fields": [
-    "日期",
-    "開市",
-    "最高",
-    "最低",
-    "收市",
-    "漲/跌"
-   ],
-   "sample": [
-    "2026/08/31",
-    "401.75",
-    "401.75",
-    "393.34",
-    "401.70",
-    "-1.13"
-   ],
-   "rows": 21
-  },
-  {
-   "tag": "tpex-val-new",
-   "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F07%2F01&id=&response=json",
-   "status": 200,
-   "len": 2038,
-   "sec": 6.1,
-   "fields": [
-    "日期",
-    "成交張數",
-    "金額（仟元）",
-    "筆數",
-    "櫃買指數",
-    "漲/跌"
-   ],
-   "sample": [
-    "115/07/31",
-    "732,453",
-    "130,024,199",
-    "620,279",
-    "347.85",
-    "21.62"
-   ],
-   "rows": 22
-  },
-  {
-   "tag": "tpex-ohlc-new",
-   "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F07%2F01&id=&response=json",
-   "status": 200,
-   "len": 1506,
-   "sec": 4.0,
-   "fields": [
-    "日期",
-    "開市",
-    "最高",
-    "最低",
-    "收市",
-    "漲/跌"
-   ],
-   "sample": [
-    "2026/07/31",
-    "331.88",
-    "348.59",
-    "331.88",
-    "347.85",
-    "21.62"
-   ],
-   "rows": 22
-  },
-  {
-   "tag": "tpex-val-new",
-   "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F06%2F01&id=&response=json",
-   "status": 200,
-   "len": 2010,
-   "sec": 2.2,
-   "fields": [
-    "日期",
-    "成交張數",
-    "金額（仟元）",
-    "筆數",
-    "櫃買指數",
-    "漲/跌"
-   ],
-   "sample": [
-    "115/06/30",
-    "1,041,792",
-    "188,541,540",
-    "951,169",
-    "426.97",
-    "14.04"
-   ],
-   "rows": 21
-  },
-  {
-   "tag": "tpex-ohlc-new",
-   "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F06%2F01&id=&response=json",
-   "status": 200,
-   "len": 1444,
-   "sec": 2.2,
-   "fields": [
-    "日期",
-    "開市",
-    "最高",
-    "最低",
-    "收市",
-    "漲/跌"
-   ],
-   "sample": [
-    "2026/06/30",
-    "414.56",
-    "427.96",
-    "414.56",
-    "426.97",
-    "14.04"
-   ],
-   "rows": 21
-  },
-  {
-   "tag": "tpex-val-new",
-   "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F05%2F01&id=&response=json",
-   "status": 200,
-   "len": 1946,
-   "sec": 4.3,
-   "fields": [
-    "日期",
-    "成交張數",
-    "金額（仟元）",
-    "筆數",
-    "櫃買指數",
-    "漲/跌"
-   ],
-   "sample": [
-    "115/05/29",
-    "1,566,027",
-    "380,354,259",
-    "1,507,764",
-    "443.64",
-    "11.16"
-   ],
-   "rows": 20
-  },
-  {
-   "tag": "tpex-ohlc-new",
-   "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F05%2F01&id=&response=json",
-   "status": 200,
-   "len": 1384,
-   "sec": 2.2,
-   "fields": [
-    "日期",
-    "開市",
-    "最高",
-    "最低",
-    "收市",
-    "漲/跌"
-   ],
-   "sample": [
-    "2026/05/29",
-    "435.81",
-    "446.86",
-    "435.81",
-    "443.64",
-    "11.16"
-   ],
-   "rows": 20
-  },
-  {
-   "tag": "tpex-val-new",
-   "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F04%2F01&id=&response=json",
-   "status": 200,
-   "len": 1922,
-   "sec": 8.0,
-   "fields": [
-    "日期",
-    "成交張數",
-    "金額（仟元）",
-    "筆數",
-    "櫃買指數",
-    "漲/跌"
-   ],
-   "sample": [
-    "115/04/30",
-    "1,201,140",
-    "271,449,988",
-    "1,246,510",
-    "384.58",
-    "1.83"
-   ],
-   "rows": 20
-  },
-  {
-   "tag": "tpex-ohlc-new",
-   "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F04%2F01&id=&response=json",
-   "status": 200,
-   "len": 1376,
-   "sec": 2.2,
-   "fields": [
-    "日期",
-    "開市",
-    "最高",
-    "最低",
-    "收市",
-    "漲/跌"
-   ],
-   "sample": [
-    "2026/04/30",
-    "383.49",
-    "390.16",
-    "383.49",
-    "384.58",
-    "1.83"
-   ],
-   "rows": 20
-  },
-  {
-   "tag": "finmind-TAIEX",
-   "url": "api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TAIEX&start_date=2020-09-15",
-   "status": 200,
-   "len": 307799,
-   "sec": 1.1,
-   "rows": 1512,
-   "sample": {
-    "date": "2026-12-04",
-    "open": 42348.64,
-    "max": 42466.63,
-    "min": 40937.9,
-    "close": 40963.46,
-    "Trading_money": 883371748830
-   }
-  },
-  {
-   "tag": "finmind-TPEx",
-   "url": "api.finmindtrade.com/api/v4/data?dataset=TaiwanStockPrice&data_id=TPEx&start_date=2020-09-15",
-   "status": 200,
-   "len": 288369,
-   "sec": 1.0,
-   "rows": 1512,
-   "sample": {
-    "date": "2026-12-04",
-    "open": 326.04,
-    "max": 330.44,
-    "min": 317.67,
-    "close": 317.9,
-    "Trading_money": 197200887000
-   }
   }
  ],
  "notes": [],
@@ -760,11 +200,11 @@
   "ohlc": "new"
  },
  "n": {
-  "twse": 336,
-  "tpex": 336,
+  "twse": 74,
+  "tpex": 50,
   "days": 260,
-  "T00": 1512,
-  "O00": 1512
+  "T00": 260,
+  "O00": 260
  },
  "last": {
   "T00": {
@@ -777,11 +217,11 @@
     40937.9
    ],
    "src": "ooooo",
-   "official": 168,
-   "finmind": 92,
+   "official": 180,
+   "finmind": 80,
    "yahoo": 0,
    "none": 0,
-   "v0": 12,
+   "v0": 0,
    "months": 72
   },
   "O00": {
