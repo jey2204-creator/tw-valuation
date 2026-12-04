@@ -1,0 +1,21 @@
+{
+ "_":"手動季資料層：SEC companyfacts 還沒有季財報（q 為空）的全市場個股，前端改用這裡的 q；SEC 一有正式值就自動不用。q 欄位同 data/all/{T}.json（0日曆季 1會計季 2營收(百萬) 3毛利率 4營益率 5淨利率 6EPS 7CapEx 8稀釋股數 9季末 10公布日 11營業現金流 12庫存 13應收 14SBC 15現金＋短投 16債務）",
+ "ANT":{
+  "src":"Anthropic S-1（2026-10-26）／S-1/A（2026-11-02）Quarterly Results of Operations，未經查核",
+  "q":[
+   ["25Q1","FY25Q1",376,null,-248.7,-1753.2,null,null,null,"2025-03-31","2026-10-26",null,null,null,null,null,null],
+   ["25Q2","FY25Q2",787,null,-152.5,-810.3,null,null,null,"2025-06-30","2026-10-26",null,null,null,null,null,null],
+   ["25Q3","FY25Q3",1382,null,-223.5,-878.3,null,null,null,"2025-09-30","2026-10-26",null,null,null,null,null,null],
+   ["25Q4","FY25Q4",2040,null,-139.0,-826.4,null,null,null,"2025-12-31","2026-10-26",null,null,null,null,null,null],
+   ["26Q1","FY26Q1",4731,null,-35.2,-305.2,null,null,null,"2026-03-31","2026-10-26",null,null,null,null,null,null],
+   ["26Q2","FY26Q2",11555,null,8.4,-573.9,null,null,null,"2026-06-30","2026-10-26",null,null,null,null,131700,null],
+   ["26Q3","FY26Q3",16956,null,-3.3,-137.4,null,440,null,"2026-09-30","2026-11-02",2640,null,null,1070,131800,null]
+  ],
+  "note":[
+   "季資料為手動輸入：來源 S-1／S-1/A 的季度損益表（未經查核）；SEC 第一份 10-K／10-Q 進來後自動改用正式值",
+   "S-1 沒有揭露單季 EPS、毛利率、稀釋股數 → EPS、本益比、淨值比、河流圖空白",
+   "淨利率含可轉換票據等公允價值變動（非現金，26Q2 約 −596 億、26Q3 約 −219 億美元），看營益率較有意義",
+   "資本支出、營業現金流、SBC 只有 26Q3 單季（九個月累計減前六個月推算）；現金＋短投只有 26Q2、26Q3"
+  ]
+ }
+}
