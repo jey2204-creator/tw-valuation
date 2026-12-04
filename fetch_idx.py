@@ -28,7 +28,7 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 OUT, DIAGF = Path("data/idx.json"), Path("data/idx_diag.json")
 KEEP = 260            # 日K 保留幾個交易日（分片是 130 日；多留一些給「區間強弱」與週K）
 MKEEP = 72            # 月K 保留幾個月
-BACK = 9              # 官方來源第一次回補幾個月
+BACK = 13             # 官方來源回補幾個月（要蓋住 KEEP 個交易日；FinMind 有些月份沒有成交金額）
 TPE = dt.timezone(dt.timedelta(hours=8))
 NOW = dt.datetime.now(TPE)
 TODAY = NOW.date()
@@ -114,6 +114,8 @@ def yi(v, name=""):
         return v / 1e2
     if "億" in n:
         return v
+    if "元" in n:
+        return v / 1e8
     for k in (1e8, 1e5, 1e2, 1):
         if 100 <= v / k <= 30000:
             return v / k
@@ -204,7 +206,7 @@ def twse(H):
             for r in R:
                 d = pdate(r[0]) if r else None
                 if d and d.year == y and d.month == m and len(r) > max(iv, ic):
-                    put(H, "T00", d, "o", c=num(r[ic]), v=yi(r[iv], "元" if F else ""))
+                    put(H, "T00", d, "o", c=num(r[ic]), v=yi(r[iv], "元"))
                     k += 1
             if R and not rec.get("sample"):
                 rec["fields"], rec["sample"] = F[:8], [str(x)[:16] for x in R[-1][:8]]
