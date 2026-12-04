@@ -1,11 +1,11 @@
 name: 更新美股資料
 on:
   schedule:
-    - cron: "30 22 * * 1-5"   # 台北時間 週二～六 06:30（美股收盤後）
+    - cron: "30 0 * * 2-6"   # 台北時間 週二～六 08:30（美股冬令 05:00 收盤；FinMind 約 07:40～07:50 才陸續補齊前一晚收盤，06:30 抓不到）
   workflow_dispatch:
     inputs:
       tickers:
-        description: "指定代號（空白分隔，留空 = 全部 45 檔）"
+        description: "指定代號（空白分隔，留空 = 全部追蹤股）"
         required: false
         default: ""
       force_salary:
@@ -30,6 +30,22 @@ jobs:
           FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
           SEC_UA: ${{ secrets.SEC_UA }}
         run: python us/fetch_us.py ${{ github.event.inputs.tickers }}
+      - name: 補抓日 K 落後的檔（FinMind 陸續放資料；最多補 2 輪、每輪先等 5 分鐘）
+        if: ${{ always() && github.event.inputs.tickers == '' }}
+        continue-on-error: true
+        timeout-minutes: 30
+        env:
+          FINMIND_TOKEN: ${{ secrets.FINMIND_TOKEN }}
+          SEC_UA: ${{ secrets.SEC_UA }}
+        run: |
+          for i in 1 2; do
+            T=$(python us/lag_tickers.py)
+            [ -z "$T" ] && { echo "第 $i 輪：沒有落後的檔"; break; }
+            echo "第 $i 輪落後 $(echo $T | wc -w) 檔：$T"
+            sleep 300
+            python us/fetch_us.py $T || true
+          done
+          echo "補完仍落後：$(python us/lag_tickers.py)"
       - name: 員工薪資中位數＋CEO 倍數＋員工人數（DEF 14A／10-K 沒換新就不重抓）
         if: always()
         continue-on-error: true
