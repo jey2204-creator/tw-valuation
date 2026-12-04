@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04 17:00",
+ "at": "2026-12-04 18:58",
  "ok": true,
  "why": "",
  "src": "moneydj",
@@ -7,9 +7,9 @@
  "len": 65579,
  "head": " <!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <html xmlns=\"http://www.w3.org/1999/xhtml\" > <meta HTTP-EQUIV=\"C",
  "n": 50,
- "tot": 97.97,
- "fut": 2.03,
- "asof": "20261203",
+ "tot": 98.02,
+ "fut": 2.01,
+ "asof": "20261204",
  "drop": [],
  "shares": 50
 }
