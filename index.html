@@ -620,7 +620,7 @@ details.ind.hot summary b{color:var(--up)}
   <h2>三率 <small>季｜%</small></h2>
   <p class="take" id="tMar"></p>
   <div class="chart" id="cMar"></div>
-  <p class="foot">淨利率以歸屬母公司淨利計算</p>
+  <p class="foot" id="fMar">淨利率以歸屬母公司淨利計算</p>
 </section>
 <section class="card" id="eps">
   <h2>EPS <small>季｜元</small></h2>
@@ -875,7 +875,7 @@ function header(){
   const ytd=sum(V.filter(x=>x[0].startsWith(yr)).map(x=>x[1])),ytdP=sum(V.filter(x=>x[0].startsWith(String(yr-1))&&+x[0].slice(5)<=mo).map(x=>x[1]));
   $('tRev').innerHTML=`${mo} 月 <strong>${fmt(lv[1])} 億</strong>，年增 <strong>${lv[2]}%</strong>；1–${mo} 月累計年增 <strong>${ytdP?((ytd/ytdP-1)*100).toFixed(1):'—'}%</strong>`+revProg();
   const q1=Q[Q.length-1],q0=Q[Q.length-2];
-  const pc=v=>v==null?'—':v+'%';$('tMar').innerHTML=`${q1[0]} 毛利率 <strong>${pc(q1[2])}</strong>、營益率 <strong>${pc(q1[3])}</strong>、淨利率 <strong>${pc(q1[4])}</strong> (上季 ${pc(q0[2])}/${pc(q0[3])}/${pc(q0[4])})`+(q1[2]==null?'<br><span class="pill">金融業</span> 財報沒有毛利與營業利益，只顯示淨利率':'');
+  const pc=v=>v==null?'—':v+'%';$('fMar').textContent=D.nifb?'本公司財報沒有「歸屬母公司淨利」科目 (只出個體財報)，淨利率改用稅後淨利計算':'淨利率以歸屬母公司淨利計算';$('tMar').innerHTML=`${q1[0]} 毛利率 <strong>${pc(q1[2])}</strong>、營益率 <strong>${pc(q1[3])}</strong>、淨利率 <strong>${pc(q1[4])}</strong> (上季 ${pc(q0[2])}/${pc(q0[3])}/${pc(q0[4])})`+(q1[2]==null?'<br><span class="pill">金融業</span> 財報沒有毛利與營業利益，只顯示淨利率':'');
   $('tEps').innerHTML=`${q1[0]} EPS <strong>${q1[5]}</strong> 元${q0[5]>0?`，季增 ${((q1[5]/q0[5]-1)*100).toFixed(0)}%`:''}；近四季 <strong>${D.inj?sum(Q.slice(-4).map(x=>x[5])).toFixed(2):lastR[2]?.toFixed(2)}</strong> 元`;
   if(D.split)$('tEps').innerHTML+=' <span class="pill">分割還原</span> 名稱帶 *＝做過分割，分割前各季 EPS 已換到現在的股數基準';
   if(D.inj){const h=gH(D.inj);$('tEps').innerHTML+=`<br><span class="pill">${D.injSrc==='flash'?'財報快訊':'財報速報'}</span> ${D.inj} 是公司 ${D.injSrc==='flash'?(D.injOn||'')+' 公告董事會通過的自結數 (財報快訊；三率由營收、毛利、營益、淨利換算)':gDate(h&&h.act.on)+' 法說公布的數字'}，財報資料庫更新前先帶入，圖上以虛線框標示；上方「本益比」「近四季EPS」數字卡與河流圖仍算到 ${Q[Q.length-2][0]}`}
@@ -1935,7 +1935,7 @@ async function live(id){
   const r1=v=>emg&&Math.abs(v)<10?+v.toFixed(2):Math.round(v);
   const rev=Object.keys(rvd).sort().map(k=>{const p=rvd[`${+k.slice(0,4)-1}${k.slice(4)}`];return [k,r1(rvd[k]),p?+((rvd[k]/p-1)*100).toFixed(1):null]}).filter(r=>r[2]!=null);
   const qd={};fs.forEach(r=>{(qd[r.date]=qd[r.date]||{})[r.type]=r.value});
-  const q=[];Object.keys(qd).sort().forEach(d=>{const o=qd[d],rv_=o.Revenue,ni=o.EquityAttributableToOwnersOfParent;
+  let nifb=0;const q=[];Object.keys(qd).sort().forEach(d=>{const o=qd[d],rv_=o.Revenue;let ni=o.EquityAttributableToOwnersOfParent;if(ni==null){ni=o.IncomeAfterTaxes!=null?o.IncomeAfterTaxes:o.NetIncome;if(ni!=null)nifb++}
     let eps=o.EPS;if(eps==null&&ni!=null&&shares)eps=ni/1e8/shares;
     if(!rv_||eps==null)return;
     const pct=v=>v==null?null:+(v/rv_*100).toFixed(1);
@@ -1965,7 +1965,7 @@ async function live(id){
   }
   const P=px.slice().sort((a,b)=>a.date<b.date?-1:1),E=per.slice().sort((a,b)=>a.date<b.date?-1:1);
   return {id,emg:emg||undefined,hsplit:hs.length?hs:undefined,name:it?it[1]:id,live:true,split:star||undefined,updated:new Date().toISOString().slice(0,16)+'Z',shares:shares?+shares.toFixed(4):null,
-    capex:buildCapex(cf,q),inv:buildInv(bs,fs,cf,q),cf:buildCf(fs,cf,q),np:buildNp(fs,q),last:{date:P[P.length-1].date,close:P[P.length-1].close,prev:(P[P.length-2]||P[P.length-1]).close,pe:E.length?E[E.length-1].PER:fbPe,pb:E.length?E[E.length-1].PBR:fbPb},rev,q,riv};
+    capex:buildCapex(cf,q),inv:buildInv(bs,fs,cf,q),cf:buildCf(fs,cf,q),np:buildNp(fs,q),nifb:nifb||undefined,last:{date:P[P.length-1].date,close:P[P.length-1].close,prev:(P[P.length-2]||P[P.length-1]).close,pe:E.length?E[E.length-1].PER:fbPe,pb:E.length?E[E.length-1].PBR:fbPb},rev,q,riv};
 }
 // 與 fetch.py 的 build_capex() 相同邏輯
 function cfItem(rows,names,types){
@@ -2127,6 +2127,7 @@ function buildY10(fs,bs,cf,dv,px,star){
     RDX=g(['ResearchAndDevelopmentExpenses','ResearchAndDevelopmentExpense'],/^研究發展費用(合計)?$/),
     NOP=g(['TotalNonoperatingIncomeAndExpense','NonoperatingIncomeAndExpense'],/^營業外收入及支出(合計)?$/),
     TAX=g(['TAX','IncomeTaxExpense','IncomeTax'],/^所得稅(費用|利益)/),NIT=g(['IncomeAfterTaxes','NetIncome'],/^本期(稅後)?淨利/);
+  let NIFB=0;Object.keys(NIT).forEach(d=>{if(NI[d]==null){NI[d]=NIT[d];NIFB++}});
   if(location.search.includes('dbg'))window.__y10dbgI=[...new Set(fs.map(r=>r.type+'｜'+r.origin_name))];
   const CAP=b(['OrdinaryShare','CapitalStock'],/^普通股股本$/),TA=b(['TotalAssets'],/^資產總(計|額)$/),TL=b(['Liabilities','TotalLiabilities'],/^負債總(計|額)$/),
     EQP=b(['EquityAttributableToOwnersOfParent'],/^歸屬於母公司業主之權益(合計|總計)?$/),EQ=b(['Equity','TotalEquity'],/^權益總(計|額)$/);
@@ -2233,7 +2234,7 @@ function buildY10(fs,bs,cf,dv,px,star){
   return {A:A.slice(-12).map(rr),Q:Qr.slice(-40).map(rr),asof:lq.l,adj:adjK?Math.round(adjK*100)/100:null,intSrc:INTSRC};
 }
 async function loadY10(id){
-  const k='y10v10_'+id,c=store.get(k);
+  const k='y10v11_'+id,c=store.get(k);
   if(c&&Date.now()-c.t<12*3600e3&&c.v&&!location.search.includes('dbg')){Y10=c.v;Y10L=null;renderY10();return}
   if(Y10L===id)return;Y10L=id;
   $('cY10').hidden=true;$('tY10').innerHTML='<div class="y10msg">⏳ 正在向 FinMind 抓 11 年財報 (約 5–10 秒)…</div>';
@@ -2246,7 +2247,7 @@ async function loadY10(id){
     const v=buildY10(fs,bs,cf,dv,px,nm.includes('*'));Y10L=null;
     if(!v){$('tY10').innerHTML='<div class="y10msg">歷史財報不足 4 季，無法顯示</div>';return}
     Y10=v;try{store.set(k,{t:Date.now(),v})}catch(e){}
-    if(!localStorage.getItem(k))try{Object.keys(localStorage).filter(x=>x.startsWith('y10v2_')||x.startsWith('y10v3_')||x.startsWith('y10v4_')||x.startsWith('y10v5_')||x.startsWith('y10v6_')||x.startsWith('y10v7_')||x.startsWith('y10v8_')||x.startsWith('y10v9_')||x.startsWith('y10v10_')).forEach(x=>localStorage.removeItem(x));store.set(k,{t:Date.now(),v})}catch(e){}
+    if(!localStorage.getItem(k))try{Object.keys(localStorage).filter(x=>x.startsWith('y10v2_')||x.startsWith('y10v3_')||x.startsWith('y10v4_')||x.startsWith('y10v5_')||x.startsWith('y10v6_')||x.startsWith('y10v7_')||x.startsWith('y10v8_')||x.startsWith('y10v9_')||x.startsWith('y10v10_')||x.startsWith('y10v11_')).forEach(x=>localStorage.removeItem(x));store.set(k,{t:Date.now(),v})}catch(e){}
     renderY10();
   }catch(e){Y10L=null;if(Y10ID!==id)return;
     $('tY10').innerHTML=`<div class="y10msg">⚠️ ${e.message}<br><button type="button" id="y10Re">重試</button></div>`;
@@ -2328,7 +2329,7 @@ function renderY10(){
   }else if(Y10T==='p'){
     o.yAxis.scale=true;o.yAxis.axisLabel.formatter='{value}%';o.grid.right=34;
     o.series=[['毛利率','gm',acc],['營益率','om',acc2],['淨利率','nm',warm]].map(([n,k,c])=>line(n,k,c));
-    foot='淨利率以歸屬母公司淨利計算；毛利率長期穩定或往上＝有定價能力，景氣差時掉最多的通常是營益率。';
+    foot=(D&&D.nifb?'淨利率以稅後淨利計算 (本公司沒有「歸屬母公司淨利」科目)':'淨利率以歸屬母公司淨利計算')+'；毛利率長期穩定或往上＝有定價能力，景氣差時掉最多的通常是營益率。';
   }else if(Y10T==='e'){
     o.series=[bar('EPS','eps',gc('ey'),v=>f(v,Math.abs(v)<100?2:0))];
     if(!Q)o.series.push({...bar('現金股利','div',acc2,v=>f(v,2)),label:{show:false}});
@@ -2575,7 +2576,7 @@ function buildCf(fs,cf,q){
 }
 async function getData(id){
   try{const r=await fetch(`data/${id}.json?t=${Date.now()}`);if(r.ok)return await r.json()}catch(e){}
-  const k=(EMG.some(e=>e[0]===id)?'liveE1_':'live5_')+id,c=store.get(k);
+  const k=(EMG.some(e=>e[0]===id)?'liveE1_':'live6_')+id,c=store.get(k);
   if(c&&Date.now()-c.t<6*3600e3)return c.d;
   const d=await live(id);store.set(k,{t:Date.now(),d});return d;
 }
@@ -3168,7 +3169,7 @@ function hotPaint(){
     return `<a href="#${id}">${nameOf(id)}</a> <span class="${sign(ch)}">${ch==null?'':pct(ch,1)}</span>${why?`<span class="sm">(${why})</span>`:''}`}).join('、'):'';
   $('hotFoot').innerHTML=MO?`範圍：產業主題＋自選共 ${pool.length} 檔。🔥＝月漲幅 &gt; 0、量比 (5 日均量 ÷ 20 日均量)≥ 1.5、且投信或外資 5 日買超 ≥ 5 日成交量的 1%。是「有資金在推」的訊號，不是買進訊號，要搭配估值位階看。<a href="fstats.html">📊 上榜後勝率統計 ›</a>`
     +(hasH?`<br><b>日期選單</b>可看之前哪些股票上榜 (從 ${ymd(days[0])} 起)；選了舊日期，「數字」預設最新，點一下看當天收盤的數字，還亮著 🔥 的＝今天仍符合。<b>上榜後</b>＝那天收盤 → 最新收盤。<b>🆕新進</b>＝前一個交易日還沒有 🔥；<b>連 N 天</b>＝連續符合的交易日數。<b>橘底 ⚠</b>＝這個進場時機過去抱 10 日輸大盤 2 個百分點以上；<b>短線</b>＝同時是注意股，過去 5 日有超額、10 日倒輸 (都依統計頁的數字即時判斷)。大戶/股東一律是最新一週。`:'')
-    +` 資料 ${ymd(MO.asof)} <span style="opacity:.5">v1204e</span>`:'第一次需要回補約 3 個月的歷史資料，Actions 跑完後就會出現。';
+    +` 資料 ${ymd(MO.asof)} <span style="opacity:.5">v1204f</span>`:'第一次需要回補約 3 個月的歷史資料，Actions 跑完後就會出現。';
 }
 document.addEventListener('toggle',e=>{if(e.target&&e.target.id==='hotBox'&&e.target.open&&!FH)fhLoad().then(()=>{try{hotPaint()}catch(err){}})},true);
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='fhDay'){HDAY=e.target.value;hotPaint()}});

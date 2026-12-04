@@ -162,6 +162,14 @@ def write_hp50(d, src, asof):
           + (f"，新上榜 {len(chg['in'])}" if chg and chg.get("d") == asof else ""))
 
 
+def _ni(o):
+    """歸屬母公司淨利；只出個體財報的公司 (台灣高鐵…) 沒有這個科目 → 用稅後淨利"""
+    for k in ("EquityAttributableToOwnersOfParent", "IncomeAfterTaxes", "NetIncome"):
+        if o.get(k) is not None:
+            return o[k]
+    return None
+
+
 def eps_of(rows):
     """FinMind 單季財報 → [季別, 本季EPS, 去年同季EPS, 年增%, 業外旗標, 近四季EPS, 前四季EPS, 近四季年增%, 近四季業外旗標]
     年增% 只有去年同季 EPS > 0 才算；業外旗標 = 本季淨利率比營益率高 5 個百分點以上"""
@@ -177,7 +185,7 @@ def eps_of(rows):
     prev = q.get(prev_d, {}).get("EPS")
     cur = o["EPS"]
     yoy = round((cur / prev - 1) * 100, 1) if prev is not None and prev > 0 else None
-    rv, oi, ni = o.get("Revenue"), o.get("OperatingIncome"), o.get("EquityAttributableToOwnersOfParent")
+    rv, oi, ni = o.get("Revenue"), o.get("OperatingIncome"), _ni(o)
     nonop = 1 if rv and oi is not None and ni is not None and (ni - oi) / rv * 100 > 5 else 0
     label = f"{last[2:4]}Q{(int(last[5:7]) + 2) // 3}"
     # 近四季：最新 4 季 EPS 合計 vs 前 4 季合計（8 季要連續，差一季就不算）；業外旗標＝4 季任一季中
@@ -192,7 +200,7 @@ def eps_of(rows):
             yoy4 = round((e4 / p4 - 1) * 100, 1) if p4 > 0 else None
             for d in ks[4:]:
                 x = q[d]
-                r_, o_, n_ = x.get("Revenue"), x.get("OperatingIncome"), x.get("EquityAttributableToOwnersOfParent")
+                r_, o_, n_ = x.get("Revenue"), x.get("OperatingIncome"), _ni(x)
                 if r_ and o_ is not None and n_ is not None and (n_ - o_) / r_ * 100 > 5:
                     nonop4 = 1
     return [label, round(cur, 2), round(prev, 2) if prev is not None else None, yoy, nonop, e4, p4, yoy4, nonop4]

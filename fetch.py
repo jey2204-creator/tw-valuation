@@ -212,7 +212,8 @@ def build(sid, today=None, fetch=get):
     rev = [r for r in rev if r[2] is not None]
 
     # 季財報：營收、毛利、營益、母公司淨利、EPS
-    want = ["Revenue", "GrossProfit", "OperatingIncome", "EquityAttributableToOwnersOfParent", "EPS"]
+    want = ["Revenue", "GrossProfit", "OperatingIncome", "EquityAttributableToOwnersOfParent", "EPS",
+            "IncomeAfterTaxes", "NetIncome"]   # 後兩個：只出個體財報的公司沒有「歸屬母公司淨利」時備援
     qd = {}
     for r in fs:
         if r["type"] in want:
@@ -221,6 +222,8 @@ def build(sid, today=None, fetch=get):
     for d in sorted(qd):
         o = qd[d]
         rv_, ni, eps = o.get("Revenue"), o.get("EquityAttributableToOwnersOfParent"), o.get("EPS")
+        if ni is None:
+            ni = o.get("IncomeAfterTaxes") if o.get("IncomeAfterTaxes") is not None else o.get("NetIncome")
         if eps is None and ni is not None and shares:   # 金融股財報沒有 EPS 欄位
             eps = ni / 1e8 / shares
         if not rv_ or eps is None:
