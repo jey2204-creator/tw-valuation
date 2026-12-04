@@ -41,6 +41,12 @@ jobs:
           sleep 5
           curl -sS --max-time 30 "https://twse-live.jey2204.workers.dev/?s=tse_2330,tse_t00" | tee /tmp/q.json
           python3 -c "import json;j=json.load(open('/tmp/q.json'));assert j['ok'],j;print('ok n=%s src=%s err=%s'%(j['n'],j.get('src'),j.get('err')))"
+      - name: 煙霧測試（加權＋櫃買指數：各來源分別印出，不擋部署）
+        continue-on-error: true
+        run: |
+          for s in mis fugle yahoo; do
+            echo "== $s"; curl -sS --max-time 30 "https://twse-live.jey2204.workers.dev/?s=tse_t00,otc_o00&src=$s&p=1" | python3 -c "import json,sys;j=json.load(sys.stdin);[print(q['k'],q['n'],q['d'],q['t'],'價',q['z'],'昨',q['y'],'量',q['v'],q['src']) for q in j.get('q',[])];print('err',j.get('err'))" || true
+          done
       - name: 煙霧測試（只用富果）
         if: ${{ env.HAS_FG == '1' }}
         run: |

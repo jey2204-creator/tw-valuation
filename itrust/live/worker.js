@@ -5,7 +5,7 @@
 //   其他分頁只在額度還剩 >24 次時才用富果，超過就改 Yahoo；收到 429 停用富果 60 秒。
 //   富果金鑰放在 Worker secret FUGLE_API_KEY（GitHub Secret 同名，由 itrust_live_worker.yml 部署時寫入）。
 // 用法：GET https://<你的 worker>.workers.dev/?s=tse_2330,otc_6510,tse_t00
-//   tse_＝上市、otc_＝上櫃；tse_t00＝加權指數。一次最多 40 檔（頁面每 20 檔發一次）。
+//   tse_＝上市、otc_＝上櫃；tse_t00＝加權指數、otc_o00＝櫃買指數（2026-12-05：掃描頁左上角的指數小卡）。一次最多 40 檔（頁面每 20 檔發一次）。
 //   選填 &src=mis／fugle／yahoo：只用指定來源（測試用）；&p=1：目前分頁（富果優先）。
 //   2026-12-03：yh_＝海外（掃描頁海外龍頭小卡的日股／韓股盤中棒）：yh_6981.t、yh_009150.ks、yh_005290.kq，只走 Yahoo（延遲約 20 分），
 //     結果快取 45 秒；回傳的 c＝Yahoo 代號（大寫）、d＝交易所當地日期、t＝台北時間、v＝股數。
@@ -135,7 +135,7 @@ async function fugleMany(list, key, pri, ctx, err) {
 
 async function fugle(k, key) {
   const [, c] = k.split("_");
-  const sym = c === "t00" ? "IX0001" : c.toUpperCase();
+  const sym = c === "t00" ? "IX0001" : c === "o00" ? "IX0043" : c.toUpperCase();   // 指數：加權 IX0001、櫃買 IX0043
   const r = await fetch("https://api.fugle.tw/marketdata/v1.0/stock/intraday/quote/" + encodeURIComponent(sym),
     { headers: { "X-API-KEY": key, "Accept": "application/json" }, signal: AbortSignal.timeout(FG_MS) });
   const js = await safeJson(r);
@@ -159,7 +159,7 @@ function fugleRow(k, c, j) {
     z: trial ? null : last, pz: trial ? last : null,
     o: num(j.openPrice), h: num(j.highPrice), l: num(j.lowPrice),
     y: num(j.previousClose != null ? j.previousClose : j.referencePrice),
-    v: c === "t00" ? null : Number.isFinite(tv) ? Math.round(tv) : null,
+    v: c === "t00" || c === "o00" ? null : Number.isFinite(tv) ? Math.round(tv) : null,
     u: num(j.priceHighLimit), w: num(j.priceLowLimit), a1, b1, src: "fugle",
   };
 }
@@ -192,7 +192,7 @@ async function mis(part, ctx) {
 async function yahoo(k) {
   const [ex, c] = k.split("_");
   const ov = ex === "yh";   // 海外：c 就是 Yahoo 代號（6981.t／009150.ks／005290.kq）
-  const ys = ov ? c.toUpperCase() : c === "t00" ? "^TWII" : c.toUpperCase() + (ex === "otc" ? ".TWO" : ".TW");
+  const ys = ov ? c.toUpperCase() : c === "t00" ? "^TWII" : c === "o00" ? "^TWOII" : c.toUpperCase() + (ex === "otc" ? ".TWO" : ".TW");
   const u = "https://query1.finance.yahoo.com/v8/finance/chart/" + encodeURIComponent(ys) + "?interval=1m&range=1d&includePrePost=false";
   const r = await fetch(u, { headers: { "User-Agent": UA, "Accept": "application/json" }, signal: AbortSignal.timeout(YH_MS) });
   const js = await safeJson(r);
@@ -221,7 +221,7 @@ async function yahoo(k) {
   return {
     k, c, n: m.shortName || m.longName || c, d: ts.d, t: ts.t, ms: m.regularMarketTime ? m.regularMarketTime * 1000 : null,
     z: num(m.regularMarketPrice), pz: null, o: num(o), h: num(h), l: num(l), y: num(y),
-    v: c === "t00" ? null : vol != null ? Math.round(vol / 1000) : null,   // 股 → 張
+    v: c === "t00" || c === "o00" ? null : vol != null ? Math.round(vol / 1000) : null,   // 股 → 張（指數不給量）
     u: null, w: null, a1: null, b1: null, src: "yahoo",
   };
 }
