@@ -1,12 +1,12 @@
 {
- "at": "2026-12-05 03:38:20",
+ "at": "2026-12-05 05:51:09",
  "req": [
   {
    "tag": "twse-ohlc",
    "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json",
    "status": 200,
    "len": 440,
-   "sec": 1.1,
+   "sec": 1.6,
    "rows": 4
   },
   {
@@ -14,7 +14,7 @@
    "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json",
    "status": 200,
    "len": 875,
-   "sec": 4.2,
+   "sec": 4.1,
    "fields": [
     "日期",
     "成交股數",
@@ -38,7 +38,7 @@
    "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261101&response=json",
    "status": 200,
    "len": 1495,
-   "sec": 4.2,
+   "sec": 4.1,
    "rows": 21
   },
   {
@@ -46,7 +46,7 @@
    "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261101&response=json",
    "status": 200,
    "len": 2317,
-   "sec": 4.4,
+   "sec": 4.1,
    "fields": [
     "日期",
     "成交股數",
@@ -70,7 +70,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 894,
-   "sec": 0.4,
+   "sec": 5.8,
    "fields": [
     "日期",
     "成交張數",
@@ -94,7 +94,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 444,
-   "sec": 2.3,
+   "sec": 7.6,
    "fields": [
     "日期",
     "開市",
@@ -118,7 +118,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F11%2F01&id=&response=json",
    "status": 200,
    "len": 1961,
-   "sec": 2.3,
+   "sec": 2.8,
    "fields": [
     "日期",
     "成交張數",
@@ -142,7 +142,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F11%2F01&id=&response=json",
    "status": 200,
    "len": 1453,
-   "sec": 2.3,
+   "sec": 2.6,
    "fields": [
     "日期",
     "開市",
