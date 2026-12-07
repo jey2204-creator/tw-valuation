@@ -314,6 +314,54 @@ def yahoo(H, code, sym, rng="1y", itv="1d", monthly=None):
     return n
 
 
+# ---------------------------------------------------------------- 2026-12-07：美股三大指數（那斯達克、費半、道瓊）→ idx.json 的 "us"
+# 世杰 12/7 17:38 選「① 釘在加權、櫃買後面」出 beta。只用 Yahoo（日K＋10 年月K）；日期＝美東交易日；量＝成交股數（億股，費半沒有量）。
+# 抓不到就沿用上一次的 "us"，不影響加權／櫃買。
+US = (("IXIC", "^IXIC"), ("SOX", "^SOX"), ("DJI", "^DJI"))
+
+
+def us_chart(sym, rng, itv):
+    js, rec = jget(f"yahoo-{sym}-{itv}", f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range={rng}&interval={itv}", gap_key="yh", gap=1.5)
+    r = ((js or {}).get("chart", {}).get("result") or [None])[0]
+    out = []
+    if not r or not r.get("timestamp"):
+        rec["rows"] = 0
+        return out
+    off = (r.get("meta") or {}).get("gmtoffset", -18000)
+    end = (((r.get("meta") or {}).get("currentTradingPeriod") or {}).get("regular") or {}).get("end") or 0
+    q = r["indicators"]["quote"][0]
+    now = time.time()
+    for i, ts in enumerate(r["timestamp"]):
+        o, h, l, c = (q[k][i] for k in ("open", "high", "low", "close"))
+        v = (q.get("volume") or [None] * (i + 1))[i]
+        if None in (o, h, l, c) or c <= 0:
+            continue
+        d = dt.datetime.fromtimestamp(ts + off, dt.timezone.utc).date()
+        out.append((d, o, h, l, c, v or 0))
+    if itv == "1d" and out and end and now < end and out[-1][0] == dt.datetime.fromtimestamp(end + off, dt.timezone.utc).date():
+        out.pop()                                   # 美股盤中（台北 22:30～05:00）那根還沒收，不存
+    rec["rows"] = len(out)
+    if out:
+        rec["sample"] = [str(out[-1][0])] + [rd(x) for x in out[-1][1:5]]
+    return out
+
+
+def us_block(old):
+    D, M = {}, {}
+    for code, sym in US:
+        D[code] = {d: [rd(c), rd(v / 1e8, 2), rd(o), rd(h), rd(l)] for d, o, h, l, c, v in us_chart(sym, "2y", "1d")}
+        M[code] = {f"{d:%Y%m}": [rd(o), rd(h), rd(l), rd(c), None] for d, o, h, l, c, v in us_chart(sym, "10y", "1mo")}
+    days = sorted(set().union(*[set(D[c]) for c in D]))[-KEEP:]
+    if len(days) < 30 or sum(1 for c in D if len(D[c]) >= 30) < len(US):
+        DIAG["notes"].append(f"美股指數抓不完整（{ {c: len(D[c]) for c in D} }），沿用上一次")
+        return old.get("us")
+    ms = sorted(set().union(*[set(M[c]) for c in M]))[-MKEEP:]
+    us = {"asof": f"{days[-1]:%Y%m%d}", "days": [f"{d:%Y%m%d}" for d in days], "d": {c: [D[c].get(d) for d in days] for c in D},
+          "mk": {"m": ms, "d": {c: [M[c].get(m) for m in ms] for c in M}}}
+    DIAG["us"] = {c: {"day": us["asof"], "row": us["d"][c][-1], "n": len(D[c]), "months": len(M[c])} for c in D}
+    return us
+
+
 # ---------------------------------------------------------------- 主流程
 def rd(x, nd=2):
     if x is None:
@@ -328,6 +376,7 @@ def main():
         old = json.loads(OUT.read_text(encoding="utf-8"))
     except Exception:
         pass
+    old_all = old
     H = {"T00": {}, "O00": {}}
     for code in H:                                   # 上一次的檔 → 容器（保留來源等級，備援不會蓋掉官方）
         ss = (old.get("s") or {}).get(code, "")
@@ -405,6 +454,13 @@ def main():
         out["d"][code], out["s"][code] = rows, ss
     ms = sorted(set(MK["T00"]) | set(MK["O00"]))[-MKEEP:]
     out["mk"] = {"m": ms, "d": {c: [MK[c].get(m) for m in ms] for c in H}}
+    try:
+        us = us_block(old_all)
+    except Exception as e:  # noqa
+        DIAG["notes"].append(f"美股指數失敗 {type(e).__name__}: {e}")
+        us = old_all.get("us")
+    if us:
+        out["us"] = us
     DIAG["last"] = {c: {"day": out["days"][-1], "row": out["d"][c][-1], "src": out["s"][c][-5:], "official": out["s"][c].count("o"),
                         "finmind": out["s"][c].count("f"), "yahoo": out["s"][c].count("y"), "none": out["s"][c].count("-"),
                         "v0": sum(1 for r in out["d"][c] if r and not r[1]), "months": sum(1 for x in out["mk"]["d"][c] if x)} for c in H}
