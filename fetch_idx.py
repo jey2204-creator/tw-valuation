@@ -351,6 +351,12 @@ def us_block(old):
     for code, sym in US:
         D[code] = {d: [rd(c), rd(v / 1e8, 2), rd(o), rd(h), rd(l)] for d, o, h, l, c, v in us_chart(sym, "2y", "1d")}
         M[code] = {f"{d:%Y%m}": [rd(o), rd(h), rd(l), rd(c), None] for d, o, h, l, c, v in us_chart(sym, "10y", "1mo")}
+        by = {}                                     # 近 2 年的月K 用日K 合併（Yahoo 月K 的最後一根常常只有最新那天）
+        for d in sorted(D[code]):
+            by.setdefault(f"{d:%Y%m}", []).append(D[code][d])
+        for i, (ym, rs) in enumerate(sorted(by.items())):
+            if i or len(rs) >= 15:                  # 最早那個月可能只有半個月 → 留 Yahoo 的
+                M[code][ym] = [rs[0][2], max(r[3] for r in rs), min(r[4] for r in rs), rs[-1][0], None]
     days = sorted(set().union(*[set(D[c]) for c in D]))[-KEEP:]
     if len(days) < 30 or sum(1 for c in D if len(D[c]) >= 30) < len(US):
         DIAG["notes"].append(f"美股指數抓不完整（{ {c: len(D[c]) for c in D} }），沿用上一次")
