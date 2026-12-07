@@ -368,6 +368,35 @@ def us_block(old):
     return us
 
 
+# 2026-12-07 20:12：日韓指數（世杰選「① 加兩張＋🌏日韓開關」，順序 KOSPI → 日經）→ idx.json 的 "as"
+# 各自的交易日（假日不同），格式 {KS11:{days, d:[[收,量億股,開,高,低]], mk:{m, d}}, N225:{...}}
+ASIA = (("KS11", "^KS11"), ("N225", "^N225"))
+
+
+def as_block(old):
+    out = dict((old or {}).get("as") or {})
+    for code, sym in ASIA:
+        try:
+            D = {d: [rd(c), rd(v / 1e8, 2), rd(o), rd(h), rd(l)] for d, o, h, l, c, v in us_chart(sym, "2y", "1d")}
+            if len(D) < 30:
+                DIAG["notes"].append(f"{code} 日K 只有 {len(D)} 筆，沿用上一次")
+                continue
+            M = {f"{d:%Y%m}": [rd(o), rd(h), rd(l), rd(c), None] for d, o, h, l, c, v in us_chart(sym, "10y", "1mo")}
+            by = {}
+            for d in sorted(D):
+                by.setdefault(f"{d:%Y%m}", []).append(D[d])
+            for i, (ym, rs) in enumerate(sorted(by.items())):
+                if i or len(rs) >= 15:
+                    M[ym] = [rs[0][2], max(r[3] for r in rs), min(r[4] for r in rs), rs[-1][0], None]
+            days = sorted(D)[-KEEP:]
+            ms = sorted(M)[-MKEEP:]
+            out[code] = {"days": [f"{d:%Y%m%d}" for d in days], "d": [D[d] for d in days], "mk": {"m": ms, "d": [M[m] for m in ms]}}
+            DIAG.setdefault("as", {})[code] = {"day": out[code]["days"][-1], "row": out[code]["d"][-1], "n": len(D), "months": len(M)}
+        except Exception as e:  # noqa
+            DIAG["notes"].append(f"{code} 失敗 {type(e).__name__}: {e}")
+    return out or None
+
+
 # ---------------------------------------------------------------- 主流程
 def rd(x, nd=2):
     if x is None:
@@ -467,6 +496,9 @@ def main():
         us = old_all.get("us")
     if us:
         out["us"] = us
+    asb = as_block(old_all)
+    if asb:
+        out["as"] = asb
     DIAG["last"] = {c: {"day": out["days"][-1], "row": out["d"][c][-1], "src": out["s"][c][-5:], "official": out["s"][c].count("o"),
                         "finmind": out["s"][c].count("f"), "yahoo": out["s"][c].count("y"), "none": out["s"][c].count("-"),
                         "v0": sum(1 for r in out["d"][c] if r and not r[1]), "months": sum(1 for x in out["mk"]["d"][c] if x)} for c in H}
