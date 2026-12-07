@@ -1,129 +1,20 @@
 {
- "at": "2026-12-07 23:08 CST",
+ "at": "2026-12-07 23:13 CST",
  "r": {
   "601138": {
-   "zh": "工業富聯",
-   "em": "工业富联",
-   "n": 27,
-   "sec": 10,
-   "first": "20Q1",
-   "last": "26Q3",
-   "pe": 14.3,
-   "em_pe": 14.11,
-   "pb": 4.0,
-   "em_pb": 3.99,
-   "tail": [
-    [
-     "26Q2",
-     "26Q2",
-     3067.83,
-     7.0,
-     5.0,
-     4.3,
-     0.662,
-     52.23,
-     19844.09,
-     "2026-06-30",
-     "2026-08-12"
-    ],
-    [
-     "26Q3",
-     "26Q3",
-     3835.54,
-     7.0,
-     5.1,
-     4.3,
-     0.838,
-     49.96,
-     19844.09,
-     "2026-09-30",
-     "2026-10-30"
-    ]
-   ]
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
   },
   "000977": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
   },
   "603019": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
   },
   "000938": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
   },
   "600584": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "002156": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "002185": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "688981": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "688082": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "002837": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "301018": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "300499": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "300602": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "600183": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "002463": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "300476": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "002916": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "688183": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "300308": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "300502": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "300394": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "002281": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "603083": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "002851": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "300870": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "002364": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "688256": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "688041": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
-  },
-  "688521": {
-   "err": "https://push2.eastmoney.com/api/qt/stock/get: HTTP Error 502: Bad Gateway"
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
   }
  }
 }
