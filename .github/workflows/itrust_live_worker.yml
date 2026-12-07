@@ -56,3 +56,7 @@ jobs:
         run: |
           curl -sS --max-time 30 "https://twse-live.jey2204.workers.dev/?s=yh_6981.t,yh_009150.ks,yh_005290.kq&src=yahoo" | tee /tmp/o.json
           python3 -c "import json,time;j=json.load(open('/tmp/o.json'));assert j['ok'] and j['n']>=2,j;[print(q['c'],q['d'],q['t'],'價',q['z'],'昨',q['y'],'開',q['o'],'量',q['v'],'延遲分',round((time.time()-q['ms']/1000)/60,1)) for q in j['q']]"
+      - name: 煙霧測試（美股三大指數：那斯達克、費半、道瓊；不擋部署）
+        continue-on-error: true
+        run: |
+          curl -sS --max-time 30 "https://twse-live.jey2204.workers.dev/?s=yh_%5Eixic,yh_%5Esox,yh_%5Edji&src=yahoo" | python3 -c "import json,sys,time;j=json.load(sys.stdin);[print(q['c'],q['d'],q['t'],'價',q['z'],'昨',q['y'],'量',q['v'],'延遲分',round((time.time()-q['ms']/1000)/60,1)) for q in j.get('q',[])];print('err',j.get('err'))"
