@@ -336,7 +336,7 @@ def us_chart(sym, rng, itv):
         v = (q.get("volume") or [None] * (i + 1))[i]
         if None in (o, h, l, c) or c <= 0:
             continue
-        d = dt.datetime.fromtimestamp(ts + off, dt.timezone.utc).date()
+        d = dt.datetime.fromtimestamp(ts + off + (43200 if itv == "1mo" else 0), dt.timezone.utc).date()   # 月K 的時間戳是月初 0 點（夏令時間），加半天才不會掉到上個月
         out.append((d, o, h, l, c, v or 0))
     if itv == "1d" and out and end and now < end and out[-1][0] == dt.datetime.fromtimestamp(end + off, dt.timezone.utc).date():
         out.pop()                                   # 美股盤中（台北 22:30～05:00）那根還沒收，不存
