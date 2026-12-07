@@ -371,11 +371,13 @@ def us_block(old):
 # 2026-12-07 20:12：日韓指數（世杰選「① 加兩張＋🌏日韓開關」，順序 KOSPI → 日經）→ idx.json 的 "as"
 # 各自的交易日（假日不同），格式 {KS11:{days, d:[[收,量億股,開,高,低]], mk:{m, d}}, N225:{...}}
 ASIA = (("KS11", "^KS11"), ("N225", "^N225"))
+# 2026-12-07 20:25：匯率（世杰選「① 兩張卡＋💱匯率開關」）→ idx.json 的 "fx"，格式同 "as"；日期＝UTC（Yahoo 外匯 gmtoffset 0）
+FX = (("TWD", "TWD=X"), ("DXY", "DX-Y.NYB"))
 
 
-def as_block(old):
-    out = dict((old or {}).get("as") or {})
-    for code, sym in ASIA:
+def as_block(old, key="as", pairs=ASIA):
+    out = dict((old or {}).get(key) or {})
+    for code, sym in pairs:
         try:
             D = {d: [rd(c), rd(v / 1e8, 2), rd(o), rd(h), rd(l)] for d, o, h, l, c, v in us_chart(sym, "2y", "1d")}
             if len(D) < 30:
@@ -391,7 +393,7 @@ def as_block(old):
             days = sorted(D)[-KEEP:]
             ms = sorted(M)[-MKEEP:]
             out[code] = {"days": [f"{d:%Y%m%d}" for d in days], "d": [D[d] for d in days], "mk": {"m": ms, "d": [M[m] for m in ms]}}
-            DIAG.setdefault("as", {})[code] = {"day": out[code]["days"][-1], "row": out[code]["d"][-1], "n": len(D), "months": len(M)}
+            DIAG.setdefault(key, {})[code] = {"day": out[code]["days"][-1], "row": out[code]["d"][-1], "n": len(D), "months": len(M)}
         except Exception as e:  # noqa
             DIAG["notes"].append(f"{code} 失敗 {type(e).__name__}: {e}")
     return out or None
@@ -499,6 +501,9 @@ def main():
     asb = as_block(old_all)
     if asb:
         out["as"] = asb
+    fxb = as_block(old_all, "fx", FX)
+    if fxb:
+        out["fx"] = fxb
     DIAG["last"] = {c: {"day": out["days"][-1], "row": out["d"][c][-1], "src": out["s"][c][-5:], "official": out["s"][c].count("o"),
                         "finmind": out["s"][c].count("f"), "yahoo": out["s"][c].count("y"), "none": out["s"][c].count("-"),
                         "v0": sum(1 for r in out["d"][c] if r and not r[1]), "months": sum(1 for x in out["mk"]["d"][c] if x)} for c in H}

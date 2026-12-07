@@ -8,7 +8,7 @@
 //   tse_＝上市、otc_＝上櫃；tse_t00＝加權指數、otc_o00＝櫃買指數（2026-12-05：掃描頁左上角的指數小卡）。一次最多 40 檔（頁面每 20 檔發一次）。
 //   選填 &src=mis／fugle／yahoo：只用指定來源（測試用）；&p=1：目前分頁（富果優先）。
 //   2026-12-03：yh_＝海外（掃描頁海外龍頭小卡的日股／韓股盤中棒）：yh_6981.t、yh_009150.ks、yh_005290.kq，只走 Yahoo（延遲約 20 分），
-//     2026-12-07：也放行美股三大指數 yh_^ixic、yh_^sox、yh_^gspc（12/7 加 S&P500）、yh_^dji、yh_^ks11、yh_^n225（12/7 加日韓指數；網址裡 ^ 要編碼成 %5E；d＝美東日期）。
+//     2026-12-07：也放行美股三大指數 yh_^ixic、yh_^sox、yh_^gspc（12/7 加 S&P500）、yh_^dji、yh_^ks11、yh_^n225（12/7 加日韓指數）、yh_twd=x、yh_dx-y.nyb（12/7 加匯率；網址裡 ^ 要編碼成 %5E；d＝美東日期）。
 //     結果快取 45 秒；回傳的 c＝Yahoo 代號（大寫）、d＝交易所當地日期、t＝台北時間、v＝股數。
 // 回傳：{ok, t, n, q:[{k,c,n,d,t,ms,z,pz,o,h,l,y,v,u,w,a1,b1,src}], err, src:{mis,fugle,yahoo}, fb:{left,off}}
 //   d＝資料日期 YYYYMMDD、t＝資料時間；z＝最新成交價（沒有就 null，頁面會改用買賣價），v＝累計成交量（張）；src＝每檔的來源
@@ -49,7 +49,7 @@ export default {
     if (request.method !== "GET") return json({ ok: false, err: "GET only" }, 405, cors);
 
     const raw = (url.searchParams.get("s") || "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
-    const syms = [...new Set(raw)].filter((x) => /^(tse|otc)_[0-9a-z]{2,6}$/.test(x) || /^yh_[0-9a-z]{4,6}\.(t|ks|kq)$/.test(x) || /^yh_\^(ixic|sox|gspc|dji|ks11|n225)$/.test(x)).slice(0, MAX_SYMBOLS);
+    const syms = [...new Set(raw)].filter((x) => /^(tse|otc)_[0-9a-z]{2,6}$/.test(x) || /^yh_[0-9a-z]{4,6}\.(t|ks|kq)$/.test(x) || /^yh_\^(ixic|sox|gspc|dji|ks11|n225)$/.test(x) || x === "yh_twd=x" || x === "yh_dx-y.nyb").slice(0, MAX_SYMBOLS);
     if (!syms.length) {
       return json({ ok: false, err: "no symbols", usage: "?s=tse_2330,otc_6510,tse_t00" }, 400, cors);
     }
