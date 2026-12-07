@@ -153,7 +153,7 @@
  },
  "twse_stop": {
   "path": "/exchangeReport/BFI84U",
-  "rows": 55,
+  "rows": 49,
   "keys": [
    "Code",
    "Name",
@@ -162,20 +162,13 @@
    "Reason"
   ],
   "first": {
-   "Code": "00400A",
-   "Name": "主動國泰動能高息",
-   "StartDate": "1151202",
-   "EndDate": "1151207",
+   "Code": "00401A",
+   "Name": "主動摩根台灣鑫收",
+   "StartDate": "1151208",
+   "EndDate": "1151211",
    "Reason": "分配收益"
   },
   "sample": [
-   {
-    "Code": "00401A",
-    "Name": "主動摩根台灣鑫收",
-    "StartDate": "1151208",
-    "EndDate": "1151211",
-    "Reason": "分配收益"
-   },
    {
     "Code": "00404A",
     "Name": "主動聯博動能50",
@@ -186,6 +179,13 @@
    {
     "Code": "00710B",
     "Name": "復華彭博非投等債",
+    "StartDate": "1151211",
+    "EndDate": "1151216",
+    "Reason": "分配收益"
+   },
+   {
+    "Code": "00711B",
+    "Name": "復華彭博新興債",
     "StartDate": "1151211",
     "EndDate": "1151216",
     "Reason": "分配收益"
@@ -348,7 +348,7 @@
    "B": 0,
    "L": 1734
   },
-  "stop": 113,
+  "stop": 107,
   "N": 142
  }
 }
