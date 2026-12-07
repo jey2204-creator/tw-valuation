@@ -4,7 +4,7 @@
 只用 Python 標準函式庫，不用金鑰。輸出格式與 kr/fetch_kr.py 相同（前端 cn/index.html 由 kr/index.html 改來）。
 
 財報：東方財富數據中心（RPT_DMSK_FN_INCOME／BALANCE／CASHFLOW 累計值 → 拆單季；RPT_LICO_FN_CPD 的 BPS、基本 EPS）
-股價：東方財富日 K（前復權）。EPS 一律用「歸母淨利 ÷ 現行總股本」，送轉股不用另外調整，河流圖前後可比。
+股價：騰訊日 K（前復權；GitHub Actions 連不到東方財富行情時的主要來源），東方財富備援。EPS 一律用「歸母淨利 ÷ 現行總股本」，送轉股不用另外調整，河流圖前後可比。
 """
 import json, os, sys, time, datetime as dt
 from pathlib import Path
@@ -76,12 +76,38 @@ def dc(report, code, date_col="REPORT_DATE"):
     return out
 
 
+def tx(code):
+    return ("sh" if code[0] in "69" else "sz") + code
+
+
+def http_text(url, tries=3, timeout=30):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Referer": "https://gu.qq.com/"})
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read().decode("gbk", "replace")
+        except Exception as e:
+            if i == tries - 1:
+                raise RuntimeError(f"{url.split('?')[0]}: {e}")
+            time.sleep(3 * (i + 1))
+
+
 def quote(code):
-    """即時行情（總股本、市值、東財本益比）。GitHub Actions 連 push2 常被擋（502）→ 換主機；都失敗回傳 {}，由財報推算股本"""
-    for host in ("push2.eastmoney.com", "push2delay.eastmoney.com", "82.push2.eastmoney.com"):
+    """即時行情 → 東方財富欄位格式 {f43 收盤, f58 名稱, f60 昨收, f84 總股本, f116 總市值, f162 PE, f167 PB}。
+    GitHub Actions 連東方財富 push2 會被擋（502／斷線）→ 先用騰訊行情，失敗再試東方財富；都失敗回傳 {}"""
+    try:
+        t = http_text(f"https://qt.gtimg.cn/q={tx(code)}", tries=2)
+        v = t.split('"')[1].split("~")
+        px, mc = float(v[3]), float(v[45])
+        if px > 0 and mc > 0:
+            return dict(f43=px, f58=v[1], f60=float(v[4]), f84=mc * 1e8 / px, f116=mc * 1e8,
+                        f162=f(v[39]), f167=f(v[46]))
+    except Exception as e:
+        print(f"  騰訊行情失敗：{e}")
+    for host in ("push2.eastmoney.com", "push2delay.eastmoney.com"):
         try:
             j = http(f"https://{host}/api/qt/stock/get?secid={secid(code)}&fltt=2"
-                     "&fields=f43,f57,f58,f60,f84,f116,f162,f167", tries=2)
+                     "&fields=f43,f57,f58,f60,f84,f116,f162,f167", tries=1)
             if (j or {}).get("data"):
                 return j["data"]
         except Exception as e:
@@ -90,16 +116,29 @@ def quote(code):
 
 
 def kline(code):
-    beg = (TODAY - dt.timedelta(days=365 * YEARS + 40)).strftime("%Y%m%d")
-    j = http(f"https://push2his.eastmoney.com/api/qt/stock/kline/get?secid={secid(code)}&klt=101&fqt=1"
-             f"&beg={beg}&end=20500101&fields1=f1,f2,f3&fields2=f51,f53")
-    ks = ((j or {}).get("data") or {}).get("klines") or []
-    px = []
-    for s in ks:
-        d, c = s.split(",")[:2]
-        if c not in ("", "-"):
-            px.append(dict(date=d, c=float(c)))
-    return px
+    """日 K（前復權收盤）：騰訊一次最多約 640 根 → 按年分段抓；失敗再試東方財富"""
+    px = {}
+    try:
+        for y in range(TODAY.year - YEARS - 1, TODAY.year + 1):
+            j = http(f"https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={tx(code)},day,{y}-01-01,{y}-12-31,400,qfq")
+            d = ((j or {}).get("data") or {}).get(tx(code)) or {}
+            for r in d.get("qfqday") or d.get("day") or []:
+                if len(r) > 2 and r[2] not in ("", None):
+                    px[r[0]] = float(r[2])
+            time.sleep(0.3)
+    except Exception as e:
+        print(f"  騰訊日 K 失敗：{e}")
+        px = {}
+    if not px:
+        beg = (TODAY - dt.timedelta(days=365 * YEARS + 40)).strftime("%Y%m%d")
+        j = http(f"https://push2his.eastmoney.com/api/qt/stock/kline/get?secid={secid(code)}&klt=101&fqt=1"
+                 f"&beg={beg}&end=20500101&fields1=f1,f2,f3&fields2=f51,f53", tries=2)
+        for s in ((j or {}).get("data") or {}).get("klines") or []:
+            d, c = s.split(",")[:2]
+            if c not in ("", "-"):
+                px[d] = float(c)
+    cut = (TODAY - dt.timedelta(days=365 * YEARS + 40)).isoformat()
+    return [dict(date=d, c=px[d]) for d in sorted(px) if d >= cut]
 
 
 def f(x):
