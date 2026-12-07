@@ -1,19 +1,464 @@
 {
- "at": "2026-12-07 23:13 CST",
+ "at": "2026-12-07 23:26 CST",
  "r": {
   "601138": {
-   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
+   "zh": "工業富聯",
+   "em": "工业富联",
+   "n": 27,
+   "sec": 16,
+   "first": "20Q1",
+   "last": "26Q3",
+   "pe": 14.3,
+   "em_pe": 14.29,
+   "pb": 4.0,
+   "em_pb": 3.99,
+   "tail": [
+    [
+     "26Q2",
+     "26Q2",
+     3067.83,
+     7.0,
+     5.0,
+     4.3,
+     0.662,
+     52.23,
+     19844.1,
+     "2026-06-30",
+     "2026-08-12"
+    ],
+    [
+     "26Q3",
+     "26Q3",
+     3835.54,
+     7.0,
+     5.1,
+     4.3,
+     0.838,
+     49.96,
+     19844.1,
+     "2026-09-30",
+     "2026-10-30"
+    ]
+   ]
   },
   "000977": {
-   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
+   "zh": "浪潮信息",
+   "em": "浪潮信息",
+   "n": 27,
+   "sec": 18,
+   "first": "20Q1",
+   "last": "26Q3",
+   "pe": 14.4,
+   "em_pe": 14.43,
+   "pb": 2.75,
+   "em_pb": 2.75,
+   "tail": [
+    [
+     "26Q2",
+     "26Q2",
+     489.08,
+     10.3,
+     5.6,
+     4.8,
+     1.598,
+     0.12,
+     1468.47,
+     "2026-06-30",
+     "2026-08-29"
+    ],
+    [
+     "26Q3",
+     "26Q3",
+     449.5,
+     8.3,
+     2.5,
+     2.2,
+     0.668,
+     0.51,
+     1468.47,
+     "2026-09-30",
+     "2026-10-29"
+    ]
+   ]
   },
   "603019": {
-   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
+   "zh": "中科曙光",
+   "em": "中科曙光",
+   "n": 27,
+   "sec": 14,
+   "first": "20Q1",
+   "last": "26Q3",
+   "pe": 40.4,
+   "em_pe": 40.39,
+   "pb": 4.98,
+   "em_pb": 4.99,
+   "tail": [
+    [
+     "26Q2",
+     "26Q2",
+     42.66,
+     27.7,
+     19.8,
+     17.4,
+     0.508,
+     2.91,
+     1462.27,
+     "2026-06-30",
+     "2026-08-26"
+    ],
+    [
+     "26Q3",
+     "26Q3",
+     47.73,
+     27.3,
+     17.6,
+     15.8,
+     0.515,
+     3.11,
+     1462.27,
+     "2026-09-30",
+     "2026-10-28"
+    ]
+   ]
   },
   "000938": {
-   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
+   "zh": "紫光股份",
+   "em": "紫光股份",
+   "n": 27,
+   "sec": 15,
+   "first": "20Q1",
+   "last": "26Q3",
+   "pe": 24.1,
+   "em_pe": 24.07,
+   "pb": 3.98,
+   "em_pb": 3.98,
+   "tail": [
+    [
+     "26Q2",
+     "26Q2",
+     355.31,
+     13.8,
+     5.1,
+     3.9,
+     0.482,
+     1.67,
+     2860.09,
+     "2026-06-30",
+     "2026-08-29"
+    ],
+    [
+     "26Q3",
+     "26Q3",
+     386.4,
+     10.5,
+     2.0,
+     1.6,
+     0.212,
+     1.62,
+     2860.09,
+     "2026-09-30",
+     "2026-10-30"
+    ]
+   ]
   },
   "600584": {
+   "zh": "長電科技",
+   "em": "长电科技",
+   "n": 27,
+   "sec": 16,
+   "first": "20Q1",
+   "last": "26Q3",
+   "pe": 45.6,
+   "em_pe": 45.65,
+   "pb": 3.43,
+   "em_pb": 3.44,
+   "tail": [
+    [
+     "26Q2",
+     "26Q2",
+     103.56,
+     15.7,
+     5.7,
+     5.4,
+     0.31,
+     22.1,
+     1789.41,
+     "2026-06-30",
+     "2026-08-21"
+    ],
+    [
+     "26Q3",
+     "26Q3",
+     114.25,
+     17.5,
+     7.4,
+     6.8,
+     0.432,
+     41.91,
+     1789.41,
+     "2026-09-30",
+     "2026-10-23"
+    ]
+   ]
+  },
+  "002156": {
+   "zh": "通富微電",
+   "em": "通富微电",
+   "n": 27,
+   "sec": 15,
+   "first": "20Q1",
+   "last": "26Q3",
+   "pe": 19.5,
+   "em_pe": 19.53,
+   "pb": 3.13,
+   "em_pb": 2.99,
+   "tail": [
+    [
+     "26Q2",
+     "26Q2",
+     85.59,
+     17.3,
+     19.5,
+     16.2,
+     0.871,
+     27.32,
+     1593.79,
+     "2026-06-30",
+     "2026-08-29"
+    ],
+    [
+     "26Q3",
+     "26Q3",
+     88.44,
+     16.7,
+     18.1,
+     15.2,
+     0.843,
+     25.72,
+     1593.79,
+     "2026-09-30",
+     "2026-10-30"
+    ]
+   ]
+  },
+  "002185": {
+   "zh": "華天科技",
+   "em": "华天科技",
+   "n": 27,
+   "sec": 15,
+   "first": "20Q1",
+   "last": "26Q3",
+   "pe": 39.2,
+   "em_pe": 39.09,
+   "pb": 2.56,
+   "em_pb": 2.25,
+   "tail": [
+    [
+     "26Q2",
+     "26Q2",
+     57.11,
+     16.9,
+     15.2,
+     12.7,
+     0.201,
+     19.29,
+     3616.12,
+     "2026-06-30",
+     "2026-08-22"
+    ],
+    [
+     "26Q3",
+     "26Q3",
+     62.61,
+     18.5,
+     5.6,
+     4.6,
+     0.079,
+     27.06,
+     3616.12,
+     "2026-09-30",
+     "2026-10-31"
+    ]
+   ]
+  },
+  "688082": {
+   "zh": "盛美上海",
+   "em": "盛美上海",
+   "n": 27,
+   "sec": 15,
+   "first": "20Q1",
+   "last": "26Q3",
+   "pe": 101.3,
+   "em_pe": 101.34,
+   "pb": 8.33,
+   "em_pb": 8.24,
+   "tail": [
+    [
+     "26Q2",
+     "26Q2",
+     22.42,
+     47.7,
+     44.5,
+     39.5,
+     1.823,
+     4.81,
+     485.27,
+     "2026-06-30",
+     "2026-08-08"
+    ],
+    [
+     "26Q3",
+     "26Q3",
+     20.24,
+     44.0,
+     -0.3,
+     4.0,
+     0.168,
+     1.81,
+     485.27,
+     "2026-09-30",
+     "2026-10-29"
+    ]
+   ]
+  },
+  "688981": {
+   "zh": "中芯國際",
+   "em": "中芯国际",
+   "n": 27,
+   "sec": 14,
+   "first": "20Q1",
+   "last": "26Q3",
+   "pe": 127.7,
+   "em_pe": 127.66,
+   "pb": 6.72,
+   "em_pb": 6.3,
+   "tail": [
+    [
+     "26Q2",
+     "26Q2",
+     210.18,
+     24.6,
+     25.5,
+     14.8,
+     0.363,
+     105.9,
+     8562.48,
+     "2026-06-30",
+     "2026-08-28"
+    ],
+    [
+     "26Q3",
+     "26Q3",
+     219.83,
+     29.9,
+     20.7,
+     12.9,
+     0.332,
+     94.17,
+     8562.48,
+     "2026-09-30",
+     "2026-10-31"
+    ]
+   ]
+  },
+  "688347": {
+   "zh": "華虹公司",
+   "em": "华虹宏力",
+   "n": 19,
+   "sec": 16,
+   "first": "22Q1",
+   "last": "26Q3",
+   "pe": 317.2,
+   "em_pe": 316.91,
+   "pb": 9.23,
+   "em_pb": 7.68,
+   "tail": [
+    [
+     "26Q2",
+     "26Q2",
+     49.49,
+     21.1,
+     1.4,
+     5.2,
+     0.13,
+     24.34,
+     1987.5,
+     "2026-06-30",
+     "2026-08-27"
+    ],
+    [
+     "26Q3",
+     "26Q3",
+     90.37,
+     28.4,
+     16.1,
+     13.3,
+     0.606,
+     41.45,
+     1987.5,
+     "2026-09-30",
+     "2026-10-31"
+    ]
+   ]
+  },
+  "002837": {
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
+  },
+  "301018": {
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
+  },
+  "300499": {
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
+  },
+  "300602": {
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
+  },
+  "002851": {
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
+  },
+  "300870": {
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
+  },
+  "002364": {
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
+  },
+  "600183": {
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
+  },
+  "002463": {
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
+  },
+  "300476": {
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
+  },
+  "002916": {
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
+  },
+  "688183": {
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
+  },
+  "300308": {
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
+  },
+  "300502": {
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
+  },
+  "300394": {
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
+  },
+  "002281": {
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
+  },
+  "603083": {
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
+  },
+  "688256": {
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
+  },
+  "688041": {
+   "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
+  },
+  "688521": {
    "err": "https://push2his.eastmoney.com/api/qt/stock/kline/get: Remote end closed connection without response"
   }
  }
