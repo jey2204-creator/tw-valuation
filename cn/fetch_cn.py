@@ -12,24 +12,25 @@ import urllib.request, urllib.parse
 
 # ---------- 追蹤清單：主題 → [(代號, 中文名, 旗標)], [(台股代號, 名稱)] ；旗標 C = 循環股（以淨值比為主） ----------
 THEMES = [
-    ("🖥️ AI 伺服器／網通", [("601138", "工業富聯", ""), ("000977", "浪潮信息", ""), ("603019", "中科曙光", ""),
-                         ("000938", "紫光股份", "")],
+    ("🖥️ 伺服器", [("601138", "工業富聯", ""), ("000977", "浪潮信息", ""), ("603019", "中科曙光", ""),
+                 ("000938", "紫光股份", "")],
      [("2317", "鴻海"), ("2382", "廣達"), ("3231", "緯創"), ("6669", "緯穎"), ("2356", "英業達"), ("2345", "智邦")]),
-    ("🧱 先進封裝／晶圓代工", [("600584", "長電科技", ""), ("002156", "通富微電", ""), ("002185", "華天科技", ""),
-                          ("688981", "中芯國際", "C"), ("688082", "盛美上海", "")],
-     [("2330", "台積電"), ("3711", "日月光投控"), ("3131", "弘塑"), ("3583", "辛耘"), ("6187", "萬潤")]),
-    ("❄️ 散熱／液冷", [("002837", "英維克", ""), ("301018", "申菱環境", ""), ("300499", "高瀾股份", ""),
-                    ("300602", "飛榮達", "")],
-     [("3017", "奇鋐"), ("3324", "雙鴻"), ("3653", "健策")]),
-    ("🟩 PCB／CCL", [("600183", "生益科技", ""), ("002463", "滬電股份", ""), ("300476", "勝宏科技", ""),
+    ("🧱 先進封裝／設備", [("600584", "長電科技", ""), ("002156", "通富微電", ""), ("002185", "華天科技", ""),
+                       ("688082", "盛美上海", "")],
+     [("3711", "日月光投控"), ("3131", "弘塑"), ("3583", "辛耘"), ("6187", "萬潤")]),
+    ("🏭 晶圓代工", [("688981", "中芯國際", "C"), ("688347", "華虹公司", "C")],
+     [("2330", "台積電"), ("2303", "聯電"), ("5347", "世界")]),
+    ("❄️ 散熱／電源", [("002837", "英維克", ""), ("301018", "申菱環境", ""), ("300499", "高瀾股份", ""),
+                    ("300602", "飛榮達", ""), ("002851", "麥格米特", ""), ("300870", "歐陸通", ""),
+                    ("002364", "中恆電氣", "")],
+     [("3017", "奇鋐"), ("3324", "雙鴻"), ("3653", "健策"), ("2308", "台達電"), ("2301", "光寶科")]),
+    ("🟩 PCB／EMS", [("600183", "生益科技", ""), ("002463", "滬電股份", ""), ("300476", "勝宏科技", ""),
                     ("002916", "深南電路", ""), ("688183", "生益電子", "")],
      [("2383", "台光電"), ("6274", "台燿"), ("2368", "金像電"), ("3037", "欣興")]),
-    ("💡 光通訊／光模組", [("300308", "中際旭創", ""), ("300502", "新易盛", ""), ("300394", "天孚通信", ""),
-                       ("002281", "光迅科技", ""), ("603083", "劍橋科技", "")],
+    ("💡 矽光子／CPO", [("300308", "中際旭創", ""), ("300502", "新易盛", ""), ("300394", "天孚通信", ""),
+                     ("002281", "光迅科技", ""), ("603083", "劍橋科技", "")],
      [("3081", "聯亞"), ("4979", "華星光"), ("3363", "上詮"), ("3163", "波若威")]),
-    ("🔌 伺服器電源", [("002851", "麥格米特", ""), ("300870", "歐陸通", ""), ("002364", "中恆電氣", "")],
-     [("2308", "台達電"), ("2301", "光寶科")]),
-    ("🎯 AI 晶片／IC 設計", [("688256", "寒武紀", ""), ("688041", "海光信息", ""), ("688521", "芯原股份", "")],
+    ("🎯 AI 晶片／記憶體", [("688256", "寒武紀", ""), ("688041", "海光信息", ""), ("688521", "芯原股份", "")],
      [("3661", "世芯-KY"), ("3443", "創意"), ("2454", "聯發科"), ("5274", "信驊")]),
 ]
 CFG = {c: dict(theme=th, zh=zh, flags=f, tw=tw) for th, items, tw in THEMES for c, zh, f in items}
@@ -76,9 +77,16 @@ def dc(report, code, date_col="REPORT_DATE"):
 
 
 def quote(code):
-    j = http(f"https://push2.eastmoney.com/api/qt/stock/get?secid={secid(code)}&fltt=2"
-             "&fields=f43,f57,f58,f60,f84,f116,f162,f167")
-    return j.get("data") or {}
+    """即時行情（總股本、市值、東財本益比）。GitHub Actions 連 push2 常被擋（502）→ 換主機；都失敗回傳 {}，由財報推算股本"""
+    for host in ("push2.eastmoney.com", "push2delay.eastmoney.com", "82.push2.eastmoney.com"):
+        try:
+            j = http(f"https://{host}/api/qt/stock/get?secid={secid(code)}&fltt=2"
+                     "&fields=f43,f57,f58,f60,f84,f116,f162,f167", tries=2)
+            if (j or {}).get("data"):
+                return j["data"]
+        except Exception as e:
+            print(f"  {host} 行情失敗：{e}")
+    return {}
 
 
 def kline(code):
@@ -153,8 +161,16 @@ def build(code):
     note = []
     qt = quote(code)
     shares = f(qt.get("f84"))
-    if not shares:
-        raise RuntimeError("抓不到總股本")
+    if not shares:   # 行情抓不到：用最新一期「累計歸母淨利 ÷ 累計基本 EPS」推算總股本
+        cpd = dc("RPT_LICO_FN_CPD", code, "REPORTDATE")
+        for d in sorted(cpd, reverse=True):
+            ni, eps = f(cpd[d].get("PARENT_NETPROFIT")), f(cpd[d].get("BASIC_EPS"))
+            if ni and eps and abs(eps) > 1e-6 and ni / eps > 0:
+                shares = ni / eps
+                break
+        if not shares:
+            raise RuntimeError("抓不到總股本")
+        note.append("總股本以最新財報「淨利 ÷ 基本 EPS」推算（行情接口暫時抓不到）")
     Q = quarters(code, shares)
     px = kline(code)
     if not px:
@@ -190,7 +206,7 @@ def build(code):
                 bvps=None if b is None else round(b, 2), pe=round(close / t, 1) if t and t > 0 else None,
                 pb=round(close / b, 2) if b and b > 0 else None, fr=None, cns_eps=None, cns_per=None,
                 nv_per=f(qt.get("f162")), nv_pbr=f(qt.get("f167")),
-                mcap=None if qt.get("f116") in (None, "-") else round(f(qt["f116"]) / 1e8), dy=None)
+                mcap=round(f(qt["f116"]) / 1e8) if qt.get("f116") not in (None, "-") else round(close * shares / 1e8), dy=None)
     q = [[x["cal"], x["cal"], x["rev"], x["gm"], x["om"], x["nm"], x["eps"], x["capex"], x["sh"], x["end"], x["filed"]] for x in Q]
     fin = [[x.get(k) for k in FIN_COLS] for x in Q]
     if Q and len(Q) < 4:
@@ -227,7 +243,10 @@ def main():
             bad.append(code)
             diag[code] = dict(err=str(e)[:300])
             print(f"{code} FAILED: {e}", file=sys.stderr)
-        time.sleep(0.5)
+            if not ok and len(bad) >= 5:   # 前 5 檔全掛：多半是整個來源被擋，不要每檔都等重試
+                print("前 5 檔都失敗，停止", file=sys.stderr)
+                break
+        time.sleep(1.5)
     idx = OUT / "index.json"
     old = json.loads(idx.read_text("utf-8")) if idx.exists() else []
     m = {s["id"]: s for s in old if s["id"] in CFG}
