@@ -555,7 +555,7 @@ function ixInit(j){if(!j||!j.days||!j.d)return;Object.keys(IXN).forEach(c=>{cons
 // 指數那一列：成交「金額」(億元) 當量；盤中那根的金額來自 MIS (單位百萬元) → 換成億，數量級不對就不畫；沒有投信／外資
 function build(c){const uq=IXN[c]&&IXN[c][4]&&USLV.get(c),sh=SHARD[c.slice(0,2)],ul=!!(uq&&sh&&sh.days&&String(uq.d)>String(sh.days[sh.days.length-1]));if(ul)LIVE.set(c,uq);let r;try{r=build0(c)}finally{if(ul)LIVE.delete(c)}if(!r||!IXN[c])return r;const B=r.bars,L=B[B.length-1],P=B.slice(-6,-1).map(x=>x.v).filter(x=>x>0),av=P.length?P.reduce((a,x)=>a+x,0)/P.length:0;r.ix=IXN[c][1];
   if(L.live&&!IXN[c][4]){const q=LIVE.get(c),raw=q&&q.v;let v=0;if(raw>0&&av>0)for(const k of [100,1e5,1]){const x=raw/k;if(x>av*.002&&x<av*4){v=x;break}}L.v=v}
-  r.vol=null;r.amt=IXN[c][4]?null:L.v||null;r.us=IXN[c][4]||0;r.ult=r.us&&L.live&&ixOpenC(c)?String(L.lt||'').slice(0,5):'';r.vr=av&&L.v?L.v/av:null;r.ts=r.fs=0;r.t5=r.f5=r.t20=r.f20=null;return r}
+  r.vol=null;r.amt=IXN[c][4]?null:L.v||null;r.us=IXN[c][4]||0;if(ul&&uq.y>0&&uq.z>0)r.chg=uq.z/uq.y-1;r.ult=r.us&&L.live&&ixOpenC(c)?String(L.lt||'').slice(0,5):'';r.vr=av&&L.v?L.v/av:null;r.ts=r.fs=0;r.t5=r.f5=r.t20=r.f20=null;return r}
 const rsN=()=>WK===2?120:WK===1?100:N,rsLbl=()=>WK===2?'6月':WK===1?'20週':N===20?'1月':N===60?'3月':'2月';
 const rsR=x=>Math.round(x*1000)/1000||0;   // 四捨五入到 0.1 個百分點（−0.04 → 0，不會出現「−0.0」）
 const rsF=x=>(x>0?'+':x<0?'−':'')+Math.abs(x*100).toFixed(Math.abs(x)>=.0995?0:1);

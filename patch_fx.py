@@ -37,6 +37,8 @@ edits = [
     ("if(IXAS.length)g.push(['as','🌏日韓']);", "if(IXAS.length)g.push(['as','🌏日韓']);if(IXFX.length)g.push(['fx','💱匯率']);", 1),
     ("PHIDE[IXAS.includes(r.c)?'as':'us']", "PHIDE[ixGrp(r.c)]", 1),
     ("Object.assign({us:false,as:false,tw:false}", "Object.assign({us:false,as:false,fx:false,tw:false}", 1),
+    # 盤中棒的漲跌改用報價自己的昨收（Yahoo 外匯日K 偶爾少一天，例如 12/5，用日K 算會錯）
+    ("r.us=IXN[c][4]||0;", "r.us=IXN[c][4]||0;if(ul&&uq.y>0&&uq.z>0)r.chg=uq.z/uq.y-1;", 1),
     # 小卡：台幣漲跌反過來講、匯率小數 2 位
     ('<span class="${cls(r.chg)}${r.stale', '<span class="${cls(r.c===\'TWD\'?-r.chg:r.chg)}${r.stale', 1),
     ("${r.stale?'昨':''}${pct(r.chg)}</span>", "${r.stale?'昨':''}${r.c==='TWD'?twdS(r.chg):pct(r.chg)}</span>", 1),
