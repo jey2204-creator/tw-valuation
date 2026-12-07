@@ -1,0 +1,39 @@
+name: 更新陸股資料
+on:
+  schedule:
+    - cron: "0 8 * * 1-5"   # 台北時間 週一～五 16:00（A 股 15:00 收盤後）
+  push:                      # 改追蹤清單（THEMES）就自動跑一次
+    branches: [main, add-cn-ai-theme]
+    paths: [cn/fetch_cn.py, .github/workflows/update_cn.yml]
+  workflow_dispatch:
+    inputs:
+      codes:
+        description: "指定代號（空白分隔，留空 = 全部）"
+        required: false
+        default: ""
+permissions:
+  contents: write
+concurrency:
+  group: push-data
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 抓陸股資料（東方財富財報 + 股價）
+        run: python cn/fetch_cn.py ${{ github.event.inputs.codes }}
+      - name: 有變動才提交
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cn/data/
+          git diff --cached --quiet && exit 0
+          git commit -m "cn data: $(TZ=Asia/Taipei date +%F)"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
