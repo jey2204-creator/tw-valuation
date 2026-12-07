@@ -4,7 +4,7 @@
 只用 Python 標準函式庫，不用金鑰。輸出格式與 kr/fetch_kr.py 相同（前端 cn/index.html 由 kr/index.html 改來）。
 
 財報：東方財富數據中心（RPT_DMSK_FN_INCOME／BALANCE／CASHFLOW 累計值 → 拆單季；RPT_LICO_FN_CPD 的 BPS、基本 EPS）
-股價：騰訊日 K（前復權；GitHub Actions 連不到東方財富行情時的主要來源），東方財富備援。EPS 一律用「歸母淨利 ÷ 現行總股本」，送轉股不用另外調整，河流圖前後可比。
+股價：騰訊日 K（前復權），失敗依序改用 Yahoo（還原收盤）、東方財富。GitHub Actions 連東方財富行情常被擋。EPS 一律用「歸母淨利 ÷ 現行總股本」，送轉股不用另外調整，河流圖前後可比。
 """
 import json, os, sys, time, datetime as dt
 from pathlib import Path
@@ -116,29 +116,44 @@ def quote(code):
 
 
 def kline(code):
-    """日 K（前復權收盤）：騰訊一次最多約 640 根 → 按年分段抓；失敗再試東方財富"""
+    """日 K（前復權收盤）：騰訊（一次最多 640 根，分三段）→ Yahoo（adjclose）→ 東方財富。
+    騰訊連續抓太快會回 501，所以每段之間稍停，失敗就換下一個來源"""
+    cut = (TODAY - dt.timedelta(days=365 * YEARS + 40))
     px = {}
     try:
-        for y in range(TODAY.year - YEARS - 1, TODAY.year + 1):
-            j = http(f"https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={tx(code)},day,{y}-01-01,{y}-12-31,400,qfq")
+        st = cut
+        while st <= TODAY:
+            en = min(st + dt.timedelta(days=900), TODAY)
+            j = http(f"https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={tx(code)},day,{st},{en},640,qfq", tries=2)
             d = ((j or {}).get("data") or {}).get(tx(code)) or {}
             for r in d.get("qfqday") or d.get("day") or []:
                 if len(r) > 2 and r[2] not in ("", None):
                     px[r[0]] = float(r[2])
-            time.sleep(0.3)
+            st = en + dt.timedelta(days=1)
+            time.sleep(1)
     except Exception as e:
         print(f"  騰訊日 K 失敗：{e}")
         px = {}
     if not px:
-        beg = (TODAY - dt.timedelta(days=365 * YEARS + 40)).strftime("%Y%m%d")
+        try:
+            sfx = ".SS" if code[0] in "69" else ".SZ"
+            j = http(f"https://query1.finance.yahoo.com/v8/finance/chart/{code}{sfx}?range={YEARS + 1}y&interval=1d", tries=2)
+            r = j["chart"]["result"][0]
+            adj = ((r["indicators"].get("adjclose") or [{}])[0].get("adjclose")) or r["indicators"]["quote"][0]["close"]
+            for t, c in zip(r["timestamp"], adj):
+                if c:
+                    px[dt.datetime.fromtimestamp(t, CST).date().isoformat()] = round(c, 3)
+        except Exception as e:
+            print(f"  Yahoo 日 K 失敗：{e}")
+            px = {}
+    if not px:
         j = http(f"https://push2his.eastmoney.com/api/qt/stock/kline/get?secid={secid(code)}&klt=101&fqt=1"
-                 f"&beg={beg}&end=20500101&fields1=f1,f2,f3&fields2=f51,f53", tries=2)
+                 f"&beg={cut.strftime('%Y%m%d')}&end=20500101&fields1=f1,f2,f3&fields2=f51,f53", tries=1)
         for s in ((j or {}).get("data") or {}).get("klines") or []:
             d, c = s.split(",")[:2]
             if c not in ("", "-"):
                 px[d] = float(c)
-    cut = (TODAY - dt.timedelta(days=365 * YEARS + 40)).isoformat()
-    return [dict(date=d, c=px[d]) for d in sorted(px) if d >= cut]
+    return [dict(date=d, c=px[d]) for d in sorted(px) if d >= cut.isoformat()]
 
 
 def f(x):
@@ -285,7 +300,7 @@ def main():
             if not ok and len(bad) >= 5:   # 前 5 檔全掛：多半是整個來源被擋，不要每檔都等重試
                 print("前 5 檔都失敗，停止", file=sys.stderr)
                 break
-        time.sleep(1.5)
+        time.sleep(3)
     idx = OUT / "index.json"
     old = json.loads(idx.read_text("utf-8")) if idx.exists() else []
     m = {s["id"]: s for s in old if s["id"] in CFG}
