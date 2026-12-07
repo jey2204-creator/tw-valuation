@@ -1,5 +1,5 @@
 {
- "at": "2026-12-07 17:45:57",
+ "at": "2026-12-07 17:50:49",
  "req": [
   {
    "tag": "twse-ohlc",
@@ -14,7 +14,7 @@
    "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json",
    "status": 200,
    "len": 960,
-   "sec": 3.5,
+   "sec": 4.1,
    "fields": [
     "日期",
     "成交股數",
@@ -38,7 +38,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 956,
-   "sec": 12.6,
+   "sec": 0.9,
    "fields": [
     "日期",
     "成交張數",
@@ -62,7 +62,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 504,
-   "sec": 6.5,
+   "sec": 4.3,
    "fields": [
     "日期",
     "開市",
@@ -101,10 +101,10 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=10y&interval=1mo",
    "status": 200,
    "len": 13496,
-   "sec": 1.6,
+   "sec": 1.5,
    "rows": 121,
    "sample": [
-    "2026-12-04",
+    "2026-12-05",
     24379.66,
     24531.22,
     24063.13,
@@ -134,7 +134,7 @@
    "sec": 1.6,
    "rows": 121,
    "sample": [
-    "2026-12-04",
+    "2026-12-05",
     9478.19,
     9539.64,
     9278.78,
@@ -161,10 +161,10 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=10y&interval=1mo",
    "status": 200,
    "len": 12615,
-   "sec": 1.6,
+   "sec": 1.5,
    "rows": 121,
    "sample": [
-    "2026-12-04",
+    "2026-12-05",
     51143.43,
     51372.54,
     50641.45,
@@ -195,7 +195,7 @@
     24063.13
    ],
    "n": 501,
-   "months": 110
+   "months": 120
   },
   "SOX": {
    "day": "20261204",
@@ -207,7 +207,7 @@
     9278.78
    ],
    "n": 501,
-   "months": 110
+   "months": 120
   },
   "DJI": {
    "day": "20261204",
@@ -219,7 +219,7 @@
     50641.45
    ],
    "n": 501,
-   "months": 110
+   "months": 120
   }
  },
  "last": {
