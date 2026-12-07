@@ -334,13 +334,22 @@ def us_chart(sym, rng, itv):
     for i, ts in enumerate(r["timestamp"]):
         o, h, l, c = (q[k][i] for k in ("open", "high", "low", "close"))
         v = (q.get("volume") or [None] * (i + 1))[i]
+        d = dt.datetime.fromtimestamp(ts + off + (43200 if itv == "1mo" else 0), dt.timezone.utc).date()
         if None in (o, h, l, c) or c <= 0:
-            continue
-        d = dt.datetime.fromtimestamp(ts + off + (43200 if itv == "1mo" else 0), dt.timezone.utc).date()   # 月K 的時間戳是月初 0 點（夏令時間），加半天才不會掉到上個月
+            if c and c > 0 and itv == "1d":            # 外匯常見：前一天只有收盤、開高低是空的 → 用收盤補
+                o, h, l = (x if x is not None else c for x in (o, h, l))
+                rec.setdefault("fill", []).append(str(d))
+            else:
+                rec.setdefault("skip", []).append(str(d))
+                continue   # 月K 的時間戳是月初 0 點（夏令時間），加半天才不會掉到上個月
         out.append((d, o, h, l, c, v or 0))
     if itv == "1d" and out and end and now < end and out[-1][0] == dt.datetime.fromtimestamp(end + off, dt.timezone.utc).date():
         out.pop()                                   # 美股盤中（台北 22:30～05:00）那根還沒收，不存
     rec["rows"] = len(out)
+    for k in ("fill", "skip"):
+        if k in rec:
+            rec[k] = rec[k][-8:]
+    rec["last_ts"] = [str(dt.datetime.fromtimestamp(t + off, dt.timezone.utc)) for t in r["timestamp"][-3:]]
     if out:
         rec["sample"] = [str(out[-1][0])] + [rd(x) for x in out[-1][1:5]]
     return out
