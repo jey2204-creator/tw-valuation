@@ -1,12 +1,12 @@
 {
- "at": "2026-12-08 22:47:17",
+ "at": "2026-12-09 03:32:09",
  "req": [
   {
    "tag": "twse-ohlc",
    "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json",
    "status": 200,
    "len": 564,
-   "sec": 1.0,
+   "sec": 1.2,
    "rows": 6
   },
   {
@@ -38,7 +38,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 1016,
-   "sec": 0.9,
+   "sec": 0.3,
    "fields": [
     "日期",
     "成交張數",
@@ -62,7 +62,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 562,
-   "sec": 2.6,
+   "sec": 2.5,
    "fields": [
     "日期",
     "開市",
@@ -85,7 +85,7 @@
    "tag": "yahoo-^IXIC-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=2y&interval=1d",
    "status": 200,
-   "len": 49848,
+   "len": 49843,
    "sec": 0.1,
    "rows": 500,
    "last_ts": [
@@ -105,28 +105,28 @@
    "tag": "yahoo-^IXIC-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=10y&interval=1mo",
    "status": 200,
-   "len": 13494,
+   "len": 13495,
    "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-08 09:47:26+00:00"
+    "2026-12-08 14:32:17+00:00"
    ],
    "sample": [
-    "2026-12-08",
+    "2026-12-09",
     23899.27,
-    24038.11,
-    23861.96,
-    24008.25
+    24086.85,
+    23804.6,
+    23989.9
    ]
   },
   {
    "tag": "yahoo-^SOX-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=2y&interval=1d",
    "status": 200,
-   "len": 47240,
-   "sec": 1.6,
+   "len": 47233,
+   "sec": 1.7,
    "rows": 500,
    "last_ts": [
     "2026-12-04 09:30:00+00:00",
@@ -145,27 +145,27 @@
    "tag": "yahoo-^SOX-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=10y&interval=1mo",
    "status": 200,
-   "len": 12939,
-   "sec": 1.7,
+   "len": 12933,
+   "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-08 09:47:28+00:00"
+    "2026-12-08 14:32:21+00:00"
    ],
    "sample": [
-    "2026-12-08",
+    "2026-12-09",
     9081.83,
     9121.32,
-    9007.87,
-    9007.87
+    8851.35,
+    8937.34
    ]
   },
   {
    "tag": "yahoo-^GSPC-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=2y&interval=1d",
    "status": 200,
-   "len": 51726,
+   "len": 51731,
    "sec": 1.6,
    "rows": 500,
    "last_ts": [
@@ -185,27 +185,27 @@
    "tag": "yahoo-^GSPC-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=10y&interval=1mo",
    "status": 200,
-   "len": 13847,
-   "sec": 1.7,
+   "len": 13850,
+   "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-08 09:47:32+00:00"
+    "2026-12-08 14:32:24+00:00"
    ],
    "sample": [
-    "2026-12-08",
+    "2026-12-09",
     7235.29,
-    7261.8,
-    7232.18,
-    7256.07
+    7270.1,
+    7204.89,
+    7251.35
    ]
   },
   {
    "tag": "yahoo-^DJI-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=2y&interval=1d",
    "status": 200,
-   "len": 46687,
+   "len": 46692,
    "sec": 1.6,
    "rows": 500,
    "last_ts": [
@@ -225,47 +225,50 @@
    "tag": "yahoo-^DJI-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=10y&interval=1mo",
    "status": 200,
-   "len": 12611,
+   "len": 12615,
    "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-08 09:47:36+00:00"
+    "2026-12-08 14:32:27+00:00"
    ],
    "sample": [
-    "2026-12-08",
+    "2026-12-09",
     50448.94,
-    50606.04,
-    50448.94,
-    50554.46
+    50673.15,
+    50262.12,
+    50645.56
    ]
   },
   {
    "tag": "yahoo-^KS11-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=2y&interval=1d",
    "status": 200,
-   "len": 49425,
+   "len": 49350,
    "sec": 1.6,
-   "rows": 486,
+   "skip": [
+    "2026-12-08"
+   ],
+   "rows": 485,
    "last_ts": [
     "2026-12-04 09:00:00+00:00",
     "2026-12-07 09:00:00+00:00",
     "2026-12-08 09:00:00+00:00"
    ],
    "sample": [
-    "2026-12-08",
-    5113.64,
-    5328.41,
-    5105.98,
-    5328.41
+    "2026-12-07",
+    5341.38,
+    5341.44,
+    5128.12,
+    5223.94
    ]
   },
   {
    "tag": "yahoo-^KS11-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10y&interval=1mo",
    "status": 200,
-   "len": 13722,
+   "len": 13665,
    "sec": 1.6,
    "rows": 121,
    "last_ts": [
@@ -275,9 +278,9 @@
    ],
    "sample": [
     "2026-12-09",
-    5113.64,
-    5328.41,
-    5105.98,
+    0,
+    0,
+    0,
     5328.41
    ]
   },
@@ -285,20 +288,23 @@
    "tag": "yahoo-^N225-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=2y&interval=1d",
    "status": 200,
-   "len": 44795,
+   "len": 44779,
    "sec": 1.6,
-   "rows": 485,
+   "skip": [
+    "2026-12-08"
+   ],
+   "rows": 484,
    "last_ts": [
     "2026-12-04 09:00:00+00:00",
     "2026-12-07 09:00:00+00:00",
     "2026-12-08 09:00:00+00:00"
    ],
    "sample": [
-    "2026-12-08",
-    59080.78,
-    60012.33,
-    58608.7,
-    60012.33
+    "2026-12-07",
+    60407.23,
+    60737.57,
+    59328.76,
+    59623.36
    ]
   },
   {
@@ -325,7 +331,7 @@
    "tag": "yahoo-TWD=X-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/TWD%3DX?range=2y&interval=1d",
    "status": 200,
-   "len": 55712,
+   "len": 55710,
    "sec": 1.6,
    "skip": [
     "2025-01-01",
@@ -352,27 +358,27 @@
    "tag": "yahoo-TWD=X-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/TWD%3DX?range=10y&interval=1mo",
    "status": 200,
-   "len": 13887,
+   "len": 13885,
    "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-11-01 00:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-08 14:46:37+00:00"
+    "2026-12-08 19:31:54+00:00"
    ],
    "sample": [
     "2026-12-09",
     32.96,
     33,
     32.92,
-    32.94
+    32.95
    ]
   },
   {
    "tag": "yahoo-DX-Y.NYB-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?range=2y&interval=1d",
    "status": 200,
-   "len": 56646,
+   "len": 56644,
    "sec": 1.6,
    "skip": [
     "2026-10-17",
@@ -408,14 +414,14 @@
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-08 09:37:47+00:00"
+    "2026-12-08 14:22:40+00:00"
    ],
    "sample": [
-    "2026-12-08",
+    "2026-12-09",
     104.65,
     104.94,
     104.61,
-    104.71
+    104.73
    ]
   }
  ],
@@ -483,27 +489,27 @@
  },
  "as": {
   "KS11": {
-   "day": "20261208",
+   "day": "20261207",
    "row": [
-    5328.41,
+    5223.94,
     0,
-    5113.64,
-    5328.41,
-    5105.98
+    5341.38,
+    5341.44,
+    5128.12
    ],
-   "n": 486,
+   "n": 485,
    "months": 120
   },
   "N225": {
-   "day": "20261208",
+   "day": "20261207",
    "row": [
-    60012.33,
-    0,
-    59080.78,
-    60012.33,
-    58608.7
+    59623.36,
+    1.81,
+    60407.23,
+    60737.57,
+    59328.76
    ],
-   "n": 485,
+   "n": 484,
    "months": 120
   }
  },
