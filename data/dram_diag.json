@@ -1,33 +1,33 @@
 {
- "at": "2026-12-08 19:04",
+ "at": "2026-12-08 21:51",
  "ok": true,
  "try": [
   {
    "src": "stockanalysis",
    "url": "https://stockanalysis.com/etf/dram/holdings/",
    "status": 200,
-   "len": 95818,
+   "len": 95814,
    "lines": 24,
    "n": 11,
-   "tot": 99.79,
-   "asof": "20261207",
+   "tot": 99.81,
+   "asof": "20261208",
    "why": "",
    "head": ""
   }
  ],
  "src": "stockanalysis",
- "asof": "20261207",
+ "asof": "20261208",
  "n": 11,
- "tot": 99.79,
- "cash": 27.03,
+ "tot": 99.81,
+ "cash": 27.9,
  "unk": [],
  "shares": 11,
  "lines": [
   [
    "KRX:005930",
    "Samsung Electronics Co., Ltd.",
-   17.66,
-   16415098.0,
+   18.07,
+   16468298.0,
    [
     "kr005930",
     "s"
@@ -36,8 +36,8 @@
   [
    "KRX:000660",
    "SK hynix Inc.",
-   15.41,
-   2158308.0,
+   15.81,
+   2165518.0,
    [
     "kr000660",
     "s"
@@ -46,7 +46,7 @@
   [
    "595112103.TRS 011928 NM",
    "MICRON TECHNOLOGY, INC.-SWAP-NMRA-L",
-   12.24,
+   11.79,
    2235533.0,
    [
     "usMU",
@@ -56,17 +56,17 @@
   [
    "595112103.TRS 112131 GS",
    "MICRON TECHNOLOGY, INC.-SWAP-GOLD-L",
-   11.92,
-   2177089.0,
+   11.54,
+   2187659.0,
    [
     "usMU",
     "w"
    ]
   ],
   [
-   "XIB.0 01.05.27",
+   "B.0 01.05.27",
    "United States Treasury Bill 01/05/2027",
-   10.51,
+   10.85,
    1400000000.0,
    [
     null,
@@ -76,7 +76,7 @@
   [
    "6771720.TRS 112131 GS",
    "SAMSUNG ELECTRONICS -SWAP-GOLD-L",
-   8.49,
+   8.66,
    7896879.0,
    [
     "kr005930",
@@ -86,7 +86,7 @@
   [
    "6450267.TRS 112131 GS",
    "SK HYNIX INC-SWAP-GOLD-L",
-   7.64,
+   7.81,
    1069984.0,
    [
     "kr000660",
@@ -96,7 +96,7 @@
   [
    "B.0 01.28.27",
    "United States Treasury Bill 01/28/2027",
-   5.99,
+   6.19,
    800000000.0,
    [
     null,
@@ -106,27 +106,17 @@
   [
    "BTMTQT8.TRS 112131 GS",
    "CXMT CORPORATION-SWAP-GOLD-L",
-   5.34,
-   120368182.0,
+   5.49,
+   120631872.0,
    [
     "cn688825",
     "w"
    ]
   ],
   [
-   "STX",
-   "Seagate Technology Holdings plc",
-   4.12,
-   1005917.0,
-   [
-    "usSTX",
-    "s"
-   ]
-  ],
-  [
    "B.0 02.16.27",
    "United States Treasury Bill 02/16/2027",
-   4.11,
+   4.24,
    550000000.0,
    [
     null,
@@ -134,10 +124,20 @@
    ]
   ],
   [
+   "STX",
+   "Seagate Technology Holdings plc",
+   4.0,
+   1008087.0,
+   [
+    "usSTX",
+    "s"
+   ]
+  ],
+  [
    "WDC",
    "Western Digital Corporation",
-   3.7,
-   1557563.0,
+   3.63,
+   1560923.0,
    [
     "usWDC",
     "s"
@@ -146,8 +146,18 @@
   [
    "B.0 02.04.27",
    "United States Treasury Bill 02/04/2027",
-   3.37,
+   3.48,
    450000000.0,
+   [
+    null,
+    "c"
+   ]
+  ],
+  [
+   "B.0 02.23.27",
+   "United States Treasury Bill 02/23/2027",
+   3.08,
+   400000000.0,
    [
     null,
     "c"
@@ -156,28 +166,18 @@
   [
    "SNDK",
    "Sandisk Corporation",
-   3.28,
-   4247428.0,
+   3.01,
+   4256668.0,
    [
     "usSNDK",
     "s"
    ]
   ],
   [
-   "B.0 02.23.27",
-   "United States Treasury Bill 02/23/2027",
-   2.99,
-   400000000.0,
-   [
-    null,
-    "c"
-   ]
-  ],
-  [
    "285A.JP",
    "Kioxia Holdings Corp",
-   2.5,
-   5478831.0,
+   2.7,
+   5490801.0,
    [
     "jp285A",
     "s"
@@ -186,8 +186,8 @@
   [
    "2408.TT",
    "Nanya Technology Corp",
-   2.41,
-   29533347.0,
+   2.33,
+   29598027.0,
    [
     "2408",
     "s"
@@ -196,7 +196,7 @@
   [
    "MU",
    "Micron Technology, Inc.",
-   2.27,
+   2.19,
    414647.0,
    [
     "usMU",
@@ -206,8 +206,8 @@
   [
    "2344.TT",
    "Winbond Electronics Corp",
-   1.06,
-   39460110.0,
+   1.08,
+   39546560.0,
    [
     "2344",
     "s"
@@ -216,8 +216,8 @@
   [
    "603986.C1",
    "GigaDevice Semiconductor Inc",
-   0.9,
-   3454763.0,
+   0.88,
+   3462263.0,
    [
     "cn603986",
     "s"
@@ -226,7 +226,7 @@
   [
    "SKHY",
    "SK hynix Inc.",
-   0.85,
+   0.82,
    850000.0,
    [
     "usSKHY",
@@ -237,7 +237,7 @@
    "KRW",
    "SOUTH KOREA WON",
    0.06,
-   10124427801.0,
+   10124427812.0,
    [
     null,
     "c"
