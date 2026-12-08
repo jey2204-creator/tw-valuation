@@ -1,12 +1,12 @@
 {
- "at": "2026-12-09 03:32:09",
+ "at": "2026-12-09 04:02:18",
  "req": [
   {
    "tag": "twse-ohlc",
    "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json",
    "status": 200,
    "len": 564,
-   "sec": 1.2,
+   "sec": 0.7,
    "rows": 6
   },
   {
@@ -14,7 +14,7 @@
    "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json",
    "status": 200,
    "len": 1040,
-   "sec": 4.3,
+   "sec": 4.0,
    "fields": [
     "日期",
     "成交股數",
@@ -38,7 +38,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 1016,
-   "sec": 0.3,
+   "sec": 1.7,
    "fields": [
     "日期",
     "成交張數",
@@ -62,7 +62,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 562,
-   "sec": 2.5,
+   "sec": 2.2,
    "fields": [
     "日期",
     "開市",
@@ -85,7 +85,7 @@
    "tag": "yahoo-^IXIC-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=2y&interval=1d",
    "status": 200,
-   "len": 49843,
+   "len": 49849,
    "sec": 0.1,
    "rows": 500,
    "last_ts": [
@@ -111,22 +111,22 @@
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-08 14:32:17+00:00"
+    "2026-12-08 15:02:26+00:00"
    ],
    "sample": [
     "2026-12-09",
     23899.27,
     24086.85,
     23804.6,
-    23989.9
+    24015.94
    ]
   },
   {
    "tag": "yahoo-^SOX-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=2y&interval=1d",
    "status": 200,
-   "len": 47233,
-   "sec": 1.7,
+   "len": 47239,
+   "sec": 1.6,
    "rows": 500,
    "last_ts": [
     "2026-12-04 09:30:00+00:00",
@@ -145,28 +145,28 @@
    "tag": "yahoo-^SOX-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=10y&interval=1mo",
    "status": 200,
-   "len": 12933,
+   "len": 12938,
    "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-08 14:32:21+00:00"
+    "2026-12-08 15:02:29+00:00"
    ],
    "sample": [
     "2026-12-09",
     9081.83,
     9121.32,
     8851.35,
-    8937.34
+    8923.44
    ]
   },
   {
    "tag": "yahoo-^GSPC-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=2y&interval=1d",
    "status": 200,
-   "len": 51731,
-   "sec": 1.6,
+   "len": 51729,
+   "sec": 1.7,
    "rows": 500,
    "last_ts": [
     "2026-12-04 09:30:00+00:00",
@@ -185,27 +185,27 @@
    "tag": "yahoo-^GSPC-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=10y&interval=1mo",
    "status": 200,
-   "len": 13850,
+   "len": 13848,
    "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-08 14:32:24+00:00"
+    "2026-12-08 15:02:34+00:00"
    ],
    "sample": [
     "2026-12-09",
     7235.29,
     7270.1,
     7204.89,
-    7251.35
+    7259.05
    ]
   },
   {
    "tag": "yahoo-^DJI-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=2y&interval=1d",
    "status": 200,
-   "len": 46692,
+   "len": 46693,
    "sec": 1.6,
    "rows": 500,
    "last_ts": [
@@ -231,14 +231,14 @@
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-08 14:32:27+00:00"
+    "2026-12-08 15:02:37+00:00"
    ],
    "sample": [
     "2026-12-09",
     50448.94,
-    50673.15,
+    50744.12,
     50262.12,
-    50645.56
+    50738.77
    ]
   },
   {
@@ -364,7 +364,7 @@
    "last_ts": [
     "2026-11-01 00:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-08 19:31:54+00:00"
+    "2026-12-08 20:02:47+00:00"
    ],
    "sample": [
     "2026-12-09",
@@ -378,7 +378,7 @@
    "tag": "yahoo-DX-Y.NYB-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?range=2y&interval=1d",
    "status": 200,
-   "len": 56644,
+   "len": 56646,
    "sec": 1.6,
    "skip": [
     "2026-10-17",
@@ -414,14 +414,14 @@
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-08 14:22:40+00:00"
+    "2026-12-08 14:52:49+00:00"
    ],
    "sample": [
     "2026-12-09",
     104.65,
     104.94,
     104.61,
-    104.73
+    104.74
    ]
   }
  ],
