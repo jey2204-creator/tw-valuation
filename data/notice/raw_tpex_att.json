@@ -1,5 +1,173 @@
 [
 {
+"Date": "1151208",
+"SecuritiesCompanyCode": "3105",
+"CompanyName": "穩懋",
+"TradingInformation": "最近六個營業日(自當日之前一個營業日起)之當日沖銷成交量占總成交量比率達60.97%，當日之前一個營業日當日沖銷成交量占總成交量達60.92%（第十三款)",
+"ClosePrice": "578.00",
+"PriceEarningRatio": "54.84"
+},
+{
+"Date": "1151208",
+"SecuritiesCompanyCode": "3491",
+"CompanyName": "昇達科",
+"TradingInformation": "當日本益比為108.17、股價淨值比為23.69且為其所屬產業類別股價淨值比之5.09倍、當日週轉率達5.08%(第六款)",
+"ClosePrice": "1615.00",
+"PriceEarningRatio": "108.17"
+},
+{
+"Date": "1151208",
+"SecuritiesCompanyCode": "3529",
+"CompanyName": "力旺",
+"TradingInformation": "最近六個營業日(含當日)累積之最後成交價漲幅達38.26%(第一款)當日週轉率達7.62%(第四款)當日本益比為92.65、股價淨值比為53.37且為其所屬產業類別股價淨值比之15.88倍、美林證券證券公司當日買進該有價證券之成交金額達19.59億元，且占當日該有價證券之總成交金額12.07%、美商高盛亞證券公司當日賣出該有價證券之成交金額達16.41億元，且占當日該有價證券之總成交金額10.11%、單一投資人當日賣出該有價證券之成交金額達16.41億元，且占當日該有價證券之總成交金額10.11%(第六款)",
+"ClosePrice": "2950.00",
+"PriceEarningRatio": "92.65"
+},
+{
+"Date": "1151208",
+"SecuritiesCompanyCode": "4198",
+"CompanyName": "欣大健康",
+"TradingInformation": "最近六個營業日(含當日)之日平均成交量較最近六十個營業日日平均成交量放大為5.26倍，當日成交量較最近六十個營業日之日平均成交量放大為6.08倍(第九款)",
+"ClosePrice": "52.90",
+"PriceEarningRatio": "N/A"
+},
+{
+"Date": "1151208",
+"SecuritiesCompanyCode": "4577",
+"CompanyName": "達航科技",
+"TradingInformation": "最近六個營業日(含當日)累積之最後成交價漲幅達30.06%(第一款)",
+"ClosePrice": "94.00",
+"PriceEarningRatio": "276.47"
+},
+{
+"Date": "1151208",
+"SecuritiesCompanyCode": "5490",
+"CompanyName": "同亨",
+"TradingInformation": "最近六個營業日(含當日)累積之最後成交價漲幅達33.56%(第一款)當日之成交量較最近六十個營業日日平均成交量放大19.37倍(第三款)當日週轉率達36.93%(第四款)",
+"ClosePrice": "36.40",
+"PriceEarningRatio": "13.43"
+},
+{
+"Date": "1151208",
+"SecuritiesCompanyCode": "6140",
+"CompanyName": "訊達",
+"TradingInformation": "最近六十個營業日(含當日)起迄兩個營業日之最後成交價漲幅達156.17%(第二款)最近九十個營業日(含當日)起迄兩個營業日之最後成交價漲幅達161%(第二款)最近六個營業日(含當日)累積之最後成交價漲幅達28.85%，當日之成交量較最近六十個營業日日平均成交量放大5.2倍(第三款)當日週轉率達33.78%(第四款)元大證券公司當日受託買進該有價證券之成交量占當日該有價證券總成交量之比率為34.38%，元大證券公司當日受託賣出該有價證券之成交量占當日該有價證券總成交量之比率為30.42%(第五款)",
+"ClosePrice": "41.50",
+"PriceEarningRatio": "159.62"
+},
+{
+"Date": "1151208",
+"SecuritiesCompanyCode": "6199",
+"CompanyName": "天品",
+"TradingInformation": "最近六個營業日(含當日)之累積週轉率為93.84%，當日週轉率達16.59%(第十款)",
+"ClosePrice": "181.00",
+"PriceEarningRatio": "15.81"
+},
+{
+"Date": "1151208",
+"SecuritiesCompanyCode": "6245",
+"CompanyName": "立端",
+"TradingInformation": "最近六個營業日(含當日)累積之最後成交價漲幅達43.34%(第一款)當日之成交量較最近六十個營業日日平均成交量放大18.42倍(第三款)當日週轉率達28.05%(第四款)",
+"ClosePrice": "113.00",
+"PriceEarningRatio": "22.16"
+},
+{
+"Date": "1151208",
+"SecuritiesCompanyCode": "6510",
+"CompanyName": "精測",
+"TradingInformation": "最近六個營業日(含當日)起迄兩個營業日之最後成交價價差達新臺幣520元(第十一款)",
+"ClosePrice": "2345.00",
+"PriceEarningRatio": "46.19"
+},
+{
+"Date": "1151208",
+"SecuritiesCompanyCode": "6590",
+"CompanyName": "普鴻",
+"TradingInformation": "最近六個營業日(含當日)累積之最後成交價漲幅達43.04%(第一款)當日週轉率達5.07%(第四款)凱基證券公司當日受託買進該有價證券之成交量占當日該有價證券總成交量之比率為31.82%(第五款)",
+"ClosePrice": "128.00",
+"PriceEarningRatio": "28.76"
+},
+{
+"Date": "1151208",
+"SecuritiesCompanyCode": "6690",
+"CompanyName": "安碁資訊",
+"TradingInformation": "最近六個營業日(含當日)累積之最後成交價漲幅達37.15%(第一款)當日週轉率達16.33%(第四款)",
+"ClosePrice": "295.00",
+"PriceEarningRatio": "26.13"
+},
+{
+"Date": "1151208",
+"SecuritiesCompanyCode": "6865",
+"CompanyName": "偉康科技",
+"TradingInformation": "最近六個營業日(含當日)累積之最後成交價漲幅達39.98%(第一款)",
+"ClosePrice": "41.25",
+"PriceEarningRatio": "N/A"
+},
+{
+"Date": "1151208",
+"SecuritiesCompanyCode": "6870",
+"CompanyName": "騰雲",
+"TradingInformation": "最近六個營業日(含當日)累積之最後成交價漲幅達26.23%且最近六個營業日(含當日)起迄兩個營業日之最後成交價價差達新臺幣96元(第一款)",
+"ClosePrice": "647.00",
+"PriceEarningRatio": "97.59"
+},
+{
+"Date": "1151208",
+"SecuritiesCompanyCode": "68701",
+"CompanyName": "騰雲一",
+"TradingInformation": "最近六個營業日(含當日)累積之最後成交價漲幅達26.65%且最近六個營業日(含當日)起迄兩個營業日之最後成交價價差達新臺幣58元(第一款)",
+"ClosePrice": "319.00",
+"PriceEarningRatio": "N/A"
+},
+{
+"Date": "1151208",
+"SecuritiesCompanyCode": "68702",
+"CompanyName": "騰雲二",
+"TradingInformation": "最近六個營業日(含當日)累積之最後成交價漲幅達30.74%(第一款)",
+"ClosePrice": "336.00",
+"PriceEarningRatio": "N/A"
+},
+{
+"Date": "1151208",
+"SecuritiesCompanyCode": "6925",
+"CompanyName": "意藍",
+"TradingInformation": "最近六個營業日(自當日之前一個營業日起)之當日沖銷成交量占總成交量比率達78.19%，當日之前一個營業日當日沖銷成交量占總成交量達87.62%（第十三款)",
+"ClosePrice": "115.00",
+"PriceEarningRatio": "37.58"
+},
+{
+"Date": "1151208",
+"SecuritiesCompanyCode": "80426",
+"CompanyName": "金山電六",
+"TradingInformation": "最近六個營業日(含當日)累積之最後成交價跌幅達40.45%(第一款)",
+"ClosePrice": "137.55",
+"PriceEarningRatio": "N/A"
+},
+{
+"Date": "1151208",
+"SecuritiesCompanyCode": "8155",
+"CompanyName": "博智",
+"TradingInformation": "最近六個營業日(含當日)累積之最後成交價跌幅達24%且最近六個營業日(含當日)起迄兩個營業日之最後成交價價差達新臺幣75元(第一款)",
+"ClosePrice": "176.00",
+"PriceEarningRatio": "12.64"
+},
+{
+"Date": "1151208",
+"SecuritiesCompanyCode": "8234",
+"CompanyName": "新漢",
+"TradingInformation": "最近六個營業日(含當日)累積之最後成交價漲幅達30.34%(第一款)當日之成交量較最近六十個營業日日平均成交量放大8.81倍(第三款)",
+"ClosePrice": "63.60",
+"PriceEarningRatio": "99.38"
+},
+{
+"Date": "1151208",
+"SecuritiesCompanyCode": "8291",
+"CompanyName": "尚茂",
+"TradingInformation": "最近六個營業日(含當日)累積之最後成交價跌幅達42.2%(第一款)",
+"ClosePrice": "36.30",
+"PriceEarningRatio": "N/A"
+},
+{
 "Date": "1151207",
 "SecuritiesCompanyCode": "3073",
 "CompanyName": "天方能源",
