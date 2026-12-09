@@ -90,7 +90,7 @@
  "twse_base": "/v1",
  "twse_flat": {
   "url": "https://www.twse.com.tw/rwd/zh/marginTrading/TWT92U?response=json",
-  "rows": 1249,
+  "rows": 1251,
   "fields": [
    "證券代號",
    "證券名稱",
@@ -128,7 +128,7 @@
     " "
    ]
   ],
-  "title": "115年12月09日 平盤下得融(借)券賣出之證券名單",
+  "title": "115年12月10日 平盤下得融(借)券賣出之證券名單",
   "notes": [
    "本表所列有價證券為所有得為融資融券交易之上市有價證券，不含未取得融資融券資格者，或有「有價證券得為融資融券標準」第四條及第五條規定情事而暫停融資融券交易者。",
    "暫停融券賣出欄位*：具融資融券交易資格但當日暫停融券者，或有其他規定無法進行融券賣出者。",
@@ -249,7 +249,7 @@
    "SubjectToUptickRule"
   ],
   "first": {
-   "Date": "1151209",
+   "Date": "1151210",
    "SecuritiesCompanyCode": "00411A",
    "CompanyName": "主動統一前沿科技",
    "BannedFromMarginShortSelling": "",
@@ -258,7 +258,7 @@
   },
   "sample": [
    {
-    "Date": "1151209",
+    "Date": "1151210",
     "SecuritiesCompanyCode": "00679B",
     "CompanyName": "元大美債20年",
     "BannedFromMarginShortSelling": "",
@@ -266,18 +266,18 @@
     "SubjectToUptickRule": ""
    },
    {
-    "Date": "1151209",
+    "Date": "1151210",
     "SecuritiesCompanyCode": "00687B",
     "CompanyName": "國泰20年美債",
-    "BannedFromMarginShortSelling": "",
+    "BannedFromMarginShortSelling": "*",
     "BannedFromSBLShortSelling": "",
     "SubjectToUptickRule": ""
    },
    {
-    "Date": "1151209",
+    "Date": "1151210",
     "SecuritiesCompanyCode": "00694B",
     "CompanyName": "富邦美債1-3",
-    "BannedFromMarginShortSelling": "*",
+    "BannedFromMarginShortSelling": "",
     "BannedFromSBLShortSelling": "",
     "SubjectToUptickRule": ""
    }
@@ -339,18 +339,18 @@
  "out": {
   "md": "20261209",
   "fd": {
-   "twse": "20261209",
-   "tpex": "20261209"
+   "twse": "20261210",
+   "tpex": "20261210"
   },
   "n": 2246,
-  "flat": 2100,
+  "flat": 2102,
   "flatmarks": {
-   "F": 2100,
-   "X": 40,
-   "B": 2,
-   "L": 1735
+   "F": 2102,
+   "X": 87,
+   "B": 3,
+   "L": 1734
   },
   "stop": 111,
-  "N": 198
+  "N": 142
  }
 }
