@@ -155,7 +155,7 @@
  },
  "twse_stop": {
   "path": "/exchangeReport/BFI84U",
-  "rows": 52,
+  "rows": 49,
   "keys": [
    "Code",
    "Name",
@@ -350,7 +350,7 @@
    "B": 3,
    "L": 1734
   },
-  "stop": 111,
+  "stop": 108,
   "N": 142
  }
 }
