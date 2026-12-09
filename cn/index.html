@@ -1199,9 +1199,9 @@ function statOf(d,s){const q=d.q||[],lq=q[q.length-1],o={lq:lq?(d.freq==='Q'?lq[
   return o}
 function loadStats(){return ST_P||(ST_P=Promise.all(IDX.map(async s=>{const d=await getD(s.id);if(d)ST[s.id]=statOf(d,s)})).then(()=>{ST_OK=true}))}
 // ---------- 主題設定（✏️ 編輯）：存在這支手機的 localStorage krThemeCfg，跟台股站 themeCfg、美股站 usThemeCfg 分開 ----------
-// krThemeCfg = {site:'kr', order:[id…], hidden:[id…], themes:{id:{id,name,stocks:[[代號,細分]]}}}
+// cnThemeCfg = {site:'cn', order:[id…], hidden:[id…], themes:{id:{id,name,stocks:[[代號,細分]]}}}
 // themes 只存「改過的內建主題」與「自己新增的主題」；沒改過的內建主題一律用 index.json 最新的成份股
-const UKEY='krThemeCfg';
+const UKEY='cnThemeCfg';
 let BASE=[],THEMES=[],ORDER_IDS=[];
 const tracked=id=>IDX.some(s=>s.id===id);   // 每日追蹤的陸股（有股價、本益比）
 const stockOf=id=>IDX.find(s=>s.id===id)||{id,name:'',tw:[],unk:true};
@@ -1212,7 +1212,7 @@ function cfgGet(){let c=null;try{c=JSON.parse(localStorage.getItem(UKEY))}catch(
     if(typeof v.sort==='string'&&/^([a-z]+:-?1)?$/.test(v.sort))th[k].sort=v.sort}   // sort＝這個主題記住的表格排序（自訂主題才存這裡，會跟著雲端同步）
   const ls=a=>Array.isArray(a)?a.filter(x=>typeof x==='string'):[];
   return {order:ls(c.order),hidden:ls(c.hidden),themes:th}}
-function cfgSave(c){try{localStorage.setItem(UKEY,JSON.stringify({site:'kr',order:c.order,hidden:c.hidden,themes:c.themes,at:Date.now()}))}catch(e){}applyCfg();syncDirty()}   // at＝這次修改時間，雲端同步用來判斷哪份比較新
+function cfgSave(c){try{localStorage.setItem(UKEY,JSON.stringify({site:'cn',order:c.order,hidden:c.hidden,themes:c.themes,at:Date.now()}))}catch(e){}applyCfg();syncDirty()}   // at＝這次修改時間，雲端同步用來判斷哪份比較新
 // 內建主題：index.json 依主題分組；成份股順序＝index.json 順序，細分預設用 ROLE
 function baseThemes(){const g=[];IDX.forEach(s=>{const id=TID[s.theme];if(!id)return;let t=g.find(x=>x.id===id);
     if(!t)g.push(t={id,name:s.theme,stocks:[],tw:s.tw||[],dem:!!s.dem});t.stocks.push([s.id,ROLE[s.id]||''])});
@@ -1296,12 +1296,12 @@ $('tDense').addEventListener('click',()=>{DENSE=!DENSE;try{localStorage.setItem(
 paintDense();
 $('hDense').addEventListener('click',()=>{DENSE=!DENSE;try{localStorage.setItem('cnDense',DENSE)}catch(e){}paintDense();$('tgrid').onclick=null;cardsRender()});
 // 每個主題記住自己的排序：自訂主題存進主題設定（雲端同步）；內建主題存這台（寫進設定會被當成「改過」而凍結成份股）
-const TSKEY='krThemeSort';
+const TSKEY='cnThemeSort';
 function tsGet(tid){const c=cfgGet();if(c.themes[tid]&&!BASE.some(b=>b.id===tid))return c.themes[tid].sort||'';
   try{return (JSON.parse(localStorage.getItem(TSKEY))||{})[tid]||''}catch(e){return ''}}
 function tsSet(tid,v){const c=cfgGet();if(c.themes[tid]&&!BASE.some(b=>b.id===tid)){if((c.themes[tid].sort||'')===v)return;
     if(v)c.themes[tid].sort=v;else delete c.themes[tid].sort;
-    try{localStorage.setItem(UKEY,JSON.stringify({site:'kr',order:c.order,hidden:c.hidden,themes:c.themes,at:Date.now()}))}catch(e){}syncDirty();return}   // 不呼叫 cfgSave：免得整頁重畫
+    try{localStorage.setItem(UKEY,JSON.stringify({site:'cn',order:c.order,hidden:c.hidden,themes:c.themes,at:Date.now()}))}catch(e){}syncDirty();return}   // 不呼叫 cfgSave：免得整頁重畫
   try{const m=JSON.parse(localStorage.getItem(TSKEY))||{};if(v)m[tid]=v;else delete m[tid];localStorage.setItem(TSKEY,JSON.stringify(m))}catch(e){}}
 function tTable(t){const el=$('tList'),[k,dir]=TS.split(':');let rows=t.stocks.slice();
   if(k){const f=TSORT[k];rows.sort((a,b)=>{const x=f(a[0]),y=f(b[0]);if(x==null)return 1;if(y==null)return -1;return (x-y)*(+dir||-1)})}
@@ -1614,7 +1614,7 @@ function renderOrder(){
   $('olist').innerHTML=A.map(t=>{const n=xn(t);return `<div class="erow${t.hidden?' off':''}" data-id="${t.id}">
     <a class="grow" href="#edit/${t.id}"><b>${esc(t.name)}${t.custom?'<span class="tag">自訂</span>':t.edited?'<span class="tag">已修改</span>':''}</b><small>${t.stocks.length} 檔${n?`（查無資料 ${n} 檔）`:''}${t.hidden?'・已隱藏':''}</small></a>
     <button type="button" class="ib" data-hide aria-label="${t.hidden?'在首頁顯示':'從首頁隱藏'} ${esc(t.name)}">${t.hidden?'顯示':'隱藏'}</button><span class="drag" aria-hidden="true">⠿</span></div>`}).join('');
-  $('bk').value=JSON.stringify({site:'kr',...cfgGet()});$('bkMsg').textContent='';resetArm=0;
+  $('bk').value=JSON.stringify({site:'cn',...cfgGet()});$('bkMsg').textContent='';resetArm=0;
 }
 $('olist').addEventListener('click',e=>{const b=e.target.closest('button[data-hide]');if(!b)return;
   const id=b.closest('.erow').dataset.id,c=cfgGet();c.order=allThemes().map(t=>t.id);
@@ -1686,7 +1686,7 @@ $('eReset').addEventListener('click',()=>{const c=cfgGet();delete c.themes[ED.id
 $('bkCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('bk').value);$('bkMsg').textContent='已複製設定碼'}catch(e){$('bk').focus();$('bk').select();$('bkMsg').textContent='請長按選取後複製'}});
 $('bkLoad').addEventListener('click',()=>{let c=null;try{c=JSON.parse($('bk').value)}catch(e){}
   if(!c||typeof c!=='object'||!('themes' in c)){$('bkMsg').textContent='設定碼格式不對：請貼上完整的設定碼（{ 開頭、} 結尾）';return}
-  if(c.site!=='kr'){$('bkMsg').textContent=`這是${c.site==='us'?'美股':'台股'}站的設定碼，陸股站不能用`;return}
+  if(c.site!=='cn'){$('bkMsg').textContent=`這是${{us:'美股',kr:'韓股',jp:'日股'}[c.site]||'台股'}站的設定碼，陸股站不能用`;return}
   try{localStorage.setItem(UKEY,JSON.stringify(c))}catch(e){}cfgSave(cfgGet());renderOrder();loadExtra().then(statsRefresh);
   $('bkMsg').textContent=`已匯入（${allThemes().length} 個主題，首頁顯示 ${THEMES.length} 個）`});
 $('bkReset').addEventListener('click',()=>{if(Date.now()-resetArm>4000){resetArm=Date.now();$('bkMsg').textContent='會刪除所有自訂主題、排序與隱藏。4 秒內再按一次確認';return}
@@ -1694,13 +1694,13 @@ $('bkReset').addEventListener('click',()=>{if(Date.now()-resetArm>4000){resetArm
 // ---------- ☁️ 雲端同步：設定存到自己 GitHub 帳號的一個秘密 Gist（描述 GDESC、檔名 GFILE）----------
 // krSync = {token, gist, at, pend, last}：at＝最後一次跟雲端對齊時那份設定的 at；pend＝這台有改過還沒上傳
 // 判斷用「雲端 at ≠ 上次對齊的 at」而不是比大小，兩台時鐘不準也不會漏抓；兩台都有改 → 讓你選留哪份
-const SKEY='krSync',GDESC='tw-valuation kr themes',GFILE='krThemeCfg.json',GAPI='https://api.github.com';
+const SKEY='cnSync',GDESC='tw-valuation cn themes',GFILE='cnThemeCfg.json',GAPI='https://api.github.com';
 let SY={},SYC=null,syT=0,syBusy=false,syPullAt=0,syWait=false;
 try{SY=JSON.parse(localStorage.getItem(SKEY))||{}}catch(e){}
 function sySave(){try{localStorage.setItem(SKEY,JSON.stringify(SY))}catch(e){}}
 const syOn=()=>!!(SY.token&&SY.gist);
 function cfgRaw(){let c=null;try{c=JSON.parse(localStorage.getItem(UKEY))}catch(e){}
-  return c&&typeof c==='object'?{site:'kr',order:c.order||[],hidden:c.hidden||[],themes:c.themes||{},at:+c.at||0}:{site:'kr',order:[],hidden:[],themes:{},at:0}}
+  return c&&typeof c==='object'?{site:'cn',order:c.order||[],hidden:c.hidden||[],themes:c.themes||{},at:+c.at||0}:{site:'cn',order:[],hidden:[],themes:{},at:0}}
 const cfgKey=c=>JSON.stringify([c.order||[],c.hidden||[],c.themes||{}]);
 // 上傳前一定要有 at：舊版設定沒有 at（=0），不補的話另一台會以為雲端沒變
 function cfgStamp(){const l=cfgRaw();if(!l.at){l.at=Date.now();try{localStorage.setItem(UKEY,JSON.stringify(l))}catch(e){}}return l}
@@ -1718,7 +1718,7 @@ async function gh(path,opt={}){
   return r.json()}
 async function remoteGet(){const g=await gh('/gists/'+SY.gist),f=g.files&&g.files[GFILE];if(!f)return null;
   let txt=f.content;if(f.truncated)txt=await (await fetch(f.raw_url,{cache:'no-store'})).text();
-  try{const c=JSON.parse(txt);return c&&typeof c==='object'&&c.site==='kr'?{...c,at:+c.at||0}:null}catch(e){return null}}
+  try{const c=JSON.parse(txt);return c&&typeof c==='object'&&c.site==='cn'?{...c,at:+c.at||0}:null}catch(e){return null}}
 const remotePut=c=>gh('/gists/'+SY.gist,{method:'PATCH',body:JSON.stringify({files:{[GFILE]:{content:JSON.stringify(c)}}})});
 function applyRemote(r){try{localStorage.setItem(UKEY,JSON.stringify(r))}catch(e){}
   SY.at=r.at;SY.pend=false;SY.last=Date.now();SYC=null;sySave();
