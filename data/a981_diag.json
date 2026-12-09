@@ -1,15 +1,15 @@
 {
- "at": "2026-12-09 19:52",
+ "at": "2026-12-09 22:47",
  "ok": true,
  "why": "",
  "src": "moneydj",
  "status": 200,
- "len": 65570,
+ "len": 65485,
  "head": " <!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <html xmlns=\"http://www.w3.org/1999/xhtml\" > <meta HTTP-EQUIV=\"C",
  "n": 50,
- "tot": 94.67,
- "fut": 4.58,
- "asof": "20261208",
+ "tot": 94.2,
+ "fut": 4.6,
+ "asof": "20261209",
  "drop": [],
  "shares": 50
 }
