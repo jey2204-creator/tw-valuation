@@ -3,7 +3,7 @@ on:
   schedule:
     - cron: "0 8 * * 1-5"   # 台北時間 週一～五 16:00（A 股 15:00 收盤後）
   push:                      # 改追蹤清單（THEMES）就自動跑一次
-    branches: [main, add-cn-ai-theme]
+    branches: [main]
     paths: [cn/fetch_cn.py, .github/workflows/update_cn.yml]
   workflow_dispatch:
     inputs:
