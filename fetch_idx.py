@@ -384,11 +384,117 @@ ASIA = (("KS11", "^KS11"), ("N225", "^N225"))
 FX = (("TWD", "TWD=X"), ("DXY", "DX-Y.NYB"))
 
 
+# 2026-12-10：KOSPI 的成交量（世杰 09:46 選「② 沒量的卡寫『指數無量』＋ KOSPI 補 Naver 量」）
+# Yahoo ^KS11 的日K量幾乎都是 0（偶爾 0.01 億股的怪值）、最新一天也常晚一天 → 用 Naver 補量；Yahoo 沒有的日子（完整開高低收）也補上。
+# 欄位與量的單位沒在這個雲端環境實測過（連不到 Naver）→ 第一筆原始資料、判斷出的單位都寫進 idx_diag.json 的 req／kospi_nv。
+NVH = {"Referer": "https://m.stock.naver.com/", "Origin": "https://m.stock.naver.com", "Accept-Language": "ko-KR,ko;q=0.9"}
+KST = dt.timezone(dt.timedelta(hours=9))
+
+
+def _nv_rows(js):
+    if isinstance(js, list):
+        return js
+    if isinstance(js, dict):
+        for k in ("priceInfos", "result", "items", "data"):
+            if isinstance(js.get(k), list):
+                return js[k]
+    return []
+
+
+def _nv_pick(x, *ks):
+    for k in ks:
+        if x.get(k) not in (None, ""):
+            return num(x[k])
+    return None
+
+
+def naver_kospi():
+    """回傳 {date: [o, h, l, c, 原始量]}、來源字串"""
+    out, src = {}, ""
+    st = (TODAY - dt.timedelta(days=760)).strftime("%Y%m%d") + "0000"
+    en = TODAY.strftime("%Y%m%d") + "2359"
+    tries = [("naver-KOSPI-day", f"https://api.stock.naver.com/chart/domestic/index/KOSPI/day?startDateTime={st}&endDateTime={en}")]
+    tries += [(f"naver-KOSPI-price-p{i}", f"https://m.stock.naver.com/api/index/KOSPI/price?pageSize=60&page={i}") for i in range(1, 6)]
+    for tag, url in tries:
+        if src and tag.startswith("naver-KOSPI-price"):
+            break                                    # 第一個網址就拿到了，不用翻頁
+        js, rec = jget(tag, url, gap_key="nv", gap=1.0, headers=NVH)
+        rows = _nv_rows(js)
+        if rows and isinstance(rows[0], dict):
+            rec["keys"] = sorted(rows[0].keys())[:20]
+            rec["first"] = {k: rows[-1].get(k) for k in list(rows[-1])[:12]}
+        n = 0
+        for x in rows:
+            if not isinstance(x, dict):
+                continue
+            d = pdate(x.get("localDate") or x.get("localTradedAt") or x.get("date") or x.get("tradeDate") or "")
+            c = _nv_pick(x, "closePrice", "closePriceRaw", "close")
+            if not d or not c or c <= 0:
+                continue
+            o = _nv_pick(x, "openPrice", "openPriceRaw", "open")
+            h = _nv_pick(x, "highPrice", "highPriceRaw", "high")
+            l = _nv_pick(x, "lowPrice", "lowPriceRaw", "low")
+            v = _nv_pick(x, "accumulatedTradingVolume", "accumulatedTradingVolumeRaw", "tradingVolume", "volume")
+            out[d] = [o, h, l, c, v]
+            n += 1
+        rec["rows"] = n
+        if n and not tag.startswith("naver-KOSPI-price"):
+            src = "day"
+            break
+        if n:
+            src = "price"
+        elif tag.startswith("naver-KOSPI-price"):
+            break
+    return out, src
+
+
+def kospi_fill(D):
+    """D＝as_block 的 {date: [收, 量億股, 開, 高, 低]}；用 Naver 補量與缺的日子（原地修改）"""
+    info = {"fill_v": 0, "add": 0, "diff": []}
+    try:
+        N, src = naver_kospi()
+    except Exception as e:  # noqa
+        DIAG["notes"].append(f"Naver KOSPI 失敗 {type(e).__name__}: {e}")
+        return
+    info["src"], info["n"] = src, len(N)
+    vs = sorted(r[4] for r in N.values() if r[4] and r[4] > 0)
+    k = None
+    if vs:
+        med = vs[len(vs) // 2]
+        info["raw_med"] = med
+        for kk, lab in ((1e8, "股"), (1e5, "千股")):          # 換成億股後要落在 0.5～100（KOSPI 一天約 3～15 億股）
+            if 0.5 <= med / kk <= 100:
+                k, info["unit"] = kk, lab
+                break
+        if k is None:
+            DIAG["notes"].append(f"Naver KOSPI 量的單位看不出來（中位數 {med}），量不補")
+    now_k = dt.datetime.now(KST)
+    for d, (o, h, l, c, v) in N.items():
+        vy = rd(v / k, 2) if k and v and v > 0 else 0
+        if d in D:
+            r = D[d]
+            if r[0] and abs(c / r[0] - 1) > 0.01 and len(info["diff"]) < 5:
+                info["diff"].append([str(d), r[0], c])
+                continue                             # 收盤對不上（可能日期錯位）→ 這天不補
+            if vy and (not r[1] or r[1] < 0.05):
+                r[1] = vy
+                info["fill_v"] += 1
+        elif o and h and l and d <= now_k.date() and not (d == now_k.date() and now_k.hour * 60 + now_k.minute < 15 * 60 + 45):
+            D[d] = [rd(c), vy, rd(o), rd(h), rd(l)]   # 韓股 15:30 收盤；當天收盤前那根還沒收，不存
+            info["add"] += 1
+    for d, r in D.items():                           # Yahoo 的 0.01 億股怪值 → 當沒有量
+        if r[1] and r[1] < 0.05:
+            r[1] = 0
+    DIAG["kospi_nv"] = info
+
+
 def as_block(old, key="as", pairs=ASIA):
     out = dict((old or {}).get(key) or {})
     for code, sym in pairs:
         try:
             D = {d: [rd(c), rd(v / 1e8, 2), rd(o), rd(h), rd(l)] for d, o, h, l, c, v in us_chart(sym, "2y", "1d")}
+            if code == "KS11" and len(D) >= 30:
+                kospi_fill(D)
             if len(D) < 30:
                 DIAG["notes"].append(f"{code} 日K 只有 {len(D)} 筆，沿用上一次")
                 continue
@@ -398,7 +504,7 @@ def as_block(old, key="as", pairs=ASIA):
                 by.setdefault(f"{d:%Y%m}", []).append(D[d])
             for i, (ym, rs) in enumerate(sorted(by.items())):
                 if i or len(rs) >= 15:
-                    M[ym] = [rs[0][2], max(r[3] for r in rs), min(r[4] for r in rs), rs[-1][0], None]
+                    M[ym] = [rs[0][2], max(r[3] for r in rs), min(r[4] for r in rs), rs[-1][0], rd(sum(r[1] for r in rs), 2) if all(r[1] for r in rs) else None]
             days = sorted(D)[-KEEP:]
             ms = sorted(M)[-MKEEP:]
             out[code] = {"days": [f"{d:%Y%m%d}" for d in days], "d": [D[d] for d in days], "mk": {"m": ms, "d": [M[m] for m in ms]}}
