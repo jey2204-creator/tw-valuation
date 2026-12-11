@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""高雄實價登錄行情板：從內政部抓最近 20 季開放資料（GitHub Actions 用）。
+
+與 lvr/fetch_lvr.py（嘉義・雲林）分開，互不影響。高雄市官方檔案代碼 E。
+- 最新季別以高雄成屋主檔超過 2000 行為準（最多往前找 3 季）
+- 每季 4 個檔：E_lvr_land_A.csv（成屋）、E_lvr_land_B.csv（預售）與各自的土地明細 *_land.csv
+- 輸出（鍵為「<季>_<檔名>」）：out/main.json（40 個）、out/land.json（40 個）、
+  out/buildcase.json（e_lvr_buildcase.csv，非必要）、out/summary.json
+任何主檔或土地明細抓不到就以非 0 結束。
+"""
+import datetime, json, os, sys, time, urllib.request
+
+BASE = "https://plvr.land.moi.gov.tw"
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+FILES = ["E_lvr_land_A.csv", "E_lvr_land_B.csv", "E_lvr_land_A_land.csv", "E_lvr_land_B_land.csv"]
+NSEASON = int(os.environ.get("LVR_SEASONS", "20"))
+
+
+def get(path, tries=4):
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(BASE + path, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return r.status, r.read().decode("utf-8-sig", errors="replace")
+        except Exception as e:  # noqa: BLE001
+            last = e
+            time.sleep(3 * (i + 1))
+    return "ERR", str(last)
+
+
+def ok_csv(status, t):
+    return status == 200 and (t.startswith("鄉鎮市區") or t.startswith("編號"))
+
+
+def main():
+    out_dir = sys.argv[1] if len(sys.argv) > 1 else "out"
+    os.makedirs(out_dir, exist_ok=True)
+    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8)))
+    y, q = now.year - 1911, (now.month - 1) // 3
+    if q == 0:
+        y, q = y - 1, 4
+
+    def probe(y, q):
+        st, t = get(f"/DownloadSeason?season={y}S{q}&fileName=E_lvr_land_A.csv", tries=2)
+        return st == 200 and t.startswith("鄉鎮市區") and len(t.split("\n")) > 2000
+
+    tries = 0
+    while not probe(y, q) and tries < 3:
+        q -= 1
+        if q == 0:
+            y, q = y - 1, 4
+        tries += 1
+    seasons, yy, qq = [], y, q
+    for _ in range(NSEASON):
+        seasons.insert(0, f"{yy}S{qq}")
+        qq -= 1
+        if qq == 0:
+            yy, qq = yy - 1, 4
+
+    main_d, land_d, log, per = {}, {}, [], {}
+    for s in seasons:
+        for f in FILES:
+            st, t = get(f"/DownloadSeason?season={s}&fileName={f}")
+            if ok_csv(st, t):
+                (land_d if f.endswith("_land.csv") else main_d)[f"{s}_{f}"] = t
+                per[f"{s}_{f}"] = [t.count("\n"), len(t.encode("utf-8"))]
+            else:
+                log.append([s, f, st, t[:40]])
+            time.sleep(0.2)
+
+    bc, bc_log = {}, []
+    n = "e_lvr_buildcase.csv"
+    st, t = get(f"/Download?PayType=saleremark&fileName={n}")
+    if st == 200 and t.startswith("鄉鎮市區"):
+        bc[n] = t
+    else:
+        bc_log.append([n, st, t[:40]])
+
+    dump = lambda o: json.dumps(o, ensure_ascii=False, separators=(",", ":"))
+    sizes = {}
+    for name, obj in {"main.json": main_d, "land.json": land_d, "buildcase.json": bc}.items():
+        p = os.path.join(out_dir, name)
+        with open(p, "w", encoding="utf-8") as fh:
+            fh.write(dump(obj))
+        sizes[name] = os.path.getsize(p)
+    summary = {"latest": f"{y}S{q}", "first": seasons[0], "seasons": len(seasons), "main": len(main_d), "land": len(land_d),
+               "buildcase": len(bc), "bytes": sizes, "log": log, "buildcaseLog": bc_log, "perFile": per,
+               "fetchedAt": now.strftime("%Y-%m-%d %H:%M")}
+    ok = len(main_d) == NSEASON * 2 and len(land_d) == NSEASON * 2 and not log
+    summary["ok"] = ok
+    with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as fh:
+        fh.write(json.dumps(summary, ensure_ascii=False, indent=1))
+    print(json.dumps({k: v for k, v in summary.items() if k != "perFile"}, ensure_ascii=False))
+    sys.exit(0 if ok else 1)
+
+
+if __name__ == "__main__":
+    main()
