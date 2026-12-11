@@ -212,12 +212,17 @@ async function yahoo(k) {
   const ts = m.regularMarketTime ? tpe(m.regularMarketTime) : { d: null, t: null };
   if (ov) {   // 日期用交易所當地時間（跟 data/ovs.json 的日 K 同一基準；日韓 UTC+9），時間仍給台北時間；量＝股數
     const off = Number.isFinite(m.gmtoffset) ? m.gmtoffset : 9 * 3600;
-    return {
+    const row = {
       k, c: ys, n: m.shortName || m.longName || ys, d: m.regularMarketTime ? tpe(m.regularMarketTime + off - 8 * 3600).d : null, t: ts.t,
       ms: m.regularMarketTime ? m.regularMarketTime * 1000 : null,
       z: num(m.regularMarketPrice), pz: null, o: num(o), h: num(h), l: num(l), y: num(y),
       v: vol != null ? Math.round(vol) : null, u: null, w: null, a1: null, b1: null, src: "yahoo",
     };
+    if (ys === "^KS11") {   // 2026-12-11：Yahoo 的 KOSPI 量不可靠 → 改用 Naver 當天累計量（vs:"naver"）；Naver 沒回就不給量
+      row.v = null;
+      try { const nv = await naverKospiVol(row.d); if (nv) { row.v = Math.round(nv); row.vs = "naver"; } } catch (e) { row.vErr = String((e && e.message) || e).slice(0, 80); }
+    }
+    return row;
   }
   return {
     k, c, n: m.shortName || m.longName || c, d: ts.d, t: ts.t, ms: m.regularMarketTime ? m.regularMarketTime * 1000 : null,
@@ -225,6 +230,19 @@ async function yahoo(k) {
     v: c === "t00" || c === "o00" ? null : vol != null ? Math.round(vol / 1000) : null,   // 股 → 張（指數不給量）
     u: null, w: null, a1: null, b1: null, src: "yahoo",
   };
+}
+
+// 2026-12-11：KOSPI 當天累計成交量（Naver 日K；accumulatedTradingVolume 單位千股 → 回傳股數）。d＝YYYYMMDD（韓國日期）
+async function naverKospiVol(d) {
+  if (!d) return null;
+  const u = "https://api.stock.naver.com/chart/domestic/index/KOSPI/day?startDateTime=" + d + "0000&endDateTime=" + d + "2359";
+  const r = await fetch(u, { headers: { "User-Agent": UA, "Referer": "https://m.stock.naver.com/", "Accept": "application/json" }, signal: AbortSignal.timeout(5000) });
+  const js = await safeJson(r);
+  const rows = Array.isArray(js) ? js : (js && js.priceInfos) || [];
+  const x = rows.find((o) => o && String(o.localDate || "").replace(/-/g, "").slice(0, 8) === d);
+  const v = x && num(x.accumulatedTradingVolume);
+  if (!x) throw new Error("Naver HTTP " + r.status + " 沒有 " + d);
+  return v ? v * 1000 : null;
 }
 
 // epoch 秒 → 台北時間的日期與時間
