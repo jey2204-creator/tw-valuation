@@ -1,0 +1,147 @@
+#!/usr/bin/env python3
+"""高雄行情板「建設公司／上市櫃」用：查公開資料，輸出 out/companies.json。
+1. 經濟部商工行政資料開放平臺「公司登記關鍵字查詢」：lvr/khh_company_names.json 的每個起造人公司名 → 統編、資本額、代表人、設立日、地址、現況
+2. 同平臺「公司董監事」：每家公司的法人董事（只留有「所代表法人」的），再往上一層查這些法人的統編與法人董事
+3. 證交所、櫃買中心的上市、上櫃公司基本資料（統編、產業別），不含興櫃
+取法與 Claude 專案文件「建設公司-補充-統編與公司登記」「上市櫃建商-補充-關係企業與法人董事」相同。只在要重建 builders.js 時手動執行。
+"""
+import json, os, re, sys, time, urllib.parse, urllib.request
+
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
+G = "https://data.gcis.nat.gov.tw/od/data/api/"
+KW, DIR = "6BBA2268-1367-4B42-9CCA-BC17499EBE8C", "4E5F7653-1B91-4DDC-99D5-468530FAE396"
+stat = {"calls": 0, "err": 0}
+
+
+def get(url, tries=3):
+    last = ""
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"}), timeout=40) as r:
+                return r.read().decode("utf-8", errors="replace")
+        except Exception as e:  # noqa: BLE001
+            last = str(e)
+            time.sleep(2 * (i + 1))
+    stat["err"] += 1
+    return "ERR " + last
+
+
+def gcis(api, flt, top=20):
+    stat["calls"] += 1
+    t = get(G + api + "?$format=json&$filter=" + urllib.parse.quote(flt) + "&$skip=0&$top=%d" % top)
+    time.sleep(0.35)
+    if t.startswith("ERR"):
+        return None
+    t = t.strip()
+    if not t:
+        return []
+    try:
+        j = json.loads(t)
+        return j if isinstance(j, list) else []
+    except Exception:  # noqa: BLE001
+        return []
+
+
+def row(c, approx):
+    return [c.get("Business_Accounting_NO", ""), c.get("Company_Name", ""), c.get("Capital_Stock_Amount", 0), c.get("Paid_In_Capital_Amount", 0),
+            c.get("Responsible_Name", ""), c.get("Company_Setup_Date", ""), c.get("Company_Location", ""), c.get("Company_Status_Desc", ""), approx]
+
+
+def lookup(name):
+    q = re.sub(r"^(起造人)?[\s,，:：.、]+", "", name).strip()
+    if len(q) < 4 or not re.search(r"公司|企業|建設|開發|營造|實業|法人|協會|銀行", q):
+        return None, "skip"
+    if "?" in q:
+        key = max(q.split("?"), key=len)
+        if len(key) < 2:
+            return None, "skip"
+        rs = gcis(KW, "Company_Name like %s and Company_Status eq 01" % key)
+        if rs is None:
+            return None, "err"
+        pat = re.compile("^" + ".".join(re.escape(x) for x in q.split("?")) + "$")
+        hit = [c for c in rs if pat.match(c.get("Company_Name", ""))]
+        return (row(hit[0], 1), "approx") if len(hit) == 1 else (None, "none")
+    rs = gcis(KW, "Company_Name like %s and Company_Status eq 01" % q)
+    if rs is None:
+        return None, "err"
+    for c in rs:
+        if c.get("Company_Name") == q:
+            return row(c, 0), "exact"
+    if not q.endswith("公司") and len(rs) == 1:
+        return row(rs[0], 1), "approx"
+    rs = gcis(KW, "Company_Name like %s" % q)
+    for c in rs or []:
+        if c.get("Company_Name") == q:
+            return row(c, 0), "exact-anystatus"
+    return None, "none"
+
+
+def juristic(uid):
+    rs = gcis(DIR, "Business_Accounting_NO eq %s" % uid, 100)
+    if rs is None:
+        return None
+    return [[d.get("Person_Position_Name", ""), d.get("Person_Name", ""), d.get("Juristic_Person_Name", ""), d.get("Person_Shareholding", "")]
+            for d in rs if (d.get("Juristic_Person_Name") or "").strip()]
+
+
+def main():
+    out_dir = sys.argv[1] if len(sys.argv) > 1 else "out"
+    os.makedirs(out_dir, exist_ok=True)
+    names = json.load(open(os.path.join(os.path.dirname(__file__), "khh_company_names.json"), encoding="utf-8"))
+    res, how = {}, {}
+    for n in names:
+        r, h = lookup(n)
+        how[h] = how.get(h, 0) + 1
+        if r:
+            res[n] = r
+    ids = sorted({r[0] for r in res.values() if re.fullmatch(r"\d{8}", str(r[0]))})
+    dirs, dir_err = {}, 0
+    for u in ids:
+        j = juristic(u)
+        if j is None:
+            dir_err += 1
+        elif j:
+            dirs[u] = j
+    # 第二層：法人董事 → 統編 → 它們的法人董事
+    jnames = sorted({d[2].strip() for v in dirs.values() for d in v})
+    hop = {}
+    for jn in jnames:
+        rs = gcis(KW, "Company_Name like %s and Company_Status eq 01" % jn)
+        c = next((c for c in (rs or []) if c.get("Company_Name") == jn), None)
+        if not c:
+            hop[jn] = None
+            continue
+        u = c.get("Business_Accounting_NO", "")
+        hop[jn] = {"id": u, "dirs": juristic(u) or []}
+    # 第三步：第二層法人董事的統編（只查名稱，用來比對上市櫃）
+    j2 = sorted({d[2].strip() for h in hop.values() if h for d in h["dirs"]} - set(jnames))
+    hop2 = {}
+    for jn in j2:
+        rs = gcis(KW, "Company_Name like %s and Company_Status eq 01" % jn)
+        c = next((c for c in (rs or []) if c.get("Company_Name") == jn), None)
+        hop2[jn] = c.get("Business_Accounting_NO", "") if c else None
+    # 上市、上櫃名單
+    listed, lerr = {"L": [], "O": [], "asof": ""}, []
+    for mk, url in [("L", "https://openapi.twse.com.tw/v1/opendata/t187ap03_L"), ("O", "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap03_O")]:
+        t = get(url)
+        try:
+            for c in json.loads(t):
+                pick = lambda *ks: next((str(c[k]).strip() for k in ks if k in c and c[k] is not None), "")
+                listed[mk].append([pick("公司代號", "SecuritiesCompanyCode"), pick("公司簡稱", "CompanyAbbreviation"), pick("營利事業統一編號", "UnifiedBusinessNo."),
+                                   pick("產業別", "SecuritiesIndustryCode"), pick("公司名稱", "CompanyName")])
+                if mk == "L" and not listed["asof"]:
+                    listed["asof"] = pick("出表日期", "Date")
+        except Exception as e:  # noqa: BLE001
+            lerr.append([mk, str(e)[:100], t[:120]])
+    summary = {"names": len(names), "found": len(res), "how": how, "ids": len(ids), "withJuristic": len(dirs), "dirErr": dir_err, "juristicNames": len(jnames),
+               "hopFound": sum(1 for v in hop.values() if v), "hop2": len(hop2), "listedL": len(listed["L"]), "listedO": len(listed["O"]), "asof": listed["asof"],
+               "listedErr": lerr, "gcis": stat}
+    summary["ok"] = len(res) >= len(names) * 0.7 and len(listed["L"]) >= 800 and len(listed["O"]) >= 600 and how.get("err", 0) == 0
+    json.dump({"res": res, "dirs": dirs, "hop": hop, "hop2": hop2, "listed": listed, "summary": summary},
+              open(os.path.join(out_dir, "companies.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    json.dump(summary, open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(json.dumps(summary, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main()
