@@ -1,0 +1,46 @@
+name: 實價登錄行情板 建設公司與上市櫃
+run-name: lvr companies ${{ inputs.codes }} ${{ inputs.tag }}
+# 行情板（高雄、嘉義・雲林）的建設公司對照用：抓預售備查建案，查經濟部公司登記、董監事與證交所、櫃買中心的上市櫃名單。由每季排程或手動觸發。結果覆蓋到 inputs.branch 指定的分支。
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "識別字"
+        required: false
+        default: "manual"
+      codes:
+        description: "縣市代碼：e＝高雄；iqp＝嘉義市、嘉義縣、雲林縣"
+        required: false
+        default: "e"
+      branch:
+        description: "結果要放的分支：高雄 lvr-co-khh；嘉義・雲林 lvr-co-cy"
+        required: false
+        default: "lvr-co-khh"
+permissions:
+  contents: write
+concurrency:
+  group: lvr-co-${{ inputs.codes }}
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 查公司登記、董監事、上市櫃名單
+        run: python lvr/fetch_companies.py out ${{ inputs.codes }}
+      - name: 壓縮並覆蓋結果分支
+        run: |
+          cd out
+          gzip -9 -n companies.json buildcase.json
+          echo '${{ inputs.tag }}' > tag.txt
+          ls -la
+          git init -q -b out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "lvr companies ${{ inputs.codes }} ${{ inputs.tag }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out:${{ inputs.branch }}

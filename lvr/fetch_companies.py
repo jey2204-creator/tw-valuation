@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""高雄行情板「建設公司／上市櫃」用：查公開資料，輸出 out/companies.json。
-1. 經濟部商工行政資料開放平臺「公司登記關鍵字查詢」：lvr/khh_company_names.json 的每個起造人公司名 → 統編、資本額、代表人、設立日、地址、現況
+"""實價登錄行情板「建設公司／上市櫃」對照用：查公開資料，輸出 out/buildcase.json 與 out/companies.json。
+用法：python lvr/fetch_companies.py out <縣市代碼，例如 e（高雄）或 iqp（嘉義市、嘉義縣、雲林縣）>
+0. 內政部預售屋建案備查資料 <代碼>_lvr_buildcase.csv → out/buildcase.json，並從「起造人」欄拆出公司名
+   （company()、parts() 必須和 Claude 專案文件 claude/工具備份/build_builders_v2.js 的同名函式結果相同）
+1. 經濟部商工行政資料開放平臺「公司登記關鍵字查詢」：每個公司名 → 統編、資本額、代表人、設立日、地址、現況
 2. 同平臺「公司董監事」：每家公司的法人董事（只留有「所代表法人」的），再往上一層查這些法人的統編與法人董事
 3. 證交所、櫃買中心的上市、上櫃公司基本資料（統編、產業別），不含興櫃
-取法與 Claude 專案文件「建設公司-補充-統編與公司登記」「上市櫃建商-補充-關係企業與法人董事」相同。只在要重建 builders.js 時手動執行。
 """
-import json, os, re, sys, time, urllib.parse, urllib.request
+import csv, io, json, os, re, sys, time, urllib.parse, urllib.request
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 G = "https://data.gcis.nat.gov.tw/od/data/api/"
@@ -84,10 +86,65 @@ def juristic(uid):
             for d in rs if (d.get("Juristic_Person_Name") or "").strip()]
 
 
+def fw2hw(x):
+    return re.sub("[\uFF01-\uFF5E]", lambda m: chr(ord(m.group(0)) - 0xFEE0), x)
+
+
+def company(raw):
+    s = re.sub(r"\s+", " ", fw2hw(raw or "")).strip()
+    t = re.sub(r"[\s(（:：,，、]*(法定代表人|代表人|負責人).*$", "", s).strip()
+    j = t.rfind("公司")
+    if j >= 0:
+        tail = t[j + 2:]
+        if not re.search("公司|企業|建設|開發", tail):
+            t = t[:j + 2] + ("等" if "等" in tail else "")
+    return re.sub(r"[\s(（]+$", "", t) or s
+
+
+def parts(x):
+    x = re.sub("等$", "", x or "").replace("有份公司", "有限公司")
+    return re.findall(r"[^./、]+?公司", x) or [x]
+
+
+def names_from(texts):
+    out = set()
+    for t in texts.values():
+        rows = list(csv.reader(io.StringIO(t.lstrip("\ufeff"))))
+        h = rows[0]
+        ci = {k: h.index(k) for k in ("鄉鎮市區", "建案名稱", "起造人")}
+        for r in rows[1:]:
+            if len(r) < len(h) - 2:
+                continue
+            name, town = r[ci["建案名稱"]].strip(), r[ci["鄉鎮市區"]].strip()
+            if not name or town == "TOWN":
+                continue
+            b = re.sub(r"\s+", " ", r[ci["起造人"]]).strip()
+            if b:
+                out.update(parts(company(b)))
+    return sorted(out)
+
+
 def main():
     out_dir = sys.argv[1] if len(sys.argv) > 1 else "out"
     os.makedirs(out_dir, exist_ok=True)
-    names = json.load(open(os.path.join(os.path.dirname(__file__), "khh_company_names.json"), encoding="utf-8"))
+    codes = (sys.argv[2] if len(sys.argv) > 2 else "e").lower()
+    bc, bc_err = {}, []
+    for c in codes:
+        n = "%s_lvr_buildcase.csv" % c
+        t = get("https://plvr.land.moi.gov.tw/Download?PayType=saleremark&fileName=" + n, 4)
+        t = t.lstrip("\ufeff")
+        if t.startswith("鄉鎮市區"):
+            bc[n] = t
+        else:
+            bc_err.append([n, t[:80]])
+    if bc_err:
+        print(json.dumps({"ok": False, "buildcaseErr": bc_err}, ensure_ascii=False))
+        sys.exit(1)
+    json.dump(bc, open(os.path.join(out_dir, "buildcase.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    if len(sys.argv) > 3 and sys.argv[3] == "--names-only":
+        json.dump(names_from(bc), open(os.path.join(out_dir, "names.json"), "w", encoding="utf-8"), ensure_ascii=False)
+        return
+    names = names_from(bc)
     res, how = {}, {}
     for n in names:
         r, h = lookup(n)
@@ -133,7 +190,7 @@ def main():
                     listed["asof"] = pick("出表日期", "Date")
         except Exception as e:  # noqa: BLE001
             lerr.append([mk, str(e)[:100], t[:120]])
-    summary = {"names": len(names), "found": len(res), "how": how, "ids": len(ids), "withJuristic": len(dirs), "dirErr": dir_err, "juristicNames": len(jnames),
+    summary = {"codes": codes, "buildcase": {k: v.count("\n") for k, v in bc.items()}, "names": len(names), "found": len(res), "how": how, "ids": len(ids), "withJuristic": len(dirs), "dirErr": dir_err, "juristicNames": len(jnames),
                "hopFound": sum(1 for v in hop.values() if v), "hop2": len(hop2), "listedL": len(listed["L"]), "listedO": len(listed["O"]), "asof": listed["asof"],
                "listedErr": lerr, "gcis": stat}
     summary["ok"] = len(res) >= len(names) * 0.7 and len(listed["L"]) >= 800 and len(listed["O"]) >= 600 and how.get("err", 0) == 0
