@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-11 11:44 JST",
+ "asof": "2026-12-11 15:40 JST",
  "errors": [],
  "stocks": {
   "8035": {
@@ -1007,7 +1007,7 @@
  },
  "tdnet": {
   "days_scanned": 2,
-  "rows": 44,
+  "rows": 92,
   "new_records": 0,
   "backfill": false
  },
@@ -1031,17 +1031,24 @@
     0
    ],
    "eps": [
-    4,
-    0
+    3,
+    1
    ]
   },
-  "mismatch": []
+  "mismatch": [
+   [
+    "31930",
+    "qcedjpsm",
+    "eps",
+    0.5
+   ]
+  ]
  },
  "fx_src": {
-  "usdtwd": 33.08700180053711,
-  "usdjpy": 161.57899475097656
+  "usdtwd": 33.04899978637695,
+  "usdjpy": 161.44000244140625
  },
- "fx_jpytwd": 0.20477,
+ "fx_jpytwd": 0.20471,
  "rs_x20": {
   "8035": 8,
   "6857": 8,
@@ -1082,7 +1089,7 @@
   "asof": "2026-12-11",
   "bt_from": "2016-12-12",
   "bt_fresh": true,
-  "ev_recent": 18,
+  "ev_recent": 20,
   "bt_n": {
    "nh": 479,
    "b20": 964,
@@ -1100,7 +1107,7 @@
   "days": 60,
   "asof": "2026-12-11",
   "rewritten": true,
-  "bytes": 99066
+  "bytes": 99071
  },
  "ok": [
   "8035",
