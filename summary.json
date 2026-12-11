@@ -1,0 +1,16 @@
+{
+ "points": 41348,
+ "rows": 38615,
+ "sections": 1095,
+ "otherCounty": 2733,
+ "noSection": 0,
+ "failed": 0,
+ "failSample": [],
+ "samples": [
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <error>\n        <error>NO_LAND</error>\n        <message>查無地號</message>\n    </error>\n</townVillageItem>\n",
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <error>\n        <error>NO_LAND</error>\n        <message>查無地號</message>\n    </error>\n</townVillageItem>\n",
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <error>\n        <error>NO_LAND</error>\n        <message>查無地號</message>\n    </error>\n</townVillageItem>\n"
+ ],
+ "seconds": 2871,
+ "ok": true
+}
