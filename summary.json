@@ -1,0 +1,18 @@
+{
+ "latest": "115S3",
+ "first": "110S4",
+ "seasons": 20,
+ "main": 120,
+ "land": 40,
+ "sec": 80,
+ "buildcase": 3,
+ "bytes": {
+  "main.json": 31595211,
+  "land.json": 22026828,
+  "buildcase.json": 205586
+ },
+ "log": [],
+ "buildcaseLog": [],
+ "fetchedAt": "2026-12-11 19:37",
+ "ok": true
+}
