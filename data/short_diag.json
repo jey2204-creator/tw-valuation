@@ -284,7 +284,7 @@
  },
  "tpex_stop": {
   "path": "/tpex_margin_trading_term",
-  "rows": 56,
+  "rows": 58,
   "keys": [
    "Date",
    "SecuritiesCompanyCode",
@@ -294,7 +294,7 @@
    "Reason"
   ],
   "first": {
-   "Date": "1151210",
+   "Date": "1151211",
    "SecuritiesCompanyCode": "00687B",
    "CompanyName": "國泰20年美債",
    "ShortSaleSuspensionStartDate": "1151210",
@@ -303,7 +303,7 @@
   },
   "sample": [
    {
-    "Date": "1151210",
+    "Date": "1151211",
     "SecuritiesCompanyCode": "00697B",
     "CompanyName": "元大美債7-10",
     "ShortSaleSuspensionStartDate": "1151215",
@@ -311,7 +311,7 @@
     "Reason": ""
    },
    {
-    "Date": "1151210",
+    "Date": "1151211",
     "SecuritiesCompanyCode": "00740B",
     "CompanyName": "富邦全球投等債",
     "ShortSaleSuspensionStartDate": "1151210",
@@ -319,7 +319,7 @@
     "Reason": ""
    },
    {
-    "Date": "1151210",
+    "Date": "1151211",
     "SecuritiesCompanyCode": "00741B",
     "CompanyName": "富邦全球非投等債",
     "ShortSaleSuspensionStartDate": "1151210",
@@ -349,7 +349,7 @@
    "B": 0,
    "L": 1734
   },
-  "stop": 105,
+  "stop": 107,
   "N": 142
  }
 }
