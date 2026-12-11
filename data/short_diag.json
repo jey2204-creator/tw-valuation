@@ -284,7 +284,49 @@
  },
  "tpex_stop": {
   "path": "/tpex_margin_trading_term",
-  "err": "<urlopen error [Errno 104] Connection reset by peer>"
+  "rows": 58,
+  "keys": [
+   "Date",
+   "SecuritiesCompanyCode",
+   "CompanyName",
+   "ShortSaleSuspensionStartDate",
+   "ShortSaleSuspensionEndDate",
+   "Reason"
+  ],
+  "first": {
+   "Date": "1151211",
+   "SecuritiesCompanyCode": "00687B",
+   "CompanyName": "國泰20年美債",
+   "ShortSaleSuspensionStartDate": "1151210",
+   "ShortSaleSuspensionEndDate": "1151215",
+   "Reason": ""
+  },
+  "sample": [
+   {
+    "Date": "1151211",
+    "SecuritiesCompanyCode": "00697B",
+    "CompanyName": "元大美債7-10",
+    "ShortSaleSuspensionStartDate": "1151215",
+    "ShortSaleSuspensionEndDate": "1151218",
+    "Reason": ""
+   },
+   {
+    "Date": "1151211",
+    "SecuritiesCompanyCode": "00740B",
+    "CompanyName": "富邦全球投等債",
+    "ShortSaleSuspensionStartDate": "1151210",
+    "ShortSaleSuspensionEndDate": "1151215",
+    "Reason": ""
+   },
+   {
+    "Date": "1151211",
+    "SecuritiesCompanyCode": "00741B",
+    "CompanyName": "富邦全球非投等債",
+    "ShortSaleSuspensionStartDate": "1151210",
+    "ShortSaleSuspensionEndDate": "1151215",
+    "Reason": ""
+   }
+  ]
  },
  "srk": {
   "days": 30,
@@ -307,7 +349,7 @@
    "B": 0,
    "L": 1734
   },
-  "stop": 49,
+  "stop": 107,
   "N": 142
  }
 }
