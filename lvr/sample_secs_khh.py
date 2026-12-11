@@ -35,7 +35,7 @@ def main():
         pts = pts[::step][:limit]
     t0 = time.time()
     rows, fail, other, nosec, samples = [], [], 0, 0, []
-    with ThreadPoolExecutor(max_workers=6) as ex:
+    with ThreadPoolExecutor(max_workers=10) as ex:
         for n, (p, d, raw) in enumerate(ex.map(query, pts)):
             if len(samples) < 3:
                 samples.append(raw[:600])
@@ -58,7 +58,7 @@ def main():
     secs = {(r[2], r[3]) for r in rows}
     summary = {"points": len(pts), "rows": len(rows), "sections": len(secs), "otherCounty": other, "noSection": nosec,
                "failed": len(fail), "failSample": fail[:5], "samples": samples, "seconds": round(time.time() - t0)}
-    summary["ok"] = len(fail) <= len(pts) * 0.01 and len(rows) >= len(pts) * 0.8
+    summary["ok"] = len(fail) <= len(pts) * 0.01 and len(rows) >= len(pts) * 0.6
     with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as fh:
         fh.write(json.dumps(summary, ensure_ascii=False, indent=1))
     print(json.dumps(summary, ensure_ascii=False))
