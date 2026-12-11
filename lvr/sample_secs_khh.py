@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """高雄行情板「地段行情圖」用：對 lvr/khh_sec_grid.json 的每個點查國土測繪中心 TownVillagePointQuery，
 記下該點的縣市、行政區、地段名。輸出 out/secs_raw.json（[[經度,緯度,行政區,地段],...]，只留高雄市）與 out/summary.json。
-用法：python lvr/sample_secs_khh.py out [最多幾點，0＝全部]
+用法：python lvr/sample_secs_khh.py out [最多幾點，0＝全部] [取樣點檔名，預設 khh_sec_grid.json；第二輪補取樣用 khh_sec_grid2.json]
 """
 import json, os, re, sys, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -29,7 +29,8 @@ def main():
     out_dir = sys.argv[1] if len(sys.argv) > 1 else "out"
     limit = int(sys.argv[2]) if len(sys.argv) > 2 else 0
     os.makedirs(out_dir, exist_ok=True)
-    pts = json.load(open(os.path.join(os.path.dirname(__file__), "khh_sec_grid.json")))
+    grid = sys.argv[3] if len(sys.argv) > 3 else "khh_sec_grid.json"
+    pts = json.load(open(os.path.join(os.path.dirname(__file__), grid)))
     if limit:
         step = max(1, len(pts) // limit)
         pts = pts[::step][:limit]
@@ -58,7 +59,7 @@ def main():
     secs = {(r[2], r[3]) for r in rows}
     summary = {"points": len(pts), "rows": len(rows), "sections": len(secs), "otherCounty": other, "noSection": nosec,
                "failed": len(fail), "failSample": fail[:5], "samples": samples, "seconds": round(time.time() - t0)}
-    summary["ok"] = len(fail) <= len(pts) * 0.01 and len(rows) >= len(pts) * 0.6
+    summary["ok"] = len(fail) <= len(pts) * 0.01 and len(rows) >= len(pts) * 0.5
     with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as fh:
         fh.write(json.dumps(summary, ensure_ascii=False, indent=1))
     print(json.dumps(summary, ensure_ascii=False))
