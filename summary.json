@@ -1,0 +1,14 @@
+{
+ "ok": true,
+ "host": "https://overpass-api.de/api/interpreter",
+ "log": [],
+ "elements": 16504,
+ "byClass": {
+  "primary": 3931,
+  "tertiary": 9160,
+  "trunk": 283,
+  "secondary": 2182,
+  "motorway": 948
+ },
+ "ts": "2026-12-11T13:30:06Z"
+}
