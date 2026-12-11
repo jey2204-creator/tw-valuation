@@ -1,6 +1,6 @@
 name: 實價登錄行情板 抓內政部資料
 run-name: lvr fetch ${{ inputs.tag }}
-# 由 Claude 的每季排程觸發；只下載內政部開放資料並存成 Actions 暫存檔（artifact），不提交任何檔案。
+# 由 Claude 的每季排程觸發；下載內政部開放資料，壓縮後放到獨立分支 lvr-data（每次覆蓋成單一 commit，不留歷史、不動 main）。
 on:
   workflow_dispatch:
     inputs:
@@ -9,7 +9,7 @@ on:
         required: false
         default: "manual"
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: lvr-fetch
   cancel-in-progress: false
@@ -24,11 +24,15 @@ jobs:
           python-version: "3.12"
       - name: 抓最近 20 季（三縣市主檔、土地明細、建案備查）
         run: python lvr/fetch_lvr.py out
-      - name: 存成暫存檔
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: lvr-data
-          path: out/
-          retention-days: 7
-          if-no-files-found: ignore
+      - name: 壓縮並覆蓋 lvr-data 分支
+        run: |
+          cd out
+          gzip -9 -n main.json land.json buildcase.json
+          echo '${{ inputs.tag }}' > tag.txt
+          ls -la
+          git init -q -b lvr-data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "lvr data ${{ inputs.tag }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" lvr-data:lvr-data
