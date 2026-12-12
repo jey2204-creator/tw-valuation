@@ -150,12 +150,38 @@ def part_osm(out):
     return info
 
 
+def part_wards(out):
+    """舊制郡(admin_level 6)與坊(8)的界線：用 Overpass 歷史查詢取 2025-06-01(7 月行政區重劃前、1 月併坊後)的 OSM。"""
+    q = '[out:json][timeout:600][date:"%s"];(relation["boundary"="administrative"]["admin_level"~"^(6|8)$"](%s););out geom;' % (
+        os.environ.get("WARD_DATE") or "2025-06-01T00:00:00Z", BBOX)
+    log = []
+    for h in OVERPASS:
+        for attempt in range(2):
+            try:
+                j = json.loads(get(h, 900, urllib.parse.urlencode({"data": q}).encode()).decode("utf-8"))
+                n = len(j.get("elements", []))
+                if n >= 100:
+                    for e in j["elements"]:
+                        e["members"] = [m for m in e.get("members", []) if m.get("type") == "way" and m.get("geometry")]
+                    with gzip.open(os.path.join(out, "osm_wards.json.gz"), "wt", encoding="utf-8", compresslevel=9) as f:
+                        json.dump(j, f, ensure_ascii=False, separators=(",", ":"))
+                    lv = {}
+                    for e in j["elements"]:
+                        k = e.get("tags", {}).get("admin_level"); lv[k] = lv.get(k, 0) + 1
+                    return {"n": n, "byLevel": lv, "host": h, "log": log, "ts": j.get("osm3s", {}).get("timestamp_osm_base", "")}
+                log.append([h, "too few", n])
+            except Exception as e:  # noqa: BLE001
+                log.append([h, "ERR", str(e)[:150]])
+            time.sleep(30)
+    raise RuntimeError("wards failed: " + json.dumps(log)[:1200])
+
+
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 else "out"
     only = [x for x in (os.environ.get("PARTS") or "listings,gadm,osm").split(",") if x]
     os.makedirs(out, exist_ok=True)
     summary = {}
-    for name, fn in (("listings", part_listings), ("gadm", part_gadm), ("osm", part_osm)):
+    for name, fn in (("listings", part_listings), ("gadm", part_gadm), ("osm", part_osm), ("wards", part_wards)):
         if name not in only:
             continue
         try:
