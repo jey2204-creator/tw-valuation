@@ -1,12 +1,12 @@
 {
- "at": "2026-12-12 12:01:02",
+ "at": "2026-12-12 15:01:25",
  "req": [
   {
    "tag": "twse-ohlc",
    "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json",
    "status": 200,
    "len": 750,
-   "sec": 1.2,
+   "sec": 0.9,
    "rows": 9
   },
   {
@@ -14,7 +14,7 @@
    "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json",
    "status": 200,
    "len": 1288,
-   "sec": 3.9,
+   "sec": 4.2,
    "fields": [
     "日期",
     "成交股數",
@@ -38,7 +38,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 1198,
-   "sec": 1.8,
+   "sec": 1.2,
    "fields": [
     "日期",
     "成交張數",
@@ -62,7 +62,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 739,
-   "sec": 2.3,
+   "sec": 2.2,
    "fields": [
     "日期",
     "開市",
@@ -85,8 +85,8 @@
    "tag": "yahoo-^IXIC-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=2y&interval=1d",
    "status": 200,
-   "len": 49870,
-   "sec": 0.1,
+   "len": 49869,
+   "sec": 0.2,
    "rows": 501,
    "last_ts": [
     "2026-12-09 09:30:00+00:00",
@@ -125,8 +125,8 @@
    "tag": "yahoo-^SOX-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=2y&interval=1d",
    "status": 200,
-   "len": 47252,
-   "sec": 1.7,
+   "len": 47256,
+   "sec": 1.6,
    "rows": 501,
    "last_ts": [
     "2026-12-09 09:30:00+00:00",
@@ -206,7 +206,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=2y&interval=1d",
    "status": 200,
    "len": 46720,
-   "sec": 1.6,
+   "sec": 1.7,
    "rows": 501,
    "last_ts": [
     "2026-12-09 09:30:00+00:00",
@@ -312,7 +312,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=2y&interval=1d",
    "status": 200,
    "len": 44932,
-   "sec": 1.7,
+   "sec": 1.6,
    "rows": 486,
    "last_ts": [
     "2026-12-09 09:00:00+00:00",
@@ -398,7 +398,7 @@
    "tag": "yahoo-DX-Y.NYB-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?range=2y&interval=1d",
    "status": 200,
-   "len": 56767,
+   "len": 56660,
    "sec": 1.7,
    "skip": [
     "2026-10-17",
@@ -417,11 +417,11 @@
     "2026-12-11 00:00:00+00:00"
    ],
    "sample": [
-    "2026-12-10",
-    104.7,
-    105.76,
-    104.44,
-    105.67
+    "2026-12-11",
+    105.63,
+    105.7,
+    104.95,
+    105.51
    ]
   },
   {
@@ -462,7 +462,7 @@
    "day": "20261211",
    "row": [
     23587.96,
-    97.33,
+    107.74,
     23358.51,
     23717.38,
     23278.07
@@ -486,7 +486,7 @@
    "day": "20261211",
    "row": [
     7066.17,
-    36.38,
+    64.1,
     7035.73,
     7124.74,
     7029.13
@@ -556,13 +556,13 @@
    "months": 120
   },
   "DXY": {
-   "day": "20261210",
+   "day": "20261211",
    "row": [
-    105.67,
+    105.51,
     0,
-    104.7,
-    105.76,
-    104.44
+    105.63,
+    105.7,
+    104.95
    ],
    "n": 503,
    "months": 120
