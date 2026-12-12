@@ -82,7 +82,7 @@
       <li>沒有價格、總價低於 3 億越盾、或單價與面積明顯不合理的刊登不收。</li>
       <li>「臨街透天」是從刊登標題有 mặt phố / mặt đường(臨街)且沒有 ngõ / ngách(巷弄)推定的，其餘透天歸「巷內透天」，會有誤判。</li>
       <li>換算:1 坪=3.3058 ㎡;台幣金額用上方可改的匯率換算，僅供量級參考。</li>
-      <li>行政區界:GADM 4.1(舊制郡、坊)。2025 年 1 月併掉的坊在刊登資料沒有名字，地圖上是灰色。湖、河、道路 © OpenStreetMap 貢獻者(ODbL)。</li>
+      <li>行政區界用 OpenStreetMap 在 2025 年 6 月 1 日(7 月行政區重劃前)的舊制郡、坊界;湖、河、道路為 2026 年 12 月的 OpenStreetMap。© OpenStreetMap 貢獻者(ODbL)。</li>
       <li>季報基準線為手工整理，來源見該區塊下方;個人看盤用，非投資建議。</li>
     </ul>
     <p class="hint" id="baseLog" style="margin:8px 0 0"></p>
@@ -235,7 +235,7 @@ function renderMap(){
   else{G.wards.forEach(function(w,gi){if(w.d!==S.d)return;var v=vw[gi],on=S.w>0&&w.w.indexOf(S.w)>=0;s+="<text x='"+w.c[0]+"' y='"+w.c[1]+"' style='font-size:"+fs(10.5)+"px;stroke-width:"+fs(2.5)+"px"+(on?";fill:var(--accent);font-weight:700":"")+"'>"+esc(w.n)+(isFinite(v)?"<tspan x='"+w.c[0]+"' dy='"+fs(12)+"' style='font-weight:700'>"+f0(v)+"</tspan>":"")+"</text>";});}
   s+="</svg><div class='legend'>";
   if(bins.length){var lab=["低"].concat(bins.map(function(b){return f0(b);}));for(i=0;i<FILL.length;i++)s+="<span><i style='background:var(--chart);opacity:"+FILL[i]+"'></i>"+(i===0?"< "+f0(bins[0]):i===FILL.length-1?"> "+f0(bins[bins.length-1]):f0(bins[i-1])+"~"+f0(bins[i]))+"</span>";}
-  s+="<span><i style='background:var(--line)'></i>不足 5 筆</span><span><i style='background:var(--water)'></i>湖、河</span>"+(showRoad?"<span><i style='background:var(--road);height:3px;vertical-align:3px;width:16px'></i>主要道路</span>":"")+"<span class='osm'>界線 GADM・道路水域 © OpenStreetMap</span></div>";
+  s+="<span><i style='background:var(--line)'></i>不足 5 筆</span><span><i style='background:var(--water)'></i>湖、河</span>"+(showRoad?"<span><i style='background:var(--road);height:3px;vertical-align:3px;width:16px'></i>主要道路</span>":"")+"<span class='osm'>界線、道路、水域 © OpenStreetMap</span></div>";
   $("mapBox").innerHTML=s;
   $("mapH").textContent=(zoom?D.d[S.d][1]+"郡各坊":"行情地圖")+"(開價單價中位數，百萬越盾/㎡)";
   $("lyBack").disabled=!zoom;$("lyRoad").setAttribute("aria-pressed",showRoad);

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""河內行情板地圖：GADM 4.1（舊制郡、坊界）＋OSM（湖、河、主要道路）→ geo.js。
+"""河內行情板地圖：OSM 歷史界線 2025-06-01（舊制郡、坊，osm_wards.json.gz）＋OSM（湖、河、主要道路）→ geo.js。
 用法：python3 build_geo_hanoi.py <raw 資料夾> <data.js> <輸出 geo.js>
 座標：x=(經度−LON0)×cos(21.03°)×K＋PAD；y=(LAT1−緯度)×K＋PAD（K 使寬度約 800）。
 """
@@ -11,16 +11,27 @@ raw, datajs, outfn = sys.argv[1:4]
 B = json.loads(open(datajs, encoding="utf-8").read()[len("window.BUILTIN="):-1])
 D12 = B["dict"]["d"]; WL = B["dict"]["w"]
 ns = lambda s: unicodedata.normalize("NFC", s).replace(" ", "").lower().replace("oà", "òa").replace("uỵ", "ụy").replace("uý", "úy")
-ALIAS = {"chươngdương": "chươngdươngđộ", "phươngliên-trungtự": "phươngliên", "vănmiếu-quốctửgiám": "vănmiếu"}
+ALIAS = {}
 
-l2 = json.load(gzip.open(raw + "/hanoi_l2.json.gz", "rt", encoding="utf-8"))
-l3 = json.load(gzip.open(raw + "/hanoi_l3.json.gz", "rt", encoding="utf-8"))
+# 郡、坊界：OSM 歷史資料(2025-06-01，7 月行政區重劃前)；relation 的 outer way 組成多邊形
+STRIP = lambda n: re.sub(r"^(Quận|Huyện|Thị xã|Phường|Xã|Thị trấn)\s+", "", n).replace("–", "-")
+def relpoly(e):
+    outer = [LineString([(p["lon"], p["lat"]) for p in m["geometry"]]) for m in e["members"] if m.get("role") != "inner" and len(m["geometry"]) >= 2]
+    ps = list(polygonize(unary_union(outer))) if outer else []
+    return unary_union(ps).buffer(0) if ps else None
+wj0 = json.load(gzip.open(raw + "/osm_wards.json.gz", "rt", encoding="utf-8"))
 dn = {ns(d[0]): i for i, d in enumerate(D12)}
-dg = {}
-for f in l2["features"]:
-    k = dn.get(ns(f["properties"]["NAME_2"]))
-    if k is not None:
-        dg[k] = shape(f["geometry"]).buffer(0)
+dg, wraw = {}, []
+for e in wj0["elements"]:
+    t = e.get("tags", {}); g = relpoly(e)
+    if g is None or g.is_empty:
+        continue
+    nm = STRIP(t.get("name", ""))
+    if t.get("admin_level") == "6":
+        if ns(nm) in dn:
+            dg[dn[ns(nm)]] = g
+    else:
+        wraw.append((nm, g))
 assert len(dg) == 12, sorted(dg)
 city = unary_union(list(dg.values()))
 minx, miny, maxx, maxy = city.bounds
@@ -64,7 +75,7 @@ def bb(g):
     return [a[0], a[1], b[0], b[1]]
 
 
-TOL = 0.00006
+TOL = 0.00004
 towns = []
 for i in range(12):
     g = dg[i].simplify(TOL, preserve_topology=True)
@@ -77,18 +88,16 @@ for wi, w in enumerate(WL):
     if w:
         k = ns(w[1]); wkey[(w[0], ALIAS.get(k, k))] = wkey.get((w[0], ALIAS.get(k, k)), []) + [wi]
 wards, miss, used = [], [], set()
-for f in l3["features"]:
-    d = dn.get(ns(f["properties"]["NAME_2"]))
+for nm0, g0 in wraw:
+    rp = g0.representative_point()
+    d = next((i for i in range(12) if dg[i].contains(rp)), None)
     if d is None:
         continue
-    nm = ns(f["properties"]["NAME_3"])
+    nm = ns(nm0)
     ids = wkey.get((d, nm), [])
     used.add((d, nm))
-    g0 = shape(f["geometry"]).buffer(0)
-    g = g0.simplify(0.00005, preserve_topology=True)
-    # 還原有空白的坊名：優先用資料字典的寫法
-    label = WL[ids[0]][1] if ids else re.sub(r"(?<=[a-zà-ỹ])(?=[A-ZÀ-ỸĐ])", " ", f["properties"]["NAME_3"])
-    wards.append({"d": d, "n": label, "w": ids, "p": path(g), "c": cen(g0), "b": bb(g0)})
+    g = g0.simplify(0.00004, preserve_topology=True)
+    wards.append({"d": d, "n": WL[ids[0]][1] if ids else nm0, "w": ids, "p": path(g), "c": cen(g0), "b": bb(g0)})
 for k, ids in wkey.items():
     if k not in used:
         miss.append([D12[k[0]][0], [WL[i][1] for i in ids]])
@@ -181,7 +190,7 @@ rl = sorted(rnames.values(), key=lambda x: -x[4])[:40]
 geo = {"w": W, "h": H, "proj": {"lon0": minx, "lat1": maxy, "cos": COS, "k": K, "pad": PAD},
        "towns": towns, "wards": wards, "water": path(water), "wlab": wl,
        "roads": ["".join(r) for r in roads], "rlab": [r[:4] for r in rl],
-       "src": {"gadm": "GADM 4.1", "osm": rj.get("osm3s", {}).get("timestamp_osm_base", "")[:10]}}
+       "src": {"bound": "OSM 2025-06-01", "osm": rj.get("osm3s", {}).get("timestamp_osm_base", "")[:10]}}
 txt = "window.GEO=" + json.dumps(geo, ensure_ascii=False, separators=(",", ":")) + ";"
 open(outfn, "w", encoding="utf-8").write(txt)
 print("geo.js", round(len(txt.encode()) / 1024), "KB  canvas", W, H, "towns", len(towns), "wards", len(wards),
