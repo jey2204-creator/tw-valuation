@@ -9,6 +9,11 @@ HOSTS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.syste
 Q = '[out:json][timeout:180];way["highway"~"^(motorway|trunk|primary|secondary|tertiary)$"](22.46,120.17,23.48,121.05);out tags geom;'
 
 
+# 補取樣等用途可用環境變數換查詢：OVERPASS_Q（完整 Overpass QL）、OVERPASS_MIN（至少要有幾個 element 才算成功）
+Q = os.environ.get("OVERPASS_Q") or Q
+MIN = int(os.environ.get("OVERPASS_MIN") or 1000)
+
+
 def main():
     out_dir = sys.argv[1] if len(sys.argv) > 1 else "out"
     os.makedirs(out_dir, exist_ok=True)
@@ -21,7 +26,7 @@ def main():
                 with urllib.request.urlopen(req, timeout=240) as r:
                     t = r.read().decode("utf-8")
                 j = json.loads(t)
-                if len(j.get("elements", [])) > 1000:
+                if len(j.get("elements", [])) >= MIN:
                     data, used = j, h
                     break
                 log.append([h, "too few", len(j.get("elements", []))])
