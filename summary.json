@@ -1,0 +1,16 @@
+{
+ "points": 31903,
+ "rows": 30936,
+ "sections": 497,
+ "otherCounty": 966,
+ "noSection": 1,
+ "failed": 0,
+ "failSample": [],
+ "samples": [
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>E</ctyCode>\n    <ctyName>高雄市</ctyName>\n    <townCode>E30</townCode>\n    <townName>旗山區</townName>\n    <officeCode>EH</officeCode>\n    <officeName>旗山</officeName>\n    <sectCode>3425</sectCode>\n    <sectName>頭林段</sectName>\n    <villageCode>64000300016</villageCode>\n    <villageName>三協里</villageName>\n</townVillageItem>\n",
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>E</ctyCode>\n    <ctyName>高雄市</ctyName>\n    <townCode>E30</townCode>\n    <townName>旗山區</townName>\n    <officeCode>EH</officeCode>\n    <officeName>旗山</officeName>\n    <sectCode>3425</sectCode>\n    <sectName>頭林段</sectName>\n    <villageCode>64000300016</villageCode>\n    <villageName>三協里</villageName>\n</townVillageItem>\n",
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>E</ctyCode>\n    <ctyName>高雄市</ctyName>\n    <townCode>E30</townCode>\n    <townName>旗山區</townName>\n    <officeCode>EH</officeCode>\n    <officeName>頭痞山�段</officeName>\n    <sectCode>3425</sectCode>\n    <sectName>頭林段</sectName>\n    <villageCode>64000300016</villageCode>\n    <villageName>三協里</villageName>\n</townVillageItem>\n"
+ ],
+ "seconds": 2185,
+ "ok": true
+}
