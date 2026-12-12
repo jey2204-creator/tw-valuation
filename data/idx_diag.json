@@ -1,12 +1,12 @@
 {
- "at": "2026-12-12 11:11:34",
+ "at": "2026-12-12 11:17:30",
  "req": [
   {
    "tag": "twse-ohlc",
    "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json",
    "status": 200,
    "len": 750,
-   "sec": 2.1,
+   "sec": 0.8,
    "rows": 9
   },
   {
@@ -14,7 +14,7 @@
    "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json",
    "status": 200,
    "len": 1288,
-   "sec": 4.4,
+   "sec": 4.0,
    "fields": [
     "日期",
     "成交股數",
@@ -38,7 +38,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 1198,
-   "sec": 2.6,
+   "sec": 0.7,
    "fields": [
     "日期",
     "成交張數",
@@ -62,7 +62,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 739,
-   "sec": 6.2,
+   "sec": 2.5,
    "fields": [
     "日期",
     "開市",
@@ -86,7 +86,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=2y&interval=1d",
    "status": 200,
    "len": 49871,
-   "sec": 0.1,
+   "sec": 0.2,
    "rows": 501,
    "last_ts": [
     "2026-12-09 09:30:00+00:00",
@@ -146,7 +146,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=10y&interval=1mo",
    "status": 200,
    "len": 12954,
-   "sec": 1.6,
+   "sec": 1.5,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
@@ -226,7 +226,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=10y&interval=1mo",
    "status": 200,
    "len": 12641,
-   "sec": 1.6,
+   "sec": 1.5,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
@@ -266,7 +266,7 @@
    "url": "api.stock.naver.com/chart/domestic/index/KOSPI/day?startDateTime=202411120000&endDateTime=202612122359",
    "status": 200,
    "len": 84172,
-   "sec": 1.6,
+   "sec": 1.4,
    "keys": [
     "accumulatedTradingVolume",
     "closePrice",
@@ -292,7 +292,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10y&interval=1mo",
    "status": 200,
    "len": 13752,
-   "sec": 0.1,
+   "sec": 0.2,
    "rows": 121,
    "last_ts": [
     "2026-11-01 00:00:00+00:00",
