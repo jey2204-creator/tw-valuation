@@ -120,7 +120,7 @@ OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.sy
 BBOX = "20.90,105.68,21.16,105.98"
 QS = {
     "roads": '[out:json][timeout:180];way["highway"~"^(motorway|trunk|primary|secondary)$"](%s);out tags geom;' % BBOX,
-    "water": '[out:json][timeout:180];(way["natural"="water"](%s);relation["natural"="water"](%s);way["waterway"="riverbank"](%s);relation["waterway"="riverbank"](%s););out tags geom;' % (BBOX, BBOX, BBOX, BBOX),
+    "water": '[out:json][timeout:180];(way["natural"="water"](%s);relation["natural"="water"](%s);way["waterway"="riverbank"](%s);relation["waterway"="riverbank"](%s););out geom;' % (BBOX, BBOX, BBOX, BBOX),  # relation 要 out geom 才有成員座標
 }
 QMIN = {"roads": 300, "water": 50}
 
