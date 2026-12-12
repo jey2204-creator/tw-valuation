@@ -6,6 +6,9 @@
 1. 經濟部商工行政資料開放平臺「公司登記關鍵字查詢」：每個公司名 → 統編、資本額、代表人、設立日、地址、現況
 2. 同平臺「公司董監事」：每家公司的法人董事（只留有「所代表法人」的），再往上一層查這些法人的統編與法人董事
 3. 證交所、櫃買中心的上市、上櫃公司基本資料（統編、產業別），不含興櫃
+4. 市值（2026-12-12 加）：公司基本資料的已發行普通股數 × 收盤價（上市 STOCK_DAY_ALL、上櫃 tpex_mainboard_daily_close_quotes）。
+   listed 每筆第 6、7 格＝股數、收盤；listed["pxDate"]＝收盤資料日（西元 yyyymmdd）。抓不到只會讓市值空白，不影響 ok。
+   股數算法與 repo 根目錄 fetch_summary.py 的 shares_of 相同。
 """
 import csv, io, json, os, re, sys, time, urllib.parse, urllib.request
 
@@ -124,6 +127,69 @@ def names_from(texts):
     return sorted(out)
 
 
+def _num(v):
+    if v is None:
+        return None
+    t = str(v).replace(",", "").replace("+", "").strip()
+    try:
+        return float(t) if t not in ("", "-", "--", "---", "N/A") else None
+    except ValueError:
+        return None
+
+
+def _pick(row, *names):
+    for n in names:
+        if n in row:
+            return row[n]
+    for n in names:
+        for k in row:
+            if n in k:
+                return row[k]
+    return None
+
+
+def shares_of(r):
+    """已發行普通股數；找不到就用 實收資本額 ÷ 每股面額 − 特別股（同 fetch_summary.py）"""
+    v = _num(_pick(r, "已發行普通股數或TDR原股發行股數", "已發行普通股數", "IssueShares", "NumberOfSharesIssued"))
+    if v is None:
+        for k in r:
+            if ("股數" in k or "shares" in k.lower()) and not any(w in k for w in ("私募", "特別", "Private", "Preferred")):
+                v = _num(r[k])
+                if v:
+                    break
+    if v:
+        return int(v)
+    cap = _num(_pick(r, "實收資本額", "Paidin.Capital.NTDollars", "PaidInCapital"))
+    par = _pick(r, "普通股每股面額", "ParValueOfCommonStock", "ParValue")
+    pv = _num("".join(ch for ch in str(par or "") if ch.isdigit() or ch == ".")) or 10
+    pref = _num(_pick(r, "特別股", "PreferredStock.shares")) or 0
+    if not cap:
+        return None
+    return int(cap / pv - pref) if pref < cap / pv else int(cap / pv)
+
+
+def closes():
+    """{代號: 收盤}、收盤資料日（西元 yyyymmdd，取最多的那天）、錯誤"""
+    px, days, err = {}, {}, []
+    for mk, url, ks in [("L", "https://openapi.twse.com.tw/v1/exchangeReport/STOCK_DAY_ALL", ("ClosingPrice", "收盤價")),
+                        ("O", "https://www.tpex.org.tw/openapi/v1/tpex_mainboard_daily_close_quotes", ("Close", "收盤"))]:
+        t = get(url)
+        try:
+            for r in json.loads(t.lstrip("\ufeff")):
+                c = str(_pick(r, "Code", "SecuritiesCompanyCode", "公司代號") or "").strip()
+                v = _num(_pick(r, *ks))
+                if c and v:
+                    px[c] = v
+                    d = "".join(ch for ch in str(_pick(r, "Date", "日期", "資料日期") or "") if ch.isdigit())
+                    if len(d) == 7:
+                        d = str(int(d[:3]) + 1911) + d[3:]
+                    if len(d) == 8:
+                        days[d] = days.get(d, 0) + 1
+        except Exception as e:  # noqa: BLE001
+            err.append([mk, str(e)[:100], t[:120]])
+    return px, (max(days, key=days.get) if days else ""), err
+
+
 def main():
     out_dir = sys.argv[1] if len(sys.argv) > 1 else "out"
     os.makedirs(out_dir, exist_ok=True)
@@ -185,12 +251,19 @@ def main():
             for c in json.loads(t):
                 pick = lambda *ks: next((str(c[k]).strip() for k in ks if k in c and c[k] is not None), "")
                 listed[mk].append([pick("公司代號", "SecuritiesCompanyCode"), pick("公司簡稱", "CompanyAbbreviation"), pick("營利事業統一編號", "UnifiedBusinessNo."),
-                                   pick("產業別", "SecuritiesIndustryCode"), pick("公司名稱", "CompanyName")])
+                                   pick("產業別", "SecuritiesIndustryCode"), pick("公司名稱", "CompanyName"), shares_of(c)])
                 if mk == "L" and not listed["asof"]:
                     listed["asof"] = pick("出表日期", "Date")
         except Exception as e:  # noqa: BLE001
             lerr.append([mk, str(e)[:100], t[:120]])
-    summary = {"codes": codes, "buildcase": {k: v.count("\n") for k, v in bc.items()}, "names": len(names), "found": len(res), "how": how, "ids": len(ids), "withJuristic": len(dirs), "dirErr": dir_err, "juristicNames": len(jnames),
+    px, pxdate, pxerr = closes()
+    nmc = 0
+    for mk in ("L", "O"):
+        for r in listed[mk]:
+            r.append(px.get(r[0]))
+            nmc += 1 if (r[5] and r[6]) else 0
+    listed["pxDate"] = pxdate
+    summary = {"codes": codes, "mcap": {"withMcap": nmc, "closes": len(px), "pxDate": pxdate, "err": pxerr}, "buildcase": {k: v.count("\n") for k, v in bc.items()}, "names": len(names), "found": len(res), "how": how, "ids": len(ids), "withJuristic": len(dirs), "dirErr": dir_err, "juristicNames": len(jnames),
                "hopFound": sum(1 for v in hop.values() if v), "hop2": len(hop2), "listedL": len(listed["L"]), "listedO": len(listed["O"]), "asof": listed["asof"],
                "listedErr": lerr, "gcis": stat}
     summary["ok"] = len(res) >= len(names) * 0.7 and len(listed["L"]) >= 800 and len(listed["O"]) >= 600 and how.get("err", 0) == 0
