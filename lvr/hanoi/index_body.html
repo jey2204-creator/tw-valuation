@@ -1,0 +1,343 @@
+<body>
+<div class="wrap">
+<div id="betaBanner" style="background:#b45309;color:#fff;padding:6px 10px;border-radius:6px;margin:0 0 8px;font-size:13px">🧪 Beta 測試版(河內版 Beta:新功能先在這裡試用，確認沒問題才會更新到正式版)</div>
+  <header>
+    <div>
+      <h1>河內開價行情板</h1>
+      <p class="sub" id="dataInfo">資料載入中</p>
+    </div>
+    <nav class="cityswitch" aria-label="切換行情板"><a href="https://jey2204-creator.github.io/lvr-board/" data-beta="https://jey2204-creator.github.io/lvr-board/beta/" title="切換到嘉義・雲林行情板">嘉義・雲林</a><a href="https://jey2204-creator.github.io/lvr-board/khh/" data-beta="https://jey2204-creator.github.io/lvr-board/khh/beta/" title="切換到高雄行情板">高雄</a><span aria-current="page">河內</span></nav>
+    <script>addEventListener("DOMContentLoaded",function(){if(document.getElementById("betaBanner"))document.querySelectorAll(".cityswitch a[data-beta]").forEach(function(a){a.href=a.dataset.beta;});});</script>
+  </header>
+  <nav class="qnav" aria-label="快速跳到"><button type="button" data-to="sFilter">篩選</button><button type="button" data-to="tiles">行情</button><button type="button" data-to="mapPanel">地圖</button><button type="button" data-to="basePanel">基準</button><button type="button" data-to="sGrp">比價</button><button type="button" data-to="detail">明細</button></nav>
+
+  <div class="banner" id="askBanner">⚠️ 這裡是<b>刊登開價</b>，不是成交價。越南沒有公開的逐筆成交資料;開價通常高於實際成交，而且同一物件可能被多位仲介刊登。請搭配下方「季報基準線」一起看。</div>
+
+  <section class="panel qt" id="sFilter" aria-label="篩選條件">
+    <div class="typebar" id="typeBar" role="group" aria-label="產品類型"></div>
+    <button type="button" class="fsum" id="fSum" aria-expanded="false" aria-controls="fBox"><span id="fSumT">篩選條件</span><b>修改 ▾</b></button>
+    <div class="filters" id="fBox">
+      <label>郡<select id="fDist"></select></label>
+      <label>坊<select id="fWard"></select></label>
+      <label>期間(首次刊登)<select id="fPeriod"><option value="0">全部</option><option value="180">近 6 個月</option><option value="90">近 3 個月</option><option value="30">近 1 個月</option></select></label>
+      <label>總價(tỷ，1 tỷ=10 億越盾)<span class="pair"><input type="number" id="fPmin" min="0" step="0.5" placeholder="最低"><span>~</span><input type="number" id="fPmax" min="0" step="0.5" placeholder="最高"></span></label>
+      <label>面積(㎡)<span class="pair"><input type="number" id="fAmin" min="0" placeholder="最小"><span>~</span><input type="number" id="fAmax" min="0" placeholder="最大"></span></label>
+      <label>臥室數<select id="fBed"><option value="">不限</option><option value="1">1 房</option><option value="2">2 房</option><option value="3">3 房</option><option value="4">4 房以上</option></select></label>
+      <label>關鍵字(街道或建案，可不打聲調)<input type="text" id="fKw" autocomplete="off" placeholder="例如 Hang Bac、Vinhomes"></label>
+      <label>匯率(1 台幣=?越盾)<input type="number" id="fFx" min="100" step="1"></label>
+      <label style="align-self:end"><button type="button" id="fReset" style="width:100%">清除篩選</button></label>
+    </div>
+  </section>
+
+  <section class="tiles qt" id="tiles" aria-label="摘要"></section>
+
+  <div class="two">
+    <section class="panel"><h2>每月開價單價中位數(百萬越盾/㎡，依首次刊登月)</h2><div id="chMed"></div></section>
+    <section class="panel"><h2>每月新刊登筆數(已去除重複)</h2><div id="chCnt"></div></section>
+  </div>
+
+  <section class="panel">
+    <div class="headrow"><h2>各郡比較</h2><span class="spec">點一列可篩選該郡</span></div>
+    <div class="scroll"><table id="distTbl"></table></div>
+  </section>
+
+  <section class="panel qt" id="mapPanel" aria-label="行情地圖">
+    <div class="headrow"><h2 id="mapH">行情地圖(開價單價中位數)</h2>
+      <div class="seg" id="mapSeg"><button type="button" data-lv="d" aria-pressed="true">郡</button><button type="button" data-lv="w" aria-pressed="false">坊</button></div></div>
+    <p class="hint clamp" id="mapHint" title="點一下看完整說明">顏色越深單價越高。點一個郡會放大並改看各坊;再點坊可篩選。範圍是 2025 年行政區重劃前的舊 12 郡(刊登資料仍沿用舊郡、坊名)。灰色表示刊登不到 5 筆。</p>
+    <div class="pjbar"><div class="pjm" style="grid-template-columns:auto repeat(2,minmax(0,1fr));max-width:320px"><span class="pjl0">圖層</span><button type="button" id="lyRoad" aria-pressed="true">道路</button><button type="button" id="lyBack">回全市</button></div></div>
+    <div id="mapBox"></div>
+  </section>
+
+  <section class="panel qt" id="basePanel" aria-label="季報基準線">
+    <div class="headrow"><h2>季報基準線(公寓，百萬越盾/㎡)</h2><span class="spec" id="baseInfo"></span></div>
+    <p class="hint clamp" title="點一下看完整說明">把這個板的公寓開價中位數(舊 12 郡，不受上方篩選影響)和顧問公司季報放在一起。開價高出二手均價的幅度，可以當成「開價灌水＋產品組合偏新」的粗估。各家定義不同，只看量級與趨勢。</p>
+    <div class="tiles small" id="baseTiles" style="margin-bottom:10px"></div>
+    <div id="chBase"></div>
+    <div class="scroll" style="margin-top:10px"><table id="baseTbl"></table></div>
+    <h3 class="sub2">其他參考數字</h3>
+    <div class="scroll"><table id="spotTbl"></table></div>
+  </section>
+
+  <section class="panel qt" id="sGrp" aria-label="比價">
+    <div class="headrow"><h2>同建案、同街道比價</h2>
+      <div class="seg" id="grpSeg"><button type="button" data-g="p" aria-pressed="true">建案</button><button type="button" data-g="s" aria-pressed="false">街道</button></div></div>
+    <p class="hint clamp" title="點一下看完整說明">依目前篩選條件，把同一建案(或同一郡的同一條街)的刊登放在一起比。至少 5 筆才列出。點一列可在下方明細只看那一組。</p>
+    <div class="scroll"><table id="hgrp" class="cards nohead"></table></div>
+    <div class="foot"><span id="grpInfo"></span><button type="button" id="grpMore">顯示更多</button></div>
+  </section>
+
+  <section class="panel qt" id="detail" aria-label="刊登明細">
+    <div class="headrow"><h2>刊登明細<span id="pick"></span></h2><button type="button" id="csvBtn">下載 CSV</button></div>
+    <div class="rsort"><span>排序</span><select id="rSort"><option value="0">首次刊登日</option><option value="6">總價</option><option value="u">單價</option><option value="7">面積</option><option value="11">重複刊登</option></select><button type="button" id="rDir">新→舊</button></div>
+    <div class="scroll"><table id="hrows" class="cards nohead"></table></div>
+    <div class="foot"><span id="rowsInfo"></span><button type="button" id="rowsMore">顯示更多</button></div>
+  </section>
+
+  <section class="panel">
+    <h2>說明與資料來源</h2>
+    <ul class="notes">
+      <li><b>開價不是成交價。</b>資料是 2025 年 6 月到 2026 年 3 月的網路售屋刊登(開放資料集 tinixai/vietnam-real-estates，CC BY-NC 4.0，Hugging Face)，是某個時間點的快照，不會自動更新。</li>
+      <li>已把「類型、郡、坊、街道、建案、總價、面積」完全相同的刊登合併成一筆，「重複」欄是被刊登的次數;日期是第一次出現的日子。不同仲介用不同價格或面積刊登同一物件時無法合併。</li>
+      <li>沒有價格、總價低於 3 億越盾、或單價與面積明顯不合理的刊登不收。</li>
+      <li>「臨街透天」是從刊登標題有 mặt phố / mặt đường(臨街)且沒有 ngõ / ngách(巷弄)推定的，其餘透天歸「巷內透天」，會有誤判。</li>
+      <li>換算:1 坪=3.3058 ㎡;台幣金額用上方可改的匯率換算，僅供量級參考。</li>
+      <li>行政區界:GADM 4.1(舊制郡、坊)。2025 年 1 月併掉的坊在刊登資料沒有名字，地圖上是灰色。湖、河、道路 © OpenStreetMap 貢獻者(ODbL)。</li>
+      <li>季報基準線為手工整理，來源見該區塊下方;個人看盤用，非投資建議。</li>
+    </ul>
+    <p class="hint" id="baseLog" style="margin:8px 0 0"></p>
+  </section>
+</div>
+<script src="data.js"></script>
+<script src="data2.js"></script>
+<script src="geo.js"></script>
+<script src="base.js"></script>
+<script>
+"use strict";
+(function(){
+var B=window.BUILTIN,G=window.GEO,BASE=window.BASE;
+var $=function(id){return document.getElementById(id);};
+if(!B||!B.rows){$("dataInfo").textContent="資料檔沒有載入成功，請重新整理";return;}
+var R=B.rows,D=B.dict,N=R.length,PING=3.305785;
+var EP=Date.parse(B.epoch+"T00:00:00Z"),MAXDAY=0,i;
+for(i=0;i<N;i++)if(R[i][0]>MAXDAY)MAXDAY=R[i][0];
+function dayDate(d){return new Date(EP+d*864e5).toISOString().slice(0,10);}
+// 月份索引
+var MON=new Uint8Array(N),MLAB=[],mkey={};
+(function(){var cache={};for(var i=0;i<N;i++){var d=R[i][0],m=cache[d];if(m===undefined){var k=dayDate(d).slice(0,7);if(mkey[k]===undefined){mkey[k]=MLAB.length;MLAB.push(k);}m=cache[d]=mkey[k];}MON[i]=m;}})();
+function qOf(ym){return ym.slice(0,4)+"Q"+(Math.floor((+ym.slice(5,7)-1)/3)+1);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function fold(s){return String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").toLowerCase();}
+var SF=D.s.map(fold),PF=D.p.map(fold);
+function median(a){if(!a.length)return NaN;a.sort(function(x,y){return x-y;});var m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2;}
+function quant(a,q){if(!a.length)return NaN;var p=(a.length-1)*q,l=Math.floor(p);return a[l]+(a[Math.min(l+1,a.length-1)]-a[l])*(p-l);}
+function unit(r){return r[6]/(r[7]/10);}
+function f1(v){return isFinite(v)?(Math.round(v*10)/10).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1}):"-";}
+function f0(v){return isFinite(v)?Math.round(v).toLocaleString("en-US"):"-";}
+function ty(v){return isFinite(v)?(v>=100?f0(v/1):(Math.round(v*100)/100).toString()):"-";}
+var FX=780;try{var sv=+localStorage.getItem("hnFx");if(sv>=100&&sv<=5000)FX=sv;}catch(e){}
+function twdPing(u){return u*1e6*PING/FX/1e4;}            // 萬台幣/坪
+function twdWan(pm){return pm*1e6/FX/1e4;}                 // 萬台幣
+function dName(i){return D.d[i][1]+" "+D.d[i][0];}
+
+// ---------- 篩選狀態 ----------
+var S={t:0,d:-1,w:0,per:0,pmin:NaN,pmax:NaN,amin:NaN,amax:NaN,bed:0,kw:"",pick:null};
+var mapLv="d",showRoad=true,grpKind="p",grpN=30,rowsN=50,rSortK="0",rDesc=true;
+var TYPES=D.t.concat(["全部類型"]);
+function typeBar(){var h="";for(var i=0;i<TYPES.length;i++){var v=i<D.t.length?i:-1;h+="<button type='button' data-t='"+v+"' aria-pressed='"+(S.t===v)+"'>"+esc(TYPES[i])+(v>=0?"<span class='spec'> "+esc(D.tv[v])+"</span>":"")+"</button>";}$("typeBar").innerHTML=h;}
+function fillDist(){var h="<option value='-1'>全部(舊 12 郡)</option>";for(var i=0;i<D.d.length;i++)h+="<option value='"+i+"'>"+esc(dName(i))+"</option>";$("fDist").innerHTML=h;$("fDist").value=S.d;}
+function fillWard(){var h="<option value='0'>全部</option>";if(S.d>=0){var L=[];for(var i=1;i<D.w.length;i++)if(D.w[i][0]===S.d)L.push(i);L.sort(function(a,b){return D.w[a][1].localeCompare(D.w[b][1],"vi");});L.forEach(function(i){h+="<option value='"+i+"'>"+esc(D.w[i][1])+"</option>";});}$("fWard").innerHTML=h;$("fWard").value=S.w;$("fWard").disabled=S.d<0;}
+
+var kwS=null,kwP=null;
+function kwPrep(){var k=fold(S.kw.trim());if(!k){kwS=kwP=null;return;}kwS=new Set();kwP=new Set();for(var i=1;i<SF.length;i++)if(SF[i].indexOf(k)>=0)kwS.add(i);for(i=1;i<PF.length;i++)if(PF[i].indexOf(k)>=0)kwP.add(i);}
+// geo=false 時不套郡、坊(地圖與各郡比較用);per=false 時不套期間
+function pass(r,geo,per){
+  if(S.t>=0&&r[5]!==S.t)return false;
+  if(geo){if(S.d>=0&&r[1]!==S.d)return false;if(S.w>0&&r[2]!==S.w)return false;}
+  if(per&&S.per>0&&r[0]<MAXDAY-S.per)return false;
+  if(S.pmin===S.pmin&&r[6]<S.pmin*1000)return false;
+  if(S.pmax===S.pmax&&r[6]>S.pmax*1000)return false;
+  if(S.amin===S.amin&&r[7]<S.amin*10)return false;
+  if(S.amax===S.amax&&r[7]>S.amax*10)return false;
+  if(S.bed){if(S.bed<4?r[10]!==S.bed:r[10]<4)return false;}
+  if(kwS&&!(kwS.has(r[3])||kwP.has(r[4])))return false;
+  return true;
+}
+function pickPass(r){var p=S.pick;if(!p)return true;return p.k==="p"?r[4]===p.id:(r[3]===p.id&&r[1]===p.d);}
+
+// ---------- 圖表 ----------
+function niceMax(v){if(!(v>0))return 1;var e=Math.pow(10,Math.floor(Math.log10(v))),m=v/e;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*e;}
+function lineChart(el,labels,series,opt){
+  opt=opt||{};var W=640,H=opt.h||230,L=44,Rr=12,T=12,Bm=26,all=[];
+  series.forEach(function(s){s.v.forEach(function(v){if(isFinite(v))all.push(v);});});
+  if(!all.length){el.innerHTML="<div class='empty'>沒有資料</div>";return;}
+  var lo=Math.min.apply(null,all),hi=Math.max.apply(null,all),pad=(hi-lo)*0.15||hi*0.1;lo=Math.max(0,lo-pad);hi=hi+pad;
+  var st=niceMax((hi-lo)/4);lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;
+  var n=labels.length,X=function(i){return L+(n>1?i*(W-L-Rr)/(n-1):(W-L-Rr)/2);},Y=function(v){return T+(hi-v)*(H-T-Bm)/(hi-lo);};
+  var s="<svg viewBox='0 0 "+W+" "+H+"' role='img' aria-label='"+esc(opt.aria||"趨勢圖")+"'>";
+  for(var g=lo;g<=hi+1e-9;g+=st){s+="<line x1='"+L+"' x2='"+(W-Rr)+"' y1='"+Y(g)+"' y2='"+Y(g)+"' stroke='var(--line)'/><text x='"+(L-6)+"' y='"+(Y(g)+4)+"' text-anchor='end'>"+(st<1?g.toFixed(1):Math.round(g))+"</text>";}
+  var every=Math.ceil(n/8);labels.forEach(function(l,i){if(i%every===0||i===n-1)s+="<text x='"+X(i)+"' y='"+(H-8)+"' text-anchor='middle'>"+esc(l)+"</text>";});
+  series.forEach(function(se){var d="",pen=false;se.v.forEach(function(v,i){if(isFinite(v)){d+=(pen?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1);pen=true;}else if(!se.join)pen=false;});
+    s+="<path d='"+d+"' fill='none' stroke='"+se.c+"' stroke-width='"+(se.w||2)+"'"+(se.dash?" stroke-dasharray='"+se.dash+"'":"")+" stroke-linejoin='round'/>";
+    se.v.forEach(function(v,i){if(isFinite(v))s+="<circle cx='"+X(i).toFixed(1)+"' cy='"+Y(v).toFixed(1)+"' r='3' fill='"+se.c+"'><title>"+esc(labels[i]+" "+se.n+" "+f1(v))+"</title></circle>";});});
+  s+="</svg>";
+  if(series.length>1||opt.legend){s+="<div class='legend' style='flex-wrap:wrap;margin-top:6px'>";series.forEach(function(se){s+="<span><i style='background:"+se.c+"'></i>"+esc(se.n)+"</span>";});s+="</div>";}
+  el.innerHTML=s;
+}
+function barChart(el,labels,vals,aria){
+  var W=640,H=230,L=44,Rr=12,T=12,Bm=26,hi=niceMax(Math.max.apply(null,vals.concat([1]))),n=labels.length,bw=(W-L-Rr)/n;
+  var s="<svg viewBox='0 0 "+W+" "+H+"' role='img' aria-label='"+esc(aria)+"'>";
+  for(var k=0;k<=4;k++){var g=hi*k/4,y=T+(hi-g)*(H-T-Bm)/hi;s+="<line x1='"+L+"' x2='"+(W-Rr)+"' y1='"+y+"' y2='"+y+"' stroke='var(--line)'/><text x='"+(L-6)+"' y='"+(y+4)+"' text-anchor='end'>"+f0(g)+"</text>";}
+  var every=Math.ceil(n/8);
+  vals.forEach(function(v,i){var h=v*(H-T-Bm)/hi;s+="<rect x='"+(L+i*bw+bw*0.15).toFixed(1)+"' y='"+(H-Bm-h).toFixed(1)+"' width='"+(bw*0.7).toFixed(1)+"' height='"+h.toFixed(1)+"' fill='var(--chart)' rx='2'><title>"+esc(labels[i]+" "+f0(v)+" 筆")+"</title></rect>";
+    if(i%every===0||i===n-1)s+="<text x='"+(L+i*bw+bw/2).toFixed(1)+"' y='"+(H-8)+"' text-anchor='middle'>"+esc(labels[i])+"</text>";});
+  el.innerHTML=s+"</svg>";
+}
+
+// ---------- 主畫面 ----------
+var CUR=[];
+function tile(k,v,small,n,cls){return "<div class='tile'><div class='k'>"+k+"</div><div class='v"+(cls?" "+cls:"")+"'>"+v+(small?"<small>"+small+"</small>":"")+"</div><div class='n'>"+(n||"&nbsp;")+"</div></div>";}
+function fSummary(){var a=[S.t>=0?D.t[S.t]:"全部類型",S.d>=0?D.d[S.d][1]:"舊 12 郡"];if(S.w>0)a.push(D.w[S.w][1]);if(S.per)a.push("近 "+(S.per===30?"1":S.per===90?"3":"6")+" 個月");if(S.pmin===S.pmin||S.pmax===S.pmax)a.push("總價 "+(S.pmin===S.pmin?S.pmin:"")+"~"+(S.pmax===S.pmax?S.pmax:"")+" tỷ");if(S.amin===S.amin||S.amax===S.amax)a.push((S.amin===S.amin?S.amin:"")+"~"+(S.amax===S.amax?S.amax:"")+" ㎡");if(S.bed)a.push(S.bed<4?S.bed+" 房":"4 房以上");if(S.kw.trim())a.push("「"+S.kw.trim()+"」");$("fSumT").textContent=a.join("・");}
+function render(){
+  kwPrep();fSummary();
+  var us=[],ps=[],as=[],mU=MLAB.map(function(){return[];}),mC=MLAB.map(function(){return 0;}),recent=[],prev=[],i,r;
+  CUR=[];
+  for(i=0;i<N;i++){r=R[i];if(!pass(r,true,false))continue;
+    var u=unit(r);
+    if(r[0]>=MAXDAY-90)recent.push(u);else if(r[0]>=MAXDAY-180)prev.push(u);
+    if(S.per>0&&r[0]<MAXDAY-S.per)continue;
+    CUR.push(i);us.push(u);ps.push(r[6]);as.push(r[7]/10);mU[MON[i]].push(u);mC[MON[i]]++;}
+  var mu=median(us),mp=median(ps),ma=median(as),mr=median(recent),mv=median(prev),chg=(recent.length>=20&&prev.length>=20)?(mr/mv-1)*100:NaN;
+  var h=tile("刊登筆數(去重後)",f0(CUR.length),"筆","資料期間 "+B.from.slice(0,7)+" ~ "+B.to.slice(0,7));
+  h+=tile("開價單價中位數",f1(mu),"百萬越盾/㎡","約 "+f1(twdPing(mu))+" 萬台幣/坪");
+  h+=tile("開價總價中位數",isFinite(mp)?ty(mp/1000):"-","tỷ","約 "+f0(twdWan(mp))+" 萬台幣");
+  h+=tile("面積中位數",f1(ma),"㎡","約 "+f1(ma/PING)+" 坪");
+  h+=tile("近 3 個月對前 3 個月",isFinite(chg)?(chg>=0?"+":"")+f1(chg)+"%":"-","","單價中位數，依首次刊登日",isFinite(chg)?(chg>=0?"up":"down"):"");
+  $("tiles").innerHTML=h;
+  var med=mU.map(function(a){return a.length>=5?median(a):NaN;});
+  lineChart($("chMed"),MLAB.map(function(m){return m.slice(2);}),[{n:"單價中位數",v:med,c:"var(--chart)"}],{aria:"每月開價單價中位數"});
+  barChart($("chCnt"),MLAB.map(function(m){return m.slice(2);}),mC,"每月新刊登筆數");
+  renderDist();renderMap();renderGroups();renderRows();
+}
+function renderDist(){
+  var g=D.d.map(function(){return{u:[],p:[]};}),i,r;
+  for(i=0;i<N;i++){r=R[i];if(!pass(r,false,true))continue;g[r[1]].u.push(unit(r));g[r[1]].p.push(r[6]);}
+  var L=g.map(function(x,i){return{i:i,n:x.u.length,u:median(x.u),p:median(x.p)};}).sort(function(a,b){return (b.u||0)-(a.u||0);});
+  var mx=Math.max.apply(null,L.map(function(x){return x.u||0;}));
+  var h="<thead><tr><th>郡</th><th class='num'>筆數</th><th class='num'>單價中位數<span class='lg'>(百萬越盾/㎡)</span></th><th class='num'>萬台幣/坪</th><th class='num dk'>總價中位數(tỷ)</th><th class='dk'></th></tr></thead><tbody>";
+  L.forEach(function(x){h+="<tr class='click' data-d='"+x.i+"'"+(S.d===x.i?" style='background:var(--accent-soft)'":"")+"><td><b>"+esc(D.d[x.i][1])+"</b> <span class='spec'>"+esc(D.d[x.i][0])+"</span></td><td class='num'>"+f0(x.n)+"</td><td class='num strong'>"+(x.n>=5?f1(x.u):"-")+"</td><td class='num'>"+(x.n>=5?f1(twdPing(x.u)):"-")+"</td><td class='num dk'>"+(x.n>=5?ty(x.p/1000):"-")+"</td><td class='dk'><div class='bar'><i style='width:"+(x.n>=5?Math.round(x.u/mx*100):0)+"%'></i></div></td></tr>";});
+  $("distTbl").innerHTML=h+"</tbody>";
+}
+
+// ---------- 地圖 ----------
+var W2G={};G.wards.forEach(function(w,gi){w.w.forEach(function(wi){W2G[wi]=gi;});});
+function binsOf(vals){var a=vals.filter(isFinite).sort(function(x,y){return x-y;});if(a.length<2)return a.length?[a[0]]:[];var b=[];for(var k=1;k<5;k++)b.push(quant(a,k/5));return b;}
+function binIdx(b,v){var k=0;while(k<b.length&&v>b[k])k++;return k;}
+var FILL=[0.14,0.3,0.48,0.68,0.9];
+function renderMap(){
+  var zoom=S.d>=0,lv=zoom?"w":mapLv,i,r;
+  var gd=D.d.map(function(){return[];}),gw=G.wards.map(function(){return[];});
+  for(i=0;i<N;i++){r=R[i];if(!pass(r,false,true))continue;var u=unit(r);gd[r[1]].push(u);var gi=W2G[r[2]];if(gi!==undefined)gw[gi].push(u);}
+  var vd=gd.map(function(a){return a.length>=5?median(a):NaN;}),vw=gw.map(function(a){return a.length>=5?median(a):NaN;});
+  var vb=[0,0,G.w,G.h];
+  if(zoom){var b=G.towns[S.d].b,pw=b[2]-b[0],ph=b[3]-b[1],asp=G.w/G.h,m=Math.max(pw,ph*asp)*0.08;var w=Math.max(pw+2*m,(ph+2*m)*asp),hh=w/asp;vb=[(b[0]+b[2])/2-w/2,(b[1]+b[3])/2-hh/2,w,hh];}
+  var k=vb[2]/G.w,fs=function(px){return (px*k).toFixed(2);};
+  var shown=lv==="w"?vw.filter(function(v,gi){return !zoom||G.wards[gi].d===S.d;}):vd,bins=binsOf(shown);
+  var s="<svg viewBox='"+vb.map(function(v){return v.toFixed(1);}).join(" ")+"' role='img' aria-label='河內舊 12 郡開價行情地圖'><rect x='"+vb[0]+"' y='"+vb[1]+"' width='"+vb[2]+"' height='"+vb[3]+"' fill='var(--bg)'/>";
+  function poly(p,v,n,attr,title,dim){var f=isFinite(v)?"fill='var(--chart)' fill-opacity='"+FILL[binIdx(bins,v)]+"'":"fill='var(--line)' fill-opacity='.55'";return "<path d='"+p+"' "+f+" stroke='var(--panel)' stroke-width='"+fs(0.8)+"' "+attr+(dim?" opacity='.35'":"")+" tabindex='0'><title>"+esc(title+(isFinite(v)?" "+f1(v)+" 百萬越盾/㎡(約 "+f1(twdPing(v))+" 萬台幣/坪)，"+f0(n)+" 筆":" 刊登不足 5 筆"))+"</title></path>";}
+  if(lv==="d"){G.towns.forEach(function(t){s+=poly(t.p,vd[t.i],gd[t.i].length,"data-d='"+t.i+"'",dName(t.i));});}
+  else{G.wards.forEach(function(w,gi){s+=poly(w.p,vw[gi],gw[gi].length,"data-gw='"+gi+"'",D.d[w.d][1]+" "+w.n,zoom&&w.d!==S.d);});}
+  s+="<path d='"+G.water+"' fill='var(--water)' fill-rule='evenodd' pointer-events='none'/>";
+  if(showRoad){var rw=[1.8,1.1,0.6];G.roads.forEach(function(p,c){if(c===2&&!zoom)return;s+="<path d='"+p+"' fill='none' stroke='var(--road)' stroke-opacity='"+(c===0?.95:.7)+"' stroke-width='"+fs(rw[c])+"' stroke-linecap='round' pointer-events='none'/>";});}
+  G.towns.forEach(function(t){s+="<path d='"+t.p+"' fill='none' stroke='var(--ink)' stroke-opacity='"+(zoom&&t.i!==S.d?.25:.75)+"' stroke-width='"+fs(zoom&&t.i===S.d?1.8:1.1)+"' pointer-events='none'/>";});
+  G.wlab.forEach(function(l){if(l[0]<vb[0]||l[0]>vb[0]+vb[2]||l[1]<vb[1]||l[1]>vb[1]+vb[3])return;s+="<text class='wl' x='"+l[0]+"' y='"+l[1]+"' style='font-size:"+fs(10.5)+"px;stroke-width:"+fs(2.5)+"px'>"+esc(l[2])+"</text>";});
+  if(lv==="d"||!zoom){G.towns.forEach(function(t){var v=vd[t.i];s+="<text x='"+t.c[0]+"' y='"+t.c[1]+"' style='font-size:"+fs(12.5)+"px;font-weight:700;stroke-width:"+fs(2.5)+"px'>"+esc(D.d[t.i][1])+(lv==="d"&&isFinite(v)?"<tspan x='"+t.c[0]+"' dy='"+fs(14)+"' style='font-weight:400'>"+f0(v)+"</tspan>":"")+"</text>";});}
+  else{G.wards.forEach(function(w,gi){if(w.d!==S.d)return;var v=vw[gi],on=S.w>0&&w.w.indexOf(S.w)>=0;s+="<text x='"+w.c[0]+"' y='"+w.c[1]+"' style='font-size:"+fs(10.5)+"px;stroke-width:"+fs(2.5)+"px"+(on?";fill:var(--accent);font-weight:700":"")+"'>"+esc(w.n)+(isFinite(v)?"<tspan x='"+w.c[0]+"' dy='"+fs(12)+"' style='font-weight:700'>"+f0(v)+"</tspan>":"")+"</text>";});}
+  s+="</svg><div class='legend'>";
+  if(bins.length){var lab=["低"].concat(bins.map(function(b){return f0(b);}));for(i=0;i<FILL.length;i++)s+="<span><i style='background:var(--chart);opacity:"+FILL[i]+"'></i>"+(i===0?"< "+f0(bins[0]):i===FILL.length-1?"> "+f0(bins[bins.length-1]):f0(bins[i-1])+"~"+f0(bins[i]))+"</span>";}
+  s+="<span><i style='background:var(--line)'></i>不足 5 筆</span><span><i style='background:var(--water)'></i>湖、河</span>"+(showRoad?"<span><i style='background:var(--road);height:3px;vertical-align:3px;width:16px'></i>主要道路</span>":"")+"<span class='osm'>界線 GADM・道路水域 © OpenStreetMap</span></div>";
+  $("mapBox").innerHTML=s;
+  $("mapH").textContent=(zoom?D.d[S.d][1]+"郡各坊":"行情地圖")+"(開價單價中位數，百萬越盾/㎡)";
+  $("lyBack").disabled=!zoom;$("lyRoad").setAttribute("aria-pressed",showRoad);
+  [].forEach.call($("mapSeg").children,function(b){b.setAttribute("aria-pressed",b.dataset.lv===lv);b.disabled=zoom;});
+}
+
+// ---------- 比價 ----------
+var GRP=[];
+function renderGroups(){
+  var m=new Map(),i,r,key;
+  for(i=0;i<CUR.length;i++){r=R[CUR[i]];if(grpKind==="p"){if(!r[4])continue;key=r[4];}else{if(!r[3])continue;key=r[3]*16+r[1];}var g=m.get(key);if(!g){g={id:grpKind==="p"?r[4]:r[3],d:r[1],ds:{},u:[],p:[],a:[],last:0,n:0};m.set(key,g);}g.u.push(unit(r));g.p.push(r[6]);g.a.push(r[7]/10);g.n++;g.ds[r[1]]=(g.ds[r[1]]||0)+1;if(r[0]>g.last)g.last=r[0];}
+  GRP=[];m.forEach(function(g){if(g.n<5)return;g.u.sort(function(a,b){return a-b;});g.mu=quant(g.u,.5);g.q1=quant(g.u,.25);g.q3=quant(g.u,.75);g.mp=median(g.p);g.ma=median(g.a);if(grpKind==="p"){var best=-1,bn=0;for(var k in g.ds)if(g.ds[k]>bn){bn=g.ds[k];best=+k;}g.d=best;}GRP.push(g);});
+  GRP.sort(function(a,b){return b.n-a.n;});
+  var h="<thead><tr><th>"+(grpKind==="p"?"建案":"街道")+"</th><th>郡</th><th class='num'>筆數</th><th class='num'>單價中位數</th><th class='num'>中間 50% 範圍</th><th class='num'>萬台幣/坪</th><th class='num'>面積中位數(㎡)</th><th class='num'>總價中位數(tỷ)</th><th>最近刊登</th></tr></thead><tbody>";
+  if(!GRP.length)h+="<tr><td class='empty' colspan='9'>目前條件下沒有 5 筆以上的"+(grpKind==="p"?"建案":"街道")+(grpKind==="p"&&(S.t===1||S.t===2||S.t===5)?"(這個類型多半沒有建案名，改看「街道」)":"")+"</td></tr>";
+  GRP.slice(0,grpN).forEach(function(g,ix){var nm=grpKind==="p"?D.p[g.id]:D.s[g.id];h+="<tr class='click' data-g='"+ix+"'><td class='addr'><b>"+esc(nm)+"</b></td><td>"+esc(D.d[g.d][1])+"</td><td class='num'>"+f0(g.n)+"<span class='cu'> 筆</span></td><td class='num strong u-m2'>"+f1(g.mu)+"</td><td class='num u-rg'>"+f0(g.q1)+"~"+f0(g.q3)+"</td><td class='num u-tp'>"+f1(twdPing(g.mu))+"</td><td class='num u-a'>"+f0(g.ma)+"</td><td class='num u-ty'>"+ty(g.mp/1000)+"</td><td>"+dayDate(g.last).slice(0,7)+"</td></tr>";});
+  $("hgrp").innerHTML=h+"</tbody>";
+  $("grpInfo").textContent="共 "+f0(GRP.length)+" 個"+(grpKind==="p"?"建案":"街道")+"，顯示前 "+Math.min(grpN,GRP.length)+" 個(依筆數)";
+  $("grpMore").hidden=GRP.length<=grpN;
+  [].forEach.call($("grpSeg").children,function(b){b.setAttribute("aria-pressed",b.dataset.g===grpKind);});
+}
+
+// ---------- 明細 ----------
+var ROWS=[];
+function renderRows(){
+  ROWS=S.pick?CUR.filter(function(i){return pickPass(R[i]);}):CUR.slice();
+  var key=rSortK==="u"?function(i){return unit(R[i]);}:function(i){return R[i][+rSortK];};
+  ROWS.sort(function(a,b){var x=key(a),y=key(b);return rDesc?y-x:x-y;});
+  var cols=[["0","首次刊登"],[null,"類型"],[null,"郡・坊"],[null,"街道 / 建案"],["7","面積(㎡)"],["6","總價(tỷ)"],["u","單價(百萬/㎡)"],[null,"萬台幣/坪"],[null,"樓"],[null,"面寬(m)"],[null,"房"],["11","重複"]];
+  var h="<thead><tr>"+cols.map(function(c,ci){return "<th"+(ci>=4?" class='num'":"")+(c[0]?" tabindex='0' data-s='"+c[0]+"'"+(rSortK===c[0]?" aria-sort='"+(rDesc?"descending":"ascending")+"'":""):"")+">"+c[1]+(rSortK===c[0]?(rDesc?" ▼":" ▲"):"")+"</th>";}).join("")+"</tr></thead><tbody>";
+  if(!ROWS.length)h+="<tr><td class='empty' colspan='12'>沒有符合條件的刊登</td></tr>";
+  ROWS.slice(0,rowsN).forEach(function(i){var r=R[i],u=unit(r);
+    h+="<tr><td>"+dayDate(r[0])+"</td><td><span class='pill t"+(r[5]===0?1:r[5]===5?2:0)+"'>"+esc(D.t[r[5]])+"</span></td><td>"+esc(D.d[r[1]][1])+(r[2]?"・"+esc(D.w[r[2]][1]):"")+"</td><td class='addr'>"+(r[3]?esc(D.s[r[3]]):"")+(r[3]&&r[4]?" / ":"")+(r[4]?"<b>"+esc(D.p[r[4]])+"</b>":"")+(!r[3]&&!r[4]?"<span class='spec'>未填</span>":"")+"</td><td class='num u-a'>"+f1(r[7]/10)+"</td><td class='num u-ty'>"+ty(r[6]/1000)+"</td><td class='num strong u-m2'>"+f1(u)+"</td><td class='num u-tp'>"+f1(twdPing(u))+"</td><td class='num dd'>"+(r[8]||"")+"</td><td class='num dd'>"+(r[9]?r[9]/10:"")+"</td><td class='num u-bd'>"+(r[10]||"")+"</td><td class='num u-rp'>"+(r[11]>1?r[11]:"")+"</td></tr>";});
+  $("hrows").innerHTML=h+"</tbody>";
+  $("rowsInfo").textContent="共 "+f0(ROWS.length)+" 筆，顯示前 "+Math.min(rowsN,ROWS.length)+" 筆";
+  $("rowsMore").hidden=ROWS.length<=rowsN;
+  $("pick").innerHTML=S.pick?"<span class='chip'>"+esc(S.pick.k==="p"?D.p[S.pick.id]:D.s[S.pick.id]+"("+D.d[S.pick.d][1]+")")+"<button type='button' id='pickX' aria-label='取消這一組'>✕</button></span>":"";
+  $("rSort").value=rSortK;$("rDir").textContent=rSortK==="0"?(rDesc?"新→舊":"舊→新"):(rDesc?"高→低":"低→高");
+}
+function csv(){
+  var L=["首次刊登,類型,郡(中),郡,坊,街道,建案,面積㎡,總價(百萬越盾),單價(百萬越盾/㎡),約萬台幣/坪,樓層,面寬m,臥室,重複刊登次數"],q=function(s){s=String(s==null?"":s);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+  ROWS.slice(0,50000).forEach(function(i){var r=R[i],u=unit(r);L.push([dayDate(r[0]),D.t[r[5]],D.d[r[1]][1],D.d[r[1]][0],r[2]?D.w[r[2]][1]:"",r[3]?D.s[r[3]]:"",r[4]?D.p[r[4]]:"",r[7]/10,r[6],u.toFixed(1),twdPing(u).toFixed(1),r[8]||"",r[9]?r[9]/10:"",r[10]||"",r[11]].map(q).join(","));});
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+L.join("\r\n")],{type:"text/csv"}));a.download="hanoi_listings_"+B.to+".csv";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+}
+
+// ---------- 季報基準線(公寓、舊 12 郡，不受篩選影響) ----------
+function renderBase(){
+  var qs={},i,r;for(i=0;i<N;i++){r=R[i];if(r[5]!==0)continue;var q=qOf(MLAB[MON[i]]);(qs[q]=qs[q]||[]).push(unit(r));}
+  var mine={},cnt={};for(var q2 in qs){cnt[q2]=qs[q2].length;mine[q2]=median(qs[q2]);}
+  var apt=BASE.series.filter(function(s){return s.seg==="apt";}),set={};
+  apt.forEach(function(s){s.pts.forEach(function(p){set[p[0]]=1;});});for(var q3 in mine)set[q3]=1;
+  var Q=Object.keys(set).sort(),col={a:"var(--up)",b:"var(--rdA)",c:"var(--rdB)"};
+  var ser=[{n:"本板公寓開價中位數",v:Q.map(function(q){return q in mine?mine[q]:NaN;}),c:"var(--chart)",w:3}];
+  apt.forEach(function(s){var m={};s.pts.forEach(function(p){m[p[0]]=p[1];});ser.push({n:s.label,v:Q.map(function(q){return q in m?m[q]:NaN;}),c:col[s.color],dash:s.kind==="新案"?"5 4":"",join:true});});
+  lineChart($("chBase"),Q.map(function(q){return q.slice(2);}),ser,{h:260,legend:true,aria:"本板公寓開價與季報均價比較"});
+  var h="<thead><tr><th>來源</th>"+Q.map(function(q){return "<th class='num'>"+q.slice(2)+"</th>";}).join("")+"</tr></thead><tbody>";
+  h+="<tr><td><b>本板公寓開價中位數</b><div class='spec'>舊 12 郡;"+Q.filter(function(q){return q in cnt;}).map(function(q){return q.slice(2)+" "+f0(cnt[q])+" 筆";}).join("、")+"</div></td>"+Q.map(function(q){return "<td class='num strong'>"+(q in mine?f1(mine[q]):"")+"</td>";}).join("")+"</tr>";
+  BASE.series.forEach(function(s){var m={};s.pts.forEach(function(p){m[p[0]]=p[1];});h+="<tr><td>"+esc(s.label)+"<div class='spec'>"+esc(s.note)+"</div></td>"+Q.map(function(q){return "<td class='num'>"+(q in m?f0(m[q]):"")+"</td>";}).join("")+"</tr>";});
+  $("baseTbl").innerHTML=h+"</tbody>";
+  var c2={};BASE.series[0].pts.forEach(function(p){c2[p[0]]=p[1];});var t="";
+  Q.forEach(function(q){if(q in mine&&q in c2&&cnt[q]>=3000){var pr=(mine[q]/c2[q]-1)*100;t+=tile(q.slice(2)+" 開價高於 CBRE 二手均價",(pr>=0?"+":"")+f0(pr)+"%","","開價 "+f1(mine[q])+" 對 均價 "+f0(c2[q]),"up");}});
+  $("baseTiles").innerHTML=t;
+  $("baseInfo").textContent="季報整理日 "+BASE.updated;
+  var s2="<thead><tr><th>期間</th><th>來源</th><th>項目</th><th class='num'>百萬越盾/㎡</th><th>備註</th></tr></thead><tbody>";
+  BASE.spots.forEach(function(x){s2+="<tr><td>"+esc(x[0])+"</td><td>"+esc(x[1])+"</td><td>"+esc(x[2])+"</td><td class='num strong'>"+esc(x[3])+"</td><td class='spec'>"+esc(x[4])+"</td></tr>";});
+  $("spotTbl").innerHTML=s2+"</tbody>";
+  $("baseLog").innerHTML="<b>季報來源:</b>"+BASE.log.map(esc).join(";")+"。";
+}
+
+// ---------- 事件 ----------
+function numv(id){var v=$(id).value.trim();return v===""?NaN:+v;}
+function readForm(){S.d=+$("fDist").value;S.w=+$("fWard").value||0;S.per=+$("fPeriod").value;S.pmin=numv("fPmin");S.pmax=numv("fPmax");S.amin=numv("fAmin");S.amax=numv("fAmax");S.bed=+$("fBed").value||0;S.kw=$("fKw").value;}
+function go(resetPick){if(resetPick!==false)S.pick=null;grpN=30;rowsN=50;render();}
+$("typeBar").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;S.t=+b.dataset.t;if(S.t!==0&&S.t!==3&&S.t!==4&&S.t!==-1&&grpKind==="p")grpKind="s";else if((S.t===0||S.t===4)&&grpKind==="s")grpKind="p";typeBar();go();});
+$("fDist").addEventListener("change",function(){S.w=0;S.d=+this.value;fillWard();readForm();go();});
+["fWard","fPeriod","fBed"].forEach(function(id){$(id).addEventListener("change",function(){readForm();go();});});
+var tmr;["fPmin","fPmax","fAmin","fAmax","fKw"].forEach(function(id){$(id).addEventListener("input",function(){clearTimeout(tmr);tmr=setTimeout(function(){readForm();go();},350);});});
+$("fFx").value=FX;$("fFx").addEventListener("change",function(){var v=+this.value;if(v>=100&&v<=5000){FX=v;try{localStorage.setItem("hnFx",v);}catch(e){}render();}else this.value=FX;});
+$("fReset").addEventListener("click",function(){["fPmin","fPmax","fAmin","fAmax","fKw"].forEach(function(id){$(id).value="";});$("fPeriod").value="0";$("fBed").value="";S.d=-1;S.w=0;fillDist();fillWard();readForm();go();});
+$("fSum").addEventListener("click",function(){var o=$("sFilter").classList.toggle("open");this.setAttribute("aria-expanded",o);});
+$("distTbl").addEventListener("click",function(e){var tr=e.target.closest("tr[data-d]");if(!tr)return;var d=+tr.dataset.d;S.d=S.d===d?-1:d;S.w=0;fillDist();fillWard();go();});
+function mapPick(e){var p=e.target.closest("path[data-d],path[data-gw]");if(!p)return;if(p.dataset.d!==undefined){S.d=+p.dataset.d;S.w=0;}else{var w=G.wards[+p.dataset.gw];if(S.d!==w.d){S.d=w.d;S.w=0;}else if(w.w.length){S.w=S.w===w.w[0]?0:w.w[0];}}fillDist();fillWard();go();}
+$("mapBox").addEventListener("click",mapPick);$("mapBox").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();mapPick(e);}});
+$("mapSeg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled)return;mapLv=b.dataset.lv;renderMap();});
+$("lyRoad").addEventListener("click",function(){showRoad=!showRoad;renderMap();});
+$("lyBack").addEventListener("click",function(){S.d=-1;S.w=0;fillDist();fillWard();go();});
+$("grpSeg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;grpKind=b.dataset.g;grpN=30;renderGroups();});
+$("grpMore").addEventListener("click",function(){grpN+=50;renderGroups();});
+$("hgrp").addEventListener("click",function(e){var tr=e.target.closest("tr[data-g]");if(!tr)return;var g=GRP[+tr.dataset.g];S.pick={k:grpKind,id:g.id,d:g.d};rowsN=50;renderRows();$("detail").scrollIntoView({behavior:"smooth"});});
+$("hrows").addEventListener("click",function(e){var th=e.target.closest("th[data-s]");if(!th)return;if(rSortK===th.dataset.s)rDesc=!rDesc;else{rSortK=th.dataset.s;rDesc=true;}renderRows();});
+$("hrows").addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.matches("th[data-s]"))e.target.click();});
+$("rSort").addEventListener("change",function(){rSortK=this.value;rDesc=true;renderRows();});
+$("rDir").addEventListener("click",function(){rDesc=!rDesc;renderRows();});
+$("rowsMore").addEventListener("click",function(){rowsN+=100;renderRows();});
+$("detail").addEventListener("click",function(e){if(e.target.id==="pickX"){S.pick=null;rowsN=50;renderRows();}});
+$("csvBtn").addEventListener("click",csv);
+document.querySelector(".qnav").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var t=$(b.dataset.to);if(t)t.scrollIntoView({behavior:"smooth"});});
+document.addEventListener("click",function(e){var c=e.target.closest(".clamp");if(c)c.classList.toggle("open");});
+
+$("dataInfo").textContent="刊登開價 "+f0(N)+" 筆(去重後)・"+B.from+" ~ "+B.to+"・河內舊 12 郡・非成交價";
+typeBar();fillDist();fillWard();renderBase();render();
+})();
+</script>
+</body>
+</html>
