@@ -1,0 +1,37 @@
+{
+ "codes": "iqp",
+ "mcap": {
+  "withMcap": 1957,
+  "closes": 5402,
+  "pxDate": "20261211",
+  "err": []
+ },
+ "buildcase": {
+  "i_lvr_buildcase.csv": 153,
+  "q_lvr_buildcase.csv": 237,
+  "p_lvr_buildcase.csv": 405
+ },
+ "names": 469,
+ "found": 442,
+ "how": {
+  "none": 21,
+  "approx": 2,
+  "exact": 440,
+  "skip": 6
+ },
+ "ids": 441,
+ "withJuristic": 46,
+ "dirErr": 0,
+ "juristicNames": 66,
+ "hopFound": 65,
+ "hop2": 29,
+ "listedL": 1098,
+ "listedO": 900,
+ "asof": "1151211",
+ "listedErr": [],
+ "gcis": {
+  "calls": 1081,
+  "err": 0
+ },
+ "ok": true
+}
