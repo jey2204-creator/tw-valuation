@@ -24,11 +24,15 @@ extra = r"""
 .pjbar button:disabled{opacity:.45;cursor:not-allowed}
 .seg button:disabled{opacity:.5;cursor:not-allowed}
 .cu{display:none}
+.unitrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px}
+.unitrow .pjl0{font-size:13px;color:var(--muted)}
+.unitrow .spec{flex:1 1 260px;min-width:0}
 #baseTbl td:first-child{white-space:normal;min-width:190px}
 #baseTbl .spec,#distTbl .spec{font-weight:400}
 @media (max-width:640px){
   .dk{display:none}
   .cu{display:inline}
+  .unitrow{margin-bottom:6px}.unitrow .seg button{min-height:34px}.unitrow .spec{flex-basis:100%}
   .typebar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -10px 6px;padding:0 10px}
   .typebar::-webkit-scrollbar{display:none}
   .typebar button{flex:none;font-size:13px;padding:5px 10px;min-height:34px}
@@ -40,9 +44,11 @@ extra = r"""
   #hrows.cards td:nth-child(n+4):not(.addr):not(.strong){order:6}
   #hgrp.cards td:not(.addr):not(.strong){order:6}
   #hrows.cards td.dd{display:none}
-  table.cards td.u-m2::after{content:" 百萬/㎡";font-size:11px;font-weight:400;color:var(--muted)}
-  table.cards td.u-a::after{content:" ㎡"} table.cards td.u-ty::after{content:" tỷ"}
-  table.cards td.u-tp::before{content:"≈ "} table.cards td.u-tp::after{content:" 萬台幣/坪"}
+  body.u-vn table.cards td.u-m2::after{content:" 百萬/㎡";font-size:11px;font-weight:400;color:var(--muted)}
+  body.u-tw table.cards td.u-m2::after{content:" 萬/坪";font-size:11px;font-weight:400;color:var(--muted)}
+  body.u-vn table.cards td.u-a::after{content:" ㎡"} body.u-vn table.cards td.u-ty::after{content:" tỷ"}
+  body.u-tw table.cards td.u-a::after{content:" 坪"} body.u-tw table.cards td.u-ty::after{content:" 萬台幣"}
+  table.cards td.u-tp::before{content:"= "} body.u-vn table.cards td.u-tp::after{content:" 萬台幣/坪"} body.u-tw table.cards td.u-tp::after{content:" 百萬越盾/㎡"}
   table.cards td.u-bd:not(:empty)::after{content:" 房"} table.cards td.u-rp:not(:empty)::before{content:"重複 "} table.cards td.u-rp:not(:empty)::after{content:" 次"}
   table.cards td.u-rg::before{content:"範圍 "}
   #baseTbl{font-size:12px} #baseTbl td:first-child{min-width:130px}
