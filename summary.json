@@ -1,0 +1,23 @@
+{
+ "ok": true,
+ "host": "https://overpass-api.de/api/interpreter",
+ "log": [
+  [
+   "https://overpass-api.de/api/interpreter",
+   "ERR",
+   "HTTP Error 502: Bad Gateway"
+  ]
+ ],
+ "elements": 200,
+ "byClass": {
+  "tertiary": 69,
+  "residential": 70,
+  "primary": 45,
+  "service": 5,
+  "unclassified": 8,
+  "tertiary_link": 1,
+  "pedestrian": 1,
+  "secondary": 1
+ },
+ "ts": "2026-12-12T02:17:05Z"
+}
