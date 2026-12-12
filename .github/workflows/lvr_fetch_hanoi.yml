@@ -1,0 +1,50 @@
+name: 河內行情板 抓開放資料
+run-name: lvr hanoi fetch ${{ inputs.tag }}
+# 河內行情板專用（刊登開價，不是成交價）。Hugging Face 開放資料集＋GADM 行政區界＋OSM 湖河道路。
+# 只在要重建時手動執行。結果覆蓋到分支 lvr-data-hanoi（單一 commit，不動 main）。
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "識別字"
+        required: false
+        default: "manual"
+      parts:
+        description: "要跑哪幾部分（listings,gadm,osm）"
+        required: false
+        default: "listings,gadm,osm"
+      branch:
+        description: "結果要放的分支"
+        required: false
+        default: "lvr-data-hanoi"
+permissions:
+  contents: write
+concurrency:
+  group: lvr-fetch-hanoi
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyarrow
+      - name: 抓資料
+        env:
+          PARTS: ${{ inputs.parts }}
+        run: python lvr/fetch_hanoi.py out
+      - name: 覆蓋結果分支
+        run: |
+          cd out
+          rm -f _p.parquet
+          echo '${{ inputs.tag }}' > tag.txt
+          ls -la
+          git init -q -b out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "lvr hanoi data ${{ inputs.tag }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out:${{ inputs.branch }}
