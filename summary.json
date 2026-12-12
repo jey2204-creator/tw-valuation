@@ -1,0 +1,19 @@
+{
+ "wards": {
+  "ok": true,
+  "n": 289,
+  "byLevel": {
+   "6": 29,
+   "8": 260
+  },
+  "host": "https://overpass-api.de/api/interpreter",
+  "log": [
+   [
+    "https://overpass-api.de/api/interpreter",
+    "ERR",
+    "HTTP Error 502: Bad Gateway"
+   ]
+  ],
+  "ts": "2026-12-12T08:06:42Z"
+ }
+}
