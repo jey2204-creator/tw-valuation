@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-12 11:36 JST",
+ "asof": "2026-12-12 15:37 JST",
  "errors": [],
  "stocks": {
   "8035": {
@@ -1099,7 +1099,7 @@
   "n": 33,
   "days": 60,
   "asof": "2026-12-11",
-  "rewritten": true,
+  "rewritten": false,
   "bytes": 99074
  },
  "ok": [
