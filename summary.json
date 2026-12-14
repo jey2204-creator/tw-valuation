@@ -1,0 +1,34 @@
+{
+ "codes": "b",
+ "mcap": {
+  "withMcap": 1963,
+  "closes": 5330,
+  "pxDate": "20261214",
+  "err": []
+ },
+ "buildcase": {
+  "b_lvr_buildcase.csv": 1586
+ },
+ "names": 875,
+ "found": 825,
+ "how": {
+  "exact": 825,
+  "none": 41,
+  "skip": 9
+ },
+ "ids": 824,
+ "withJuristic": 174,
+ "dirErr": 0,
+ "juristicNames": 263,
+ "hopFound": 257,
+ "hop2": 48,
+ "listedL": 1098,
+ "listedO": 900,
+ "asof": "1151213",
+ "listedErr": [],
+ "gcis": {
+  "calls": 2290,
+  "err": 0
+ },
+ "ok": true
+}
