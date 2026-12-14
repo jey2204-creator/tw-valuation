@@ -1,0 +1,38 @@
+name: 台中實價登錄行情板 抓內政部資料
+run-name: lvr txg fetch ${{ inputs.tag }}
+# 台中行情板專用；與 lvr_fetch.yml（嘉義・雲林）、lvr_fetch_khh.yml（高雄）分開。結果壓縮後覆蓋到獨立分支 lvr-data-txg（單一 commit，不動 main）。
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "識別字"
+        required: false
+        default: "manual"
+permissions:
+  contents: write
+concurrency:
+  group: lvr-fetch-txg
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 抓台中最近 20 季（主檔、土地明細、建案備查）
+        run: python lvr/fetch_lvr_txg.py out
+      - name: 壓縮並覆蓋 lvr-data-txg 分支
+        run: |
+          cd out
+          gzip -9 -n main.json land.json buildcase.json
+          echo '${{ inputs.tag }}' > tag.txt
+          ls -la
+          git init -q -b lvr-data-txg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "lvr txg data ${{ inputs.tag }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" lvr-data-txg:lvr-data-txg
