@@ -1,0 +1,16 @@
+{
+ "points": 49882,
+ "rows": 46118,
+ "sections": 1335,
+ "otherCounty": 3762,
+ "noSection": 2,
+ "failed": 0,
+ "failSample": [],
+ "samples": [
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>B</ctyCode>\n    <ctyName>臺中市</ctyName>\n    <townCode>B24</townCode>\n    <townName>大肚區</townName>\n    <officeCode>BK</officeCode>\n    <officeName>龍井</officeName>\n    <sectCode>9111</sectCode>\n    <sectName>山陽段</sectName>\n    <villageCode>66000250001</villageCode>\n    <villageName>竹坑里</villageName>\n</townVillageItem>\n",
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>B</ctyCode>\n    <ctyName>臺中市</ctyName>\n    <townCode>B25</townCode>\n    <townName>龍井區</townName>\n    <officeCode>BK</officeCode>\n    <officeName>龍井</officeName>\n    <sectCode>9325</sectCode>\n    <sectName>南寮段</sectName>\n    <villageCode>66000250014</villageCode>\n    <villageName>南寮里</villageName>\n</townVillageItem>\n",
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>B</ctyCode>\n    <ctyName>臺中市</ctyName>\n    <townCode>B25</townCode>\n    <townName>龍井區</townName>\n    <officeCode>BK</officeCode>\n    <officeName>龍井</officeName>\n    <sectCode>9325</sectCode>\n    <sectName>南寮段</sectName>\n    <villageCode>66000250014</villageCode>\n    <villageName>南寮里</villageName>\n</townVillageItem>\n"
+ ],
+ "seconds": 3102,
+ "ok": true
+}
