@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """高雄板 index.html（Pages 版）→ 台中板 index.html。每個取代都檢查次數，對不上就報錯。
 用法：python3 patch_index_txg.py <高雄 index.html> <輸出> [--beta]
-第一版（2026-12-14）：沒有 secs／roads／builders／pjland，所以拿掉這四個 script；多載入 data2～data4.js。"""
+2026-12-14：多載入 data4.js；第 2 階段起保留 secs／roads／builders／pjland 的 script。"""
 import sys
 src, dst = sys.argv[1], sys.argv[2]
 beta = '--beta' in sys.argv
 s = open(src, encoding='utf-8').read()
+import re
+# 高雄版的切換鈕已經有「台中」連結（2026-12-14 起），先拿掉，下面再把台中設成目前這頁
+s, _n = re.subn(r'<a href="https://jey2204-creator\.github\.io/lvr-board/txg/(?:beta/)?" data-prod="[^"]*" data-beta="[^"]*" title="切換到台中行情板">台中</a>', '', s)
+if _n > 1:
+    sys.exit('台中連結超過一個')
 def rep(old, new, n=1):
     global s
     c = s.count(old)
@@ -39,8 +44,9 @@ rep('"高雄市":17};', '"高雄市":17,"台中市":8};')
 rep('左上角是市區放大圖', '右下角是市區放大圖')
 rep('m&&scope==="chiayi"&&code!=="e"', 'm&&scope==="chiayi"&&code!=="b"')
 rep('<script src="data3.js"></script>\n', '<script src="data3.js"></script>\n<script src="data4.js"></script>\n')
-for f in ('secs', 'roads', 'builders', 'pjland'):
-    rep(f'<script src="{f}.js"></script>\n', '')
+# 第 2 階段（2026-12-14）：secs／roads／builders／pjland 都有了，script 保留。
+rep('取樣約 1.35 萬個點推算的(市中心每 150 到 200 公尺、近郊 300 公尺、其他各區 450 公尺、山區 700 到 1,500 公尺一點)',
+    '取樣約 5 萬個點推算的(市區每 100 公尺、近郊 150 到 200 公尺、山城 300 公尺、和平區 1,500 公尺一點)')
 left = [w for w in ('高雄市左營', '博愛二路', '只匯入高雄') if w in s]
 if left:
     sys.exit('還有高雄字樣：' + ','.join(left))
