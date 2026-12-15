@@ -1,6 +1,6 @@
 {
  "mL": {
-  "rows": 1320,
+  "rows": 1321,
   "fields": [
    "代號",
    "名稱",
@@ -65,8 +65,6 @@
    "11OX  BC",
    "61      D",
    "61OX    D",
-   "62     CD",
-   "62   A  D",
    "@",
    "OX",
    "OX        !",
@@ -250,7 +248,7 @@
    "SubjectToUptickRule"
   ],
   "first": {
-   "Date": "1151215",
+   "Date": "1151216",
    "SecuritiesCompanyCode": "00411A",
    "CompanyName": "主動統一前沿科技",
    "BannedFromMarginShortSelling": "",
@@ -259,7 +257,7 @@
   },
   "sample": [
    {
-    "Date": "1151215",
+    "Date": "1151216",
     "SecuritiesCompanyCode": "00679B",
     "CompanyName": "元大美債20年",
     "BannedFromMarginShortSelling": "",
@@ -267,15 +265,15 @@
     "SubjectToUptickRule": ""
    },
    {
-    "Date": "1151215",
+    "Date": "1151216",
     "SecuritiesCompanyCode": "00687B",
     "CompanyName": "國泰20年美債",
-    "BannedFromMarginShortSelling": "*",
+    "BannedFromMarginShortSelling": "",
     "BannedFromSBLShortSelling": "",
     "SubjectToUptickRule": ""
    },
    {
-    "Date": "1151215",
+    "Date": "1151216",
     "SecuritiesCompanyCode": "00694B",
     "CompanyName": "富邦美債1-3",
     "BannedFromMarginShortSelling": "",
@@ -332,26 +330,26 @@
  },
  "srk": {
   "days": 30,
-  "asof": "20261214",
+  "asof": "20261215",
   "backfill": 0,
   "errs": [],
   "sec": 0
  },
  "out": {
-  "md": "20261214",
+  "md": "20261215",
   "fd": {
    "twse": "20261215",
-   "tpex": "20261215"
+   "tpex": "20261216"
   },
-  "n": 2251,
+  "n": 2252,
   "flat": 2108,
   "flatmarks": {
    "F": 2108,
-   "X": 98,
-   "B": 1,
+   "X": 75,
+   "B": 0,
    "L": 1739
   },
   "stop": 104,
-  "N": 142
+  "N": 145
  }
 }
