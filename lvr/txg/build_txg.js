@@ -151,14 +151,17 @@ if(cancels.length<20)problems.push('解約紀錄只有 '+cancels.length+' 筆，
 if(summary.cancelPct>15)problems.push('解約率 '+summary.cancelPct+'% 超過 15%，不合理');
 if(badCancel>cancels.length*0.1)problems.push('有 '+badCancel+' 筆解約日早於成交日或晚於最新月份，日期解析可能有誤');
 if(problems.length&&process.argv.indexOf('--force')<0){summary.ok=false;summary.problems=problems;console.log(JSON.stringify(summary));process.exit(1);}
-var dict={c:CNAMES.slice(),d:[],t:[],y:[],s:[],p:[]},dix={c:{},d:{},t:{},y:{},s:{},p:{}};dict.c.forEach(function(v,i){dix.c[v]=i;});
+var dict={c:CNAMES.slice(),d:[],t:[],y:[],s:[],p:[],h:[]},dix={c:{},d:{},t:{},y:{},s:{},p:{},h:{}};dict.c.forEach(function(v,i){dix.c[v]=i;});
 var ix=function(k,v){var i=dix[k][v];if(i===undefined){i=dict[k].length;dict[k].push(v);dix[k][v]=i;}return i;};
 /* 列格式與嘉義・雲林版、高雄版相同（見 build_khh.js 的說明）。 */
 var out=rows.map(function(r){var a=[r.id,ix('c',r.c),ix('d',r.d),r.k==='b'?1:0,ix('t',r.t),hw(r.addr),r.proj||0,r.date,ix('y',r.type),r.age==null?-1:r.age,Math.round(r.area*10)/10,r.total,Math.round(r.unit),r.park,r.rooms.replace(/房|廳/g,'-').replace('衛',''),hw(r.floor),(r.sp?1:0)|(r.ex?2:0)|(r.cp?4:0)|(r.cv?8:0)|(r.pin?16:0)|(r.xf?32:0)|(r.xs?64:0)|(r.xr?128:0)];
   var pk10=r.pkA>0?Math.round(r.pkA*PING*10):0,b10=Math.round(r._B*PING*10),f10=Math.round(r._F*PING*10),ext=pk10||r.pkT||b10||f10;
   if(r.cd||r.sn||r.mr||r.pp||ext)a.push(r.cd||0);if(r.sn||r.mr||r.pp||ext)a.push(r.sn?ix('s',r.sn):-1);if(r.mr||r.pp||ext){a.push(r.mr);a.push(r.pp);}
   if(ext){a.push(pk10);a.push(r.pkT?ix('p',r.pkT):-1);a.push(b10);a.push(f10);a.push(pk10?r.pkS:0);}
-  if(r.gid||r.xa){if(a.length<18)a.push(r.cd||0);if(a.length<19)a.push(r.sn?ix('s',r.sn):-1);if(a.length<21){a.push(r.mr);a.push(r.pp);}if(a.length<26)a.push(0,-1,0,0,0);a.push(r.gid||0);a.push(r.xa?Math.round(r.xa/1000):0);}return a;});
+  if(r.gid||r.xa){if(a.length<18)a.push(r.cd||0);if(a.length<19)a.push(r.sn?ix('s',r.sn):-1);if(a.length<21){a.push(r.mr);a.push(r.pp);}if(a.length<26)a.push(0,-1,0,0,0);a.push(r.gid||0);a.push(r.xa?Math.round(r.xa/1000):0);}
+  /* 2026-12-15 銷控表：預售的棟及號放在索引 28（dict.h），前面不足的格子補 0／−1 */
+  if(r.k==='b'&&r._bh){if(a.length<18)a.push(r.cd||0);if(a.length<19)a.push(r.sn?ix('s',r.sn):-1);if(a.length<21){a.push(r.mr);a.push(r.pp);}if(a.length<26)a.push(0,-1,0,0,0);if(a.length<28){a.push(r.gid||0);a.push(r.xa?Math.round(r.xa/1000):0);}a.push(ix('h',hw(r._bh).replace(/\s+/g,'')));}
+  return a;});
 rows=null;
 var label=function(s){var q=s.split('S');return q[0]+'年第'+q[1]+'季';};
 var body={seasons:label(sList[0])+'至'+label(last),dict:dict,rows:[]},per=Math.ceil(out.length/NPART),enc=function(o){return JSON.stringify(o).replace(/</g,'\\u003c');},files=[],maxB=0;
@@ -167,4 +170,4 @@ for(var pi=0;pi<NPART;pi++){var part=out.slice(pi*per,(pi+1)*per),fn=pi?args[2].
   else fs.writeFileSync(fn,'window.BUILTIN.rows=window.BUILTIN.rows.concat('+enc(part)+');');
   var sz=fs.statSync(fn).size;files.push([fn.replace(/^.*\//,''),sz]);if(sz>maxB)maxB=sz;}
 if(maxB>30*1024*1024){console.log(JSON.stringify({ok:false,error:'單一資料檔 '+maxB+' 位元組，接近發布上限 32MB，請把 NPART 調大並在 index.html 加上對應的 script'}));process.exit(1);}
-summary.sections=dict.s.length;summary.parkAreaInferred=pkInf;summary.presaleTransfer=xst;summary.perSeason=perSeason;summary.files=files;summary.byDistrict=dists;if(problems.length)summary.problems=problems;console.log(JSON.stringify(summary));
+summary.sections=dict.s.length;summary.units={rows:out.filter(function(a){return a.length>28;}).length,names:dict.h.length};summary.parkAreaInferred=pkInf;summary.presaleTransfer=xst;summary.perSeason=perSeason;summary.files=files;summary.byDistrict=dists;if(problems.length)summary.problems=problems;console.log(JSON.stringify(summary));
