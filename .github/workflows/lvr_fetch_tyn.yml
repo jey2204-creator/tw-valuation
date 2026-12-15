@@ -1,0 +1,38 @@
+name: 桃園實價登錄行情板 抓內政部資料
+run-name: lvr tyn fetch ${{ inputs.tag }}
+# 桃園行情板專用；與 lvr_fetch.yml（嘉義・雲林）、lvr_fetch_khh.yml（高雄）、lvr_fetch_txg.yml（台中）分開。結果壓縮後覆蓋到獨立分支 lvr-data-tyn（單一 commit，不動 main）。
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "識別字"
+        required: false
+        default: "manual"
+permissions:
+  contents: write
+concurrency:
+  group: lvr-fetch-tyn
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 抓桃園最近 20 季（主檔、土地明細、建案備查）
+        run: python lvr/fetch_lvr_tyn.py out
+      - name: 壓縮並覆蓋 lvr-data-tyn 分支
+        run: |
+          cd out
+          gzip -9 -n main.json land.json buildcase.json
+          echo '${{ inputs.tag }}' > tag.txt
+          ls -la
+          git init -q -b lvr-data-tyn
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "lvr tyn data ${{ inputs.tag }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" lvr-data-tyn:lvr-data-tyn
