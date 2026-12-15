@@ -1,0 +1,35 @@
+{
+ "ok": true,
+ "host": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+ "log": [
+  [
+   "https://overpass-api.de/api/interpreter",
+   "ERR",
+   "HTTP Error 502: Bad Gateway"
+  ],
+  [
+   "https://overpass-api.de/api/interpreter",
+   "ERR",
+   "HTTP Error 502: Bad Gateway"
+  ],
+  [
+   "https://overpass.kumi.systems/api/interpreter",
+   "ERR",
+   "Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   "https://overpass.kumi.systems/api/interpreter",
+   "ERR",
+   "Expecting value: line 1 column 1 (char 0)"
+  ]
+ ],
+ "elements": 3584,
+ "byClass": {
+  "primary": 583,
+  "tertiary": 1894,
+  "motorway": 254,
+  "secondary": 638,
+  "trunk": 215
+ },
+ "ts": "2026-12-15T14:48:07Z"
+}
