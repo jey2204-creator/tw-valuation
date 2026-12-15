@@ -5,7 +5,7 @@
 進場價兩種：e1＝隔天收盤（訊號收盤後才知道，實際買得到的價位，預設）；e0＝當天收盤（理想值，買不到）。
 持有 1／3／5／10 個交易日，報酬＝收盤對收盤、還原除權息／減資／面額變更（data/adj.json）。
 對照＝同一天進場、持有同樣天數的「全市場所有股票」報酬中位數；超額＝個股報酬 − 對照。
-2026-11-15 另加條件切分 cuts：nt 注意股／處置中、sh 法人占量、who 誰在買（外資／投信），格式同 s，每個切分附「全部 🔥」一列。
+2026-11-15 另加條件切分 cuts：nt 注意股／處置中、sh 法人占量、who 誰在買（外資／投信）、chip 籌碼標籤（2026-12-15），格式同 s，每個切分附「全部 🔥」一列。
 每格：n 筆數、nd 涵蓋幾個進場日、win 勝率、avg 平均、med 中位數、p10 最差 10%（第 10 百分位）、base 對照平均、ex 平均超額、exWin 贏過對照的比例。
 2026-11-15 起事件永久存檔在 data/fire_ev/YYYYMM.json，統計從存檔算（fire_hist.json 只留 60 個交易日會滾動，存檔不會掉）。
 由 fire_hist.py 的 main() 結尾呼叫；也可單獨跑：python fire_stats.py
@@ -183,6 +183,7 @@ def main():
     fo = lambda v: (v[11] or 0) >= 1 if len(v) > 12 else None
     tr = lambda v: (v[12] or 0) >= 1 if len(v) > 12 else None
     nt_ = lambda v: v[10] if len(v) > 10 else None
+    ch = lambda v: v[9] if len(v) > 9 else None
     CUTS = [
         ("nt", "注意股", "事件當天的狀態", [
             ("att", "🟡 列注意股", lambda v: nt_(v) is not None and nt_(v) & 1),
@@ -197,22 +198,33 @@ def main():
             ("f", "只有外資", lambda v: fo(v) and not tr(v)),
             ("t", "只有投信", lambda v: tr(v) and not fo(v)),
             ("ft", "外資＋投信", lambda v: fo(v) and tr(v))]),
+        # 2026-12-15：籌碼標籤（集保 4 週，事件日之前已公布那週；全市場 11/09 起才齊，更早只有主題成份股）
+        #   「全部」列只算有標籤資料的事件（沒資料的不算進對照列，否則跟上面四組不可比）
+        ("chip", "籌碼", "集保 4 週籌碼標籤（事件日前已公布那週）", [
+            ("c", "🔴 集中", lambda v: ch(v) == "c"),
+            ("r", "🟠 散戶追", lambda v: ch(v) == "r"),
+            ("d", "🟢 分散", lambda v: ch(v) == "d"),
+            ("n", "都不是", lambda v: ch(v) == "")],
+         ("有標籤的全部", lambda v: ch(v) is not None)),
     ]
     cuts = {}
-    for ck, cname, cdesc, groups in CUTS:
+    for ck, cname, cdesc, groups, *alls in CUTS:
+        alab, afn = alls[0] if alls else ("全部 🔥", lambda v: True)
         cs = {}
         for e in (0, 1):
             tab = {}
-            for gk, _, fn in groups + [("all", "全部 🔥", lambda v: True)]:
+            for gk, _, fn in groups + [("all", alab, afn)]:
                 tab[gk] = {}
                 for hi_, h in enumerate(HS):
                     j = e * len(HS) + hi_
                     rows = [(v[1 + j], (ARC[d]["b"] or [None] * 8)[j], d) for d, c, v in ev if v[1 + j] is not None and fn(v)]
                     tab[gk][str(h)] = cell(rows)
             cs[f"e{e}"] = tab
-        cuts[ck] = {"name": cname, "desc": cdesc, "buckets": [[gk, lb] for gk, lb, _ in groups] + [["all", "全部 🔥"]], "s": cs}
+        cuts[ck] = {"name": cname, "desc": cdesc, "buckets": [[gk, lb] for gk, lb, _ in groups] + [["all", alab]], "s": cs}
     res = {"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "from": fdays[0], "to": fdays[-1], "pxAsof": stems[-1],
-           "nDays": len(fdays), "nEv": len(ev), "hs": HS, "buckets": [[k, lb] for k, lb, *_ in BUCKETS] + [["all", "全部 🔥"]], "s": out, "cuts": cuts}
+           "nDays": len(fdays), "nEv": len(ev), "hs": HS, "buckets": [[k, lb] for k, lb, *_ in BUCKETS] + [["all", "全部 🔥"]], "s": out,
+           # 2026-12-15：籌碼分組先放 cutsB，只有 beta_fstats.html 會讀；世杰確認後改回放進 cuts（正式版 fstats.html 自動多一顆鈕）
+           "cuts": {k: v for k, v in cuts.items() if k != "chip"}, "cutsB": {k: v for k, v in cuts.items() if k == "chip"}}
     OUT.write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")), "utf-8")
     c = out["e1"]["d1"]["5"] or {}
     print(f"fire_stats: {len(ev)} 筆事件（{fdays[0]}～{fdays[-1]}）；🆕 隔日收盤進場持有 5 日：n={c.get('n')} 勝率 {c.get('win')} 平均 {c.get('avg')} 超額 {c.get('ex')}")
