@@ -1,0 +1,16 @@
+{
+ "points": 46530,
+ "rows": 45469,
+ "sections": 860,
+ "otherCounty": 1061,
+ "noSection": 0,
+ "failed": 0,
+ "failSample": [],
+ "samples": [
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>H</ctyCode>\n    <ctyName>桃園市</ctyName>\n    <townCode>H05</townCode>\n    <townName>蘆竹區</townName>\n    <officeCode>HE</officeCode>\n    <officeName>蘆竹</officeName>\n    <sectCode>0042</sectCode>\n    <sectName>福興段</sectName>\n    <villageCode>68000050002</villageCode>\n    <villageName>中福里</villageName>\n</townVillageItem>\n",
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>H</ctyCode>\n    <ctyName>桃園市</ctyName>\n    <townCode>H05</townCode>\n    <townName>蘆竹區</townName>\n    <officeCode>HE</officeCode>\n    <officeName>蘆竹</officeName>\n    <sectCode>0042</sectCode>\n    <sectName>福興段</sectName>\n    <villageCode>68000050002</villageCode>\n    <villageName>中福里</villageName>\n</townVillageItem>\n",
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>H</ctyCode>\n    <ctyName>桃園市</ctyName>\n    <townCode>H05</townCode>\n    <townName>蘆竹區</townName>\n    <officeCode>HE</officeCode>\n    <officeName>蘆竹</officeName>\n    <sectCode>0042</sectCode>\n    <sectName>福興段</sectName>\n    <villageCode>68000050002</villageCode>\n    <villageName>中福里</villageName>\n</townVillageItem>\n"
+ ],
+ "seconds": 3056,
+ "ok": true
+}
