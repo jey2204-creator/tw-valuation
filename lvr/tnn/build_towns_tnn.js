@@ -24,7 +24,7 @@ const IW=A[2]||220,IH=A[3]||200,IX=A.length?A[0]:W-IW-8,IY=A.length?A[1]:H-IH-8,
 const ox=IX+(IW-(b[2]-b[0])*Z)/2,oy=IY+26+((IH-34)-(b[3]-b[1])*Z)/2;
 const tf=q=>[(q[0]-b[0])*Z+ox,(q[1]-b[1])*Z+oy];
 K.filter(f=>CORE.includes(f.properties.TOWNNAME)).forEach(f=>{const e=entry(f,tf,0.6,{z:1});e.a=Math.max(e.a,900);list.push(e);});
-const deco="<g pointer-events='none'><rect x='"+IX+"' y='"+IY+"' width='"+IW+"' height='"+IH+"' rx='6' fill='none' stroke='var(--line)' stroke-width='1'/><text x='"+(IX+IW/2)+"' y='"+(IY+17)+"' style='fill:var(--muted)'>市區放大（"+Z.toFixed(1)+" 倍）</text>"+
+const deco="<g pointer-events='none'><rect x='"+IX+"' y='"+IY+"' width='"+IW+"' height='"+IH+"' rx='6' fill='none' stroke='var(--line)' stroke-width='1'/><text x='"+(IX+IW/2)+"' y='"+(IY+17)+"' style='fill:var(--muted)'>市區放大("+Z.toFixed(1)+" 倍)</text>"+
  "<rect x='"+(b[0]-2).toFixed(1)+"' y='"+(b[1]-2).toFixed(1)+"' width='"+(b[2]-b[0]+4).toFixed(1)+"' height='"+(b[3]-b[1]+4).toFixed(1)+"' fill='none' stroke='var(--muted)' stroke-width='0.8' stroke-dasharray='3 3'/></g>";
 const out={w:W,h:H,kx:KX,ky:+KY.toFixed(4),lon0:LON0,lat1:LAT1,pad:PAD,list,deco};
 fs.writeFileSync(process.argv[2],"/* 台南市 37 區界線，取自 npm 套件 taiwan-atlas 2021.9.20（內政部國土測繪中心開放資料），已簡化並換算成畫面座標；list 最後 "+CORE.length+" 筆（z:1）是市區放大圖。座標換算：x=(經度-"+LON0+")×"+KX+"+"+PAD+"；y=("+LAT1+"-緯度)×"+KY.toFixed(4)+"+"+PAD+"。 */\nwindow.TOWNS="+JSON.stringify(out)+";\n");
