@@ -1,0 +1,16 @@
+{
+ "points": 55973,
+ "rows": 53196,
+ "sections": 1254,
+ "otherCounty": 2767,
+ "noSection": 10,
+ "failed": 0,
+ "failSample": [],
+ "samples": [
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>D</ctyCode>\n    <ctyName>臺南市</ctyName>\n    <townCode>D09</townCode>\n    <townName>新營區</townName>\n    <officeCode>DD</officeCode>\n    <officeName>鹽水</officeName>\n    <sectCode>2137</sectCode>\n    <sectName>新秀才段</sectName>\n    <villageCode>67000010025</villageCode>\n    <villageName>五興里</villageName>\n</townVillageItem>\n",
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>D</ctyCode>\n    <ctyName>臺南市</ctyName>\n    <townCode>D09</townCode>\n    <townName>新營區</townName>\n    <officeCode>DD</officeCode>\n    <officeName>鹽水</officeName>\n    <sectCode>2137</sectCode>\n    <sectName>新秀才段</sectName>\n    <villageCode>67000010025</villageCode>\n    <villageName>五興里</villageName>\n</townVillageItem>\n",
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>D</ctyCode>\n    <ctyName>臺南市</ctyName>\n    <townCode>D09</townCode>\n    <townName>新營區</townName>\n    <officeCode>DD</officeCode>\n    <officeName>鹽水</officeName>\n    <sectCode>2137</sectCode>\n    <sectName>新秀才段</sectName>\n    <villageCode>67000010025</villageCode>\n    <villageName>五興里</villageName>\n</townVillageItem>\n"
+ ],
+ "seconds": 4009,
+ "ok": true
+}
