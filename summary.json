@@ -1,0 +1,16 @@
+{
+ "points": 40,
+ "rows": 38,
+ "sections": 37,
+ "otherCounty": 2,
+ "noSection": 0,
+ "failed": 0,
+ "failSample": [],
+ "samples": [
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>A</ctyCode>\n    <ctyName>臺北市</ctyName>\n    <townCode>A02</townCode>\n    <townName>大安區</townName>\n    <officeCode>AF</officeCode>\n    <officeName>大安</officeName>\n    <sectCode>0242</sectCode>\n    <sectName>辛亥段四小段</sectName>\n    <villageCode>63000030048</villageCode>\n    <villageName>黎和里</villageName>\n</townVillageItem>\n",
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>A</ctyCode>\n    <ctyName>臺北市</ctyName>\n    <townCode>A02</townCode>\n    <townName>大安區</townName>\n    <officeCode>AF</officeCode>\n    <officeName>大安</officeName>\n    <sectCode>0212</sectCode>\n    <sectName>通化段二小段</sectName>\n    <villageCode>63000030031</villageCode>\n    <villageName>通化里</villageName>\n</townVillageItem>\n",
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>A</ctyCode>\n    <ctyName>臺北市</ctyName>\n    <townCode>A11</townCode>\n    <townName>文山區</townName>\n    <officeCode>AA</officeCode>\n    <officeName>古亭</officeName>\n    <sectCode>0142</sectCode>\n    <sectName>指南段四小段</sectName>\n    <villageCode>63000080036</villageCode>\n    <villageName>指南里</villageName>\n</townVillageItem>\n"
+ ],
+ "seconds": 5,
+ "ok": true
+}
