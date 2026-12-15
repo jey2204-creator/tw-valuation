@@ -30,10 +30,13 @@ SFX = {"us": [""], "jp": [".T"], "kr": [".KS", ".KQ"], "cn": [".SS", ".SZ"]}
 #   CNX＝us/data/index.json 沒有的中文名（放大卡標題用）。
 # 2026-12-03 下午：其它產業主題也加美股 ETF（9 檔，名單見 patch_ovetf.py 的 MAP）
 # 2026-12-05：⚛️ 量子電腦主題（patch_qc.py，beta 階段先備資料）：IONQ、RGTI、QBTS＋ETF QTUM
-EXTRA = ["DRAM", "UFO", "BOTZ", "ITA", "TAN", "GRID", "XLF", "KBE", "ITB", "IGV", "IONQ", "RGTI", "QBTS", "QTUM"]
+# 2026-12-15：🍲 餐飲主題（patch_food.py，beta 階段先備資料）：MCD、YUM、SBUX、CMG＋日股 Zensho、Skylark（EXTRA_JP）
+EXTRA = ["DRAM", "UFO", "BOTZ", "ITA", "TAN", "GRID", "XLF", "KBE", "ITB", "IGV", "IONQ", "RGTI", "QBTS", "QTUM", "MCD", "YUM", "SBUX", "CMG"]
+EXTRA_JP = [["7550", "善商控股"], ["3197", "雲雀控股"]]
 CNX = {"DRAM": "Roundhill記憶體ETF", "UFO": "Procure太空ETF", "BOTZ": "機器人與AI ETF", "ITA": "美國航太軍工ETF", "TAN": "太陽能ETF",
        "GRID": "智慧電網ETF", "XLF": "美國金融ETF", "KBE": "美國銀行ETF", "ITB": "美國房屋營建ETF", "IGV": "北美軟體ETF",
-       "IONQ": "IonQ", "RGTI": "Rigetti", "QBTS": "D-Wave量子", "QTUM": "量子運算ETF"}
+       "IONQ": "IonQ", "RGTI": "Rigetti", "QBTS": "D-Wave量子", "QTUM": "量子運算ETF",
+       "MCD": "麥當勞", "YUM": "百勝餐飲", "SBUX": "星巴克", "CMG": "Chipotle墨西哥餐"}
 
 
 def http(url, tries=3):
@@ -150,6 +153,8 @@ def main():
                 want.setdefault(m + str(c), {"c": str(c), "m": m, "n": n})
     for c in EXTRA:
         want.setdefault("us" + c, {"c": c, "m": "us", "n": c, "cn": cn.get(c, "")})
+    for c, n in EXTRA_JP:
+        want.setdefault("jp" + c, {"c": c, "m": "jp", "n": n})
     # 2026-12-04：💾 DRAM成份股（data/dram.json，fetch_dram.py）的海外成份股也要有日 K（希捷 STX、威騰 WDC、兆易創新 603986…名單每天可能變）
     try:
         dj = json.load(open("data/dram.json", encoding="utf-8"))
