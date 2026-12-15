@@ -29,7 +29,51 @@
   ],
   "notes": []
  },
- "mO_err": "The read operation timed out",
+ "mO": {
+  "rows": 931,
+  "fields": [
+   "代號",
+   "名稱",
+   "前資餘額(張)",
+   "資買",
+   "資賣",
+   "現償",
+   "資餘額",
+   "資屬證金",
+   "資使用率(%)",
+   "資限額",
+   "前券餘額(張)",
+   "券賣",
+   "券買",
+   "券償",
+   "券餘額",
+   "券屬證金",
+   "券使用率(%)",
+   "券限額",
+   "資券相抵(張)",
+   "備註"
+  ],
+  "marks": [
+   "",
+   "11     C",
+   "11    B",
+   "11    BC",
+   "11   A",
+   "11   A C",
+   "11 X*  C",
+   "11OX   C",
+   "11OX  BC",
+   "61      D",
+   "61OX    D",
+   "62     CD",
+   "62   A  D",
+   "@",
+   "OX",
+   "OX        !",
+   "X"
+  ],
+  "notes": []
+ },
  "twse_swagger": [
   [
    "/exchangeReport/BFI84U",
@@ -242,7 +286,49 @@
  },
  "tpex_stop": {
   "path": "/tpex_margin_trading_term",
-  "err": "HTTP Error 525: <none>"
+  "rows": 56,
+  "keys": [
+   "Date",
+   "SecuritiesCompanyCode",
+   "CompanyName",
+   "ShortSaleSuspensionStartDate",
+   "ShortSaleSuspensionEndDate",
+   "Reason"
+  ],
+  "first": {
+   "Date": "1151215",
+   "SecuritiesCompanyCode": "00687B",
+   "CompanyName": "國泰20年美債",
+   "ShortSaleSuspensionStartDate": "1151210",
+   "ShortSaleSuspensionEndDate": "1151215",
+   "Reason": ""
+  },
+  "sample": [
+   {
+    "Date": "1151215",
+    "SecuritiesCompanyCode": "00697B",
+    "CompanyName": "元大美債7-10",
+    "ShortSaleSuspensionStartDate": "1151215",
+    "ShortSaleSuspensionEndDate": "1151218",
+    "Reason": ""
+   },
+   {
+    "Date": "1151215",
+    "SecuritiesCompanyCode": "00740B",
+    "CompanyName": "富邦全球投等債",
+    "ShortSaleSuspensionStartDate": "1151210",
+    "ShortSaleSuspensionEndDate": "1151215",
+    "Reason": ""
+   },
+   {
+    "Date": "1151215",
+    "SecuritiesCompanyCode": "00741B",
+    "CompanyName": "富邦全球非投等債",
+    "ShortSaleSuspensionStartDate": "1151210",
+    "ShortSaleSuspensionEndDate": "1151215",
+    "Reason": ""
+   }
+  ]
  },
  "srk": {
   "days": 30,
@@ -257,7 +343,7 @@
    "twse": "20261215",
    "tpex": "20261215"
   },
-  "n": 1320,
+  "n": 2251,
   "flat": 2108,
   "flatmarks": {
    "F": 2108,
@@ -265,7 +351,7 @@
    "B": 1,
    "L": 1739
   },
-  "stop": 48,
-  "N": 67
+  "stop": 104,
+  "N": 142
  }
 }
