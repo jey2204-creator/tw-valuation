@@ -21,12 +21,12 @@ rep('<title>高雄實價登錄行情板', '<title>台南實價登錄行情板')
 rep('content="高雄市實價登錄行情板。', 'content="台南市實價登錄行情板。')
 rep('<h1>高雄實價登錄行情板</h1>', '<h1>台南實價登錄行情板</h1>')
 rep('🧪 Beta 測試版(高雄版 Beta:', '🧪 Beta 測試版(台南版 Beta:', 1 if '<div id="betaBanner"' in s else 0)
-# 切換鈕：高雄變連結；台南是目前這頁，放在桃園後面
+# 切換鈕：高雄變連結；台南是目前這頁，放在高雄右邊(2026-12-15 世杰要求)
 rep('<span aria-current="page">高雄</span>',
     '<a href="https://jey2204-creator.github.io/lvr-board/khh/" data-prod="https://jey2204-creator.github.io/lvr-board/khh/" data-beta="https://jey2204-creator.github.io/lvr-board/khh/beta/" title="切換到高雄行情板">高雄</a>')
-s, _n = re.subn(r'(<a href="https://jey2204-creator\.github\.io/lvr-board/tyn/(?:beta/)?" data-prod="[^"]*" data-beta="[^"]*" title="切換到桃園行情板">桃園</a>)', r'\1<span aria-current="page">台南</span>', s)
+s, _n = re.subn(r'(title="切換到高雄行情板">高雄</a>)', r'\1<span aria-current="page">台南</span>', s)
 if _n != 1:
-    sys.exit(f'桃園連結應該剛好一個，實際 {_n}')
+    sys.exit(f'高雄連結應該剛好一個，實際 {_n}')
 rep('<option value="chiayi">只匯入高雄市</option>', '<option value="chiayi">只匯入台南市</option>')
 rep('頁面已內建高雄市最近五年', '頁面已內建台南市最近五年')
 rep('在高雄市的預售建案。', '在台南市的預售建案。')
