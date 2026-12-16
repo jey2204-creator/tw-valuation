@@ -1,0 +1,35 @@
+{
+ "codes": "gc",
+ "mcap": {
+  "withMcap": 1960,
+  "closes": 6176,
+  "pxDate": "20261216",
+  "err": []
+ },
+ "buildcase": {
+  "g_lvr_buildcase.csv": 602,
+  "c_lvr_buildcase.csv": 36
+ },
+ "names": 393,
+ "found": 367,
+ "how": {
+  "none": 19,
+  "exact": 367,
+  "skip": 7
+ },
+ "ids": 367,
+ "withJuristic": 46,
+ "dirErr": 0,
+ "juristicNames": 73,
+ "hopFound": 73,
+ "hop2": 27,
+ "listedL": 1098,
+ "listedO": 900,
+ "asof": "1151215",
+ "listedErr": [],
+ "gcis": {
+  "calls": 940,
+  "err": 0
+ },
+ "ok": true
+}
