@@ -1,0 +1,16 @@
+{
+ "points": 42679,
+ "rows": 40214,
+ "sections": 1303,
+ "otherCounty": 2464,
+ "noSection": 1,
+ "failed": 0,
+ "failSample": [],
+ "samples": [
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>F</ctyCode>\n    <ctyName>新北市</ctyName>\n    <townCode>F18</townCode>\n    <townName>中和區</townName>\n    <officeCode>FH</officeCode>\n    <officeName>中和</officeName>\n    <sectCode>1867</sectCode>\n    <sectName>安平段</sectName>\n    <villageCode>65000040040</villageCode>\n    <villageName>智光里</villageName>\n</townVillageItem>\n",
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>F</ctyCode>\n    <ctyName>新北市</ctyName>\n    <townCode>F33</townCode>\n    <townName>永和區</townName>\n    <officeCode>FH</officeCode>\n    <officeName>中和</officeName>\n    <sectCode>1840</sectCode>\n    <sectName>民治段</sectName>\n    <villageCode>65000040040</villageCode>\n    <villageName>智光里</villageName>\n</townVillageItem>\n",
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>F</ctyCode>\n    <ctyName>新北市</ctyName>\n    <townCode>F33</townCode>\n    <townName>永和區</townName>\n    <officeCode>FH</officeCode>\n    <officeName>中和</officeName>\n    <sectCode>1840</sectCode>\n    <sectName>民治段</sectName>\n    <villageCode>65000040040</villageCode>\n    <villageName>智光里</villageName>\n</townVillageItem>\n"
+ ],
+ "seconds": 3664,
+ "ok": true
+}
