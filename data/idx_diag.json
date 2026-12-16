@@ -1,12 +1,12 @@
 {
- "at": "2026-12-17 03:55:06",
+ "at": "2026-12-17 04:17:12",
  "req": [
   {
    "tag": "twse-ohlc",
    "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json",
    "status": 200,
    "len": 937,
-   "sec": 0.8,
+   "sec": 0.5,
    "rows": 12
   },
   {
@@ -14,7 +14,7 @@
    "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json",
    "status": 200,
    "len": 1533,
-   "sec": 3.7,
+   "sec": 3.6,
    "fields": [
     "日期",
     "成交股數",
@@ -38,7 +38,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 1382,
-   "sec": 8.3,
+   "sec": 3.1,
    "fields": [
     "日期",
     "成交張數",
@@ -62,7 +62,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 917,
-   "sec": 3.9,
+   "sec": 4.3,
    "fields": [
     "日期",
     "開市",
@@ -85,7 +85,7 @@
    "tag": "yahoo-^IXIC-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=2y&interval=1d",
    "status": 200,
-   "len": 49941,
+   "len": 49932,
    "sec": 0.1,
    "rows": 501,
    "last_ts": [
@@ -105,27 +105,27 @@
    "tag": "yahoo-^IXIC-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=10y&interval=1mo",
    "status": 200,
-   "len": 13489,
+   "len": 13494,
    "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-16 14:55:23+00:00"
+    "2026-12-16 15:17:23+00:00"
    ],
    "sample": [
     "2026-12-17",
     23349.54,
-    23527.02,
+    23532.36,
     23045.12,
-    23462.82
+    23521.17
    ]
   },
   {
    "tag": "yahoo-^SOX-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=2y&interval=1d",
    "status": 200,
-   "len": 47333,
+   "len": 47332,
    "sec": 1.6,
    "rows": 501,
    "last_ts": [
@@ -145,20 +145,20 @@
    "tag": "yahoo-^SOX-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=10y&interval=1mo",
    "status": 200,
-   "len": 12958,
+   "len": 12957,
    "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-16 14:55:24+00:00"
+    "2026-12-16 15:17:24+00:00"
    ],
    "sample": [
     "2026-12-17",
     9306.35,
-    9374.28,
+    9410.47,
     9061.21,
-    9348.21
+    9409.66
    ]
   },
   {
@@ -185,27 +185,27 @@
    "tag": "yahoo-^GSPC-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=10y&interval=1mo",
    "status": 200,
-   "len": 13857,
+   "len": 13864,
    "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-16 14:55:29+00:00"
+    "2026-12-16 15:17:30+00:00"
    ],
    "sample": [
     "2026-12-17",
     6929.51,
     6993.77,
     6885.91,
-    6975.16
+    6989.02
    ]
   },
   {
    "tag": "yahoo-^DJI-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=2y&interval=1d",
    "status": 200,
-   "len": 46799,
+   "len": 46797,
    "sec": 1.6,
    "rows": 501,
    "last_ts": [
@@ -231,14 +231,14 @@
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-16 14:55:34+00:00"
+    "2026-12-16 15:17:34+00:00"
    ],
    "sample": [
     "2026-12-17",
     47767.64,
     48094.78,
     47513.97,
-    47977.01
+    48045.54
    ]
   },
   {
@@ -357,7 +357,7 @@
    "tag": "yahoo-TWD=X-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/TWD%3DX?range=2y&interval=1d",
    "status": 200,
-   "len": 55829,
+   "len": 55831,
    "sec": 1.6,
    "skip": [
     "2025-01-01",
@@ -384,13 +384,13 @@
    "tag": "yahoo-TWD=X-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/TWD%3DX?range=10y&interval=1mo",
    "status": 200,
-   "len": 13906,
+   "len": 13908,
    "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-11-01 00:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-16 19:55:33+00:00"
+    "2026-12-16 20:17:42+00:00"
    ],
    "sample": [
     "2026-12-17",
@@ -440,14 +440,14 @@
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-16 14:45:45+00:00"
+    "2026-12-16 15:07:43+00:00"
    ],
    "sample": [
     "2026-12-17",
     105.82,
     106.65,
     105.8,
-    106.62
+    106.6
    ]
   }
  ],
