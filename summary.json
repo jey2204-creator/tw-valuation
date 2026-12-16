@@ -1,0 +1,16 @@
+{
+ "points": 25058,
+ "rows": 22587,
+ "sections": 1190,
+ "otherCounty": 2470,
+ "noSection": 1,
+ "failed": 0,
+ "failSample": [],
+ "samples": [
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>K</ctyCode>\n    <ctyName>苗栗縣</ctyName>\n    <townCode>K17</townCode>\n    <townName>獅潭鄉</townName>\n    <officeCode>KA</officeCode>\n    <officeName>大湖</officeName>\n    <sectCode>0014</sectCode>\n    <sectName>獅潭段三洽坑小段</sectName>\n    <villageCode>10005160006</villageCode>\n    <villageName>大河村</villageName>\n</townVillageItem>\n",
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>K</ctyCode>\n    <ctyName>苗栗縣</ctyName>\n    <townCode>K17</townCode>\n    <townName>獅潭鄉</townName>\n    <officeCode>KA</officeCode>\n    <officeName>大湖</officeName>\n    <sectCode>0014</sectCode>\n    <sectName>獅潭段三洽坑小段</sectName>\n    <villageCode>10005160006</villageCode>\n    <villageName>大河村</villageName>\n</townVillageItem>\n",
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>K</ctyCode>\n    <ctyName>苗栗縣</ctyName>\n    <townCode>K13</townCode>\n    <townName>三灣鄉</townName>\n    <officeCode>KF</officeCode>\n    <officeName>頭份</officeName>\n    <sectCode>0483</sectCode>\n    <sectName>大河底段</sectName>\n    <villageCode>10005160006</villageCode>\n    <villageName>大河村</villageName>\n</townVillageItem>\n"
+ ],
+ "seconds": 1900,
+ "ok": true
+}
