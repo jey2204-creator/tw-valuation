@@ -1,0 +1,38 @@
+{
+ "codes": "ojk",
+ "mcap": {
+  "withMcap": 1960,
+  "closes": 6176,
+  "pxDate": "20261216",
+  "err": []
+ },
+ "buildcase": {
+  "o_lvr_buildcase.csv": 271,
+  "j_lvr_buildcase.csv": 500,
+  "k_lvr_buildcase.csv": 535
+ },
+ "names": 759,
+ "found": 666,
+ "how": {
+  "exact": 662,
+  "none": 46,
+  "approx": 4,
+  "skip": 21,
+  "err": 26
+ },
+ "ids": 666,
+ "withJuristic": 113,
+ "dirErr": 0,
+ "juristicNames": 172,
+ "hopFound": 169,
+ "hop2": 40,
+ "listedL": 1098,
+ "listedO": 900,
+ "asof": "1151215",
+ "listedErr": [],
+ "gcis": {
+  "calls": 1820,
+  "err": 26
+ },
+ "ok": false
+}
