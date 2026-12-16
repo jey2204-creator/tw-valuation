@@ -1,0 +1,63 @@
+name: 全台實價登錄總覽 抓內政部資料並彙總
+run-name: lvr tw fetch ${{ inputs.tag }}
+# 全台總覽頁專用；與各縣市行情板的 lvr_fetch*.yml 分開。只輸出彙總(agg.json)，覆蓋到獨立分支 lvr-data-tw(單一 commit，不動 main)。
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "識別字"
+        required: false
+        default: "manual"
+      codes:
+        description: "只抓這些縣市代碼(逗號分隔，測試用；空白=全台 22 縣市)"
+        required: false
+        default: ""
+      seasons:
+        description: "季數"
+        required: false
+        default: "20"
+permissions:
+  contents: write
+concurrency:
+  group: lvr-fetch-tw
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 抓全台最近 20 季(成屋、預售主檔)並彙總
+        env:
+          LVR_CODES: ${{ inputs.codes }}
+          LVR_SEASONS: ${{ inputs.seasons }}
+        run: python lvr/fetch_lvr_tw.py out
+      - name: 覆蓋 lvr-data-tw 分支
+        if: ${{ inputs.codes == '' }}
+        run: |
+          cd out
+          gzip -9 -n -k agg.json
+          rm agg.json
+          echo '${{ inputs.tag }}' > tag.txt
+          ls -la
+          git init -q -b lvr-data-tw
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "lvr tw data ${{ inputs.tag }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" lvr-data-tw:lvr-data-tw
+      - name: 測試模式：覆蓋 lvr-data-tw-test 分支
+        if: ${{ inputs.codes != '' }}
+        run: |
+          cd out
+          gzip -9 -n agg.json
+          echo '${{ inputs.tag }}' > tag.txt
+          git init -q -b lvr-data-tw-test
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "lvr tw test ${{ inputs.tag }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" lvr-data-tw-test:lvr-data-tw-test
