@@ -1,33 +1,33 @@
 {
- "at": "2026-12-16 19:50",
+ "at": "2026-12-16 22:06",
  "ok": true,
  "try": [
   {
    "src": "stockanalysis",
    "url": "https://stockanalysis.com/etf/dram/holdings/",
    "status": 200,
-   "len": 97769,
+   "len": 97986,
    "lines": 25,
    "n": 11,
-   "tot": 99.83,
-   "asof": "20261215",
+   "tot": 99.87,
+   "asof": "20261216",
    "why": "",
    "head": ""
   }
  ],
  "src": "stockanalysis",
- "asof": "20261215",
+ "asof": "20261216",
  "n": 11,
- "tot": 99.83,
- "cash": 29.34,
+ "tot": 99.87,
+ "cash": 33.54,
  "unk": [],
  "shares": 11,
  "lines": [
   [
    "KRX:005930",
    "Samsung Electronics Co., Ltd.",
-   16.8,
-   15495498.0,
+   16.52,
+   15382258.0,
    [
     "kr005930",
     "s"
@@ -36,8 +36,8 @@
   [
    "KRX:000660",
    "SK hynix Inc.",
-   14.96,
-   2033678.0,
+   14.58,
+   2018331.0,
    [
     "kr000660",
     "s"
@@ -46,7 +46,7 @@
   [
    "595112103.TRS 011928 NM",
    "MICRON TECHNOLOGY, INC.-SWAP-NMRA-L",
-   13.5,
+   13.96,
    2235533.0,
    [
     "usMU",
@@ -56,7 +56,7 @@
   [
    "595112103.TRS 112131 GS",
    "MICRON TECHNOLOGY, INC.-SWAP-GOLD-L",
-   13.21,
+   13.66,
    2187659.0,
    [
     "usMU",
@@ -66,7 +66,7 @@
   [
    "B.0 01.05.27",
    "United States Treasury Bill 01/05/2027",
-   11.41,
+   11.74,
    1400000000.0,
    [
     null,
@@ -76,7 +76,7 @@
   [
    "6771720.TRS 112131 GS",
    "SAMSUNG ELECTRONICS -SWAP-GOLD-L",
-   8.56,
+   8.48,
    7896879.0,
    [
     "kr005930",
@@ -86,7 +86,7 @@
   [
    "6450267.TRS 112131 GS",
    "SK HYNIX INC-SWAP-GOLD-L",
-   7.87,
+   7.73,
    1069984.0,
    [
     "kr000660",
@@ -96,8 +96,18 @@
   [
    "B.0 01.28.27",
    "United States Treasury Bill 01/28/2027",
-   6.5,
+   6.69,
    800000000.0,
+   [
+    null,
+    "c"
+   ]
+  ],
+  [
+   "B.0 02.16.27",
+   "United States Treasury Bill 02/16/2027",
+   6.26,
+   750000000.0,
    [
     null,
     "c"
@@ -106,28 +116,18 @@
   [
    "BTMTQT8.TRS 112131 GS",
    "CXMT CORPORATION-SWAP-GOLD-L",
-   5.7,
-   115810112.0,
+   5.79,
+   115248829.0,
    [
     "cn688825",
     "w"
    ]
   ],
   [
-   "B.0 02.16.27",
-   "United States Treasury Bill 02/16/2027",
-   4.46,
-   550000000.0,
-   [
-    null,
-    "c"
-   ]
-  ],
-  [
    "STX",
    "Seagate Technology Holdings plc",
-   4.16,
-   968407.0,
+   4.14,
+   963788.0,
    [
     "usSTX",
     "s"
@@ -136,8 +136,8 @@
   [
    "WDC",
    "Western Digital Corporation",
-   3.86,
-   1499483.0,
+   3.93,
+   1492331.0,
    [
     "usWDC",
     "s"
@@ -146,7 +146,7 @@
   [
    "B.0 02.04.27",
    "United States Treasury Bill 02/04/2027",
-   3.65,
+   3.76,
    450000000.0,
    [
     null,
@@ -156,7 +156,7 @@
   [
    "B.0 02.23.27",
    "United States Treasury Bill 02/23/2027",
-   3.24,
+   3.34,
    400000000.0,
    [
     null,
@@ -166,8 +166,8 @@
   [
    "SNDK",
    "Sandisk Corporation",
-   2.88,
-   4087708.0,
+   2.81,
+   4068040.0,
    [
     "usSNDK",
     "s"
@@ -176,8 +176,8 @@
   [
    "285A.JP",
    "Kioxia Holdings Corp",
-   2.34,
-   5271921.0,
+   2.37,
+   5246442.0,
    [
     "jp285A",
     "s"
@@ -186,20 +186,40 @@
   [
    "2408.TT",
    "Nanya Technology Corp",
-   2.01,
-   28415307.0,
+   2.0,
+   28277631.0,
    [
     "2408",
     "s"
    ]
   ],
   [
+   "B.0 02.11.27",
+   "United States Treasury Bill 02/11/2027",
+   1.67,
+   200000000.0,
+   [
+    null,
+    "c"
+   ]
+  ],
+  [
    "MU",
    "Micron Technology, Inc.",
-   1.34,
-   221367.0,
+   1.24,
+   198868.0,
    [
     "usMU",
+    "s"
+   ]
+  ],
+  [
+   "603986.C1",
+   "GigaDevice Semiconductor Inc",
+   0.92,
+   3307931.0,
+   [
+    "cn603986",
     "s"
    ]
   ],
@@ -207,26 +227,16 @@
    "2344.TT",
    "Winbond Electronics Corp",
    0.9,
-   37965760.0,
+   37781745.0,
    [
     "2344",
     "s"
    ]
   ],
   [
-   "603986.C1",
-   "GigaDevice Semiconductor Inc",
-   0.88,
-   3324023.0,
-   [
-    "cn603986",
-    "s"
-   ]
-  ],
-  [
    "SKHY",
    "SK hynix Inc.",
-   0.86,
+   0.84,
    850000.0,
    [
     "usSKHY",
@@ -238,16 +248,6 @@
    "SOUTH KOREA WON",
    0.06,
    10124427812.0,
-   [
-    null,
-    "c"
-   ]
-  ],
-  [
-   "CNY",
-   "CHINESE YUAN",
-   0.01,
-   10721908.0,
    [
     null,
     "c"
@@ -266,8 +266,8 @@
   [
    "TWD",
    "NEW TAIWAN DOLLAR",
-   0,
-   20170387.0,
+   0.01,
+   20170386.0,
    [
     null,
     "c"
