@@ -204,7 +204,7 @@ def main():
     def cell(k):
         v = cells.get(k)
         if v is None:
-            v = cells[k] = {"w": [[] for _ in range(5)], "t": [], "q": [[] for _ in range(NQ)]}
+            v = cells[k] = {"w": [[] for _ in range(5)], "t": [[] for _ in range(5)], "q": [[] for _ in range(NQ)]}
         return v
 
     for county, d, kind, tg, ym, unit, total in rows:
@@ -216,24 +216,24 @@ def main():
         segs = ["all", kind]
         if kind == "a" and tg in ("apt", "walk", "house"):
             segs.append(tg)
-        for dist in ("", d):
+        for cc, dist in ((county, ""), (county, d), ("全台", "")):
             for sg in segs:
-                v = cell((county, dist, sg))
+                v = cell((cc, dist, sg))
                 if w < 5:
                     v["w"][w].append(unit)
-                    if w == 0:
-                        v["t"].append(total)
+                    v["t"][w].append(total)
                 if 0 <= qi < NQ:
                     v["q"][qi].append(unit)
 
     areas = {}
     for (county, dist, sg), v in cells.items():
         a = areas.setdefault((county, dist), {})
-        a[sg] = [[len(x) for x in v["w"]], [med(x) for x in v["w"]], round(statistics.median(v["t"])) if v["t"] else 0,
+        a[sg] = [[len(x) for x in v["w"]], [med(x) for x in v["w"]], [round(statistics.median(x)) if x else 0 for x in v["t"]],
                  [len(x) for x in v["q"]], [med(x) for x in v["q"]]]
-    order = {c: i for i, c in enumerate(COUNTY.values())}
+    order = {c: i + 1 for i, c in enumerate(COUNTY.values())}
+    order["全台"] = 0
     alist = [{"c": c, "d": d, "s": s} for (c, d), s in sorted(areas.items(), key=lambda kv: (order[kv[0][0]], kv[0][1] != "", -(kv[1].get("all", [[0]])[0][0])))]
-    agg = {"v": 1, "first": seasons[0], "last": seasons[-1], "latest": latest, "q": qlabel, "segs": SEGS, "rows": len(rows),
+    agg = {"v": 2, "first": seasons[0], "last": seasons[-1], "latest": latest, "q": qlabel, "segs": SEGS, "rows": len(rows),
            "fetchedAt": now.strftime("%Y-%m-%d %H:%M"), "areas": alist}
     with open(os.path.join(out_dir, "agg.json"), "w", encoding="utf-8") as fh:
         fh.write(json.dumps(agg, ensure_ascii=False, separators=(",", ":")))
