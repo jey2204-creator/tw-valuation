@@ -1,0 +1,36 @@
+{
+ "codes": "nm",
+ "mcap": {
+  "withMcap": 1960,
+  "closes": 6176,
+  "pxDate": "20261216",
+  "err": []
+ },
+ "buildcase": {
+  "n_lvr_buildcase.csv": 674,
+  "m_lvr_buildcase.csv": 184
+ },
+ "names": 577,
+ "found": 539,
+ "how": {
+  "skip": 8,
+  "exact": 538,
+  "none": 30,
+  "approx": 1
+ },
+ "ids": 539,
+ "withJuristic": 68,
+ "dirErr": 0,
+ "juristicNames": 90,
+ "hopFound": 86,
+ "hop2": 28,
+ "listedL": 1098,
+ "listedO": 900,
+ "asof": "1151215",
+ "listedErr": [],
+ "gcis": {
+  "calls": 1339,
+  "err": 0
+ },
+ "ok": true
+}
