@@ -154,7 +154,7 @@
  },
  "twse_stop": {
   "path": "/exchangeReport/BFI84U",
-  "rows": 48,
+  "rows": 21,
   "keys": [
    "Code",
    "Name",
@@ -163,20 +163,13 @@
    "Reason"
   ],
   "first": {
-   "Code": "00404A",
-   "Name": "主動聯博動能50",
-   "StartDate": "1151210",
-   "EndDate": "1151215",
+   "Code": "00710B",
+   "Name": "復華彭博非投等債",
+   "StartDate": "1151211",
+   "EndDate": "1151216",
    "Reason": "分配收益"
   },
   "sample": [
-   {
-    "Code": "00710B",
-    "Name": "復華彭博非投等債",
-    "StartDate": "1151211",
-    "EndDate": "1151216",
-    "Reason": "分配收益"
-   },
    {
     "Code": "00711B",
     "Name": "復華彭博新興債",
@@ -189,6 +182,13 @@
     "Name": "復華富時不動產",
     "StartDate": "1151211",
     "EndDate": "1151216",
+    "Reason": "分配收益"
+   },
+   {
+    "Code": "00713",
+    "Name": "元大台灣高息低波",
+    "StartDate": "1151215",
+    "EndDate": "1151218",
     "Reason": "分配收益"
    }
   ]
@@ -349,7 +349,7 @@
    "B": 0,
    "L": 1740
   },
-  "stop": 104,
+  "stop": 77,
   "N": 142
  }
 }
