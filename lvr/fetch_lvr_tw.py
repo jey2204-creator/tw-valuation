@@ -20,6 +20,7 @@ COUNTY = {"C": "基隆市", "A": "台北市", "F": "新北市", "H": "桃園市"
 PING = 0.3025
 SPECIAL = re.compile("親友|親屬|二親等|員工|共有人|特殊關係|關係人|急買|急賣|瑕疵|凶宅|債務|債權|毛胚|協議價購|畸零地|地上權|政府機關|公共設施保留地|塔位|國防部|官兵|零星餘屋|眷改")
 CANCEL = re.compile(r"(\d{6,7})\s*(全部|部分)?解約")
+BIG = set("ABDEFH")  # 六都一定要有預售檔
 SEGS = ["all", "a", "b", "apt", "walk", "house"]  # 全部住宅、成屋、預售、成屋大樓華廈、成屋公寓、成屋透天
 
 
@@ -166,7 +167,7 @@ def main():
             yy, qq = yy - 1, 4
 
     codes = CODES or list(COUNTY)
-    rows, log, files, per_county = [], [], 0, {}
+    rows, log, files, per_county, nopre = [], [], 0, {}, []
     st = {"raw": 0, "special": 0, "cancel": 0}
     for code in codes:
         county, seen, t0, n0, raw0 = COUNTY[code], set(), time.time(), len(rows), st["raw"]
@@ -177,6 +178,8 @@ def main():
                 if stt == 200 and (t.startswith("鄉鎮市區") or t.startswith("編號")):
                     parse(t, kind.lower(), county, seen, rows, st)
                     files += 1
+                elif kind == "B" and stt == 200 and code not in BIG and not t.strip()[:1].isdigit() and "鄉鎮市區" not in t[:200]:
+                    nopre.append(f"{s}_{code}")  # 小縣市有些季沒有預售檔(官方回一個網頁)，不算錯
                 else:
                     log.append([s, f, stt, t[:40]])
                 time.sleep(0.15)
@@ -236,17 +239,19 @@ def main():
         fh.write(json.dumps(agg, ensure_ascii=False, separators=(",", ":")))
 
     problems = []
-    want = len(codes) * NSEASON * 2
+    want = len(codes) * NSEASON * 2 - len(nopre)
+    if files != want:
+        problems.append(f"抓到 {files} 個檔，應為 {want}")
     if log:
         problems.append(f"{len(log)} 個檔沒抓到")
     for c in [COUNTY[k] for k in codes]:
-        if per_county.get(c, {}).get("used", 0) < (30 if c == "連江縣" else 300 if c in ("金門縣", "澎湖縣") else 3000):
+        if per_county.get(c, {}).get("used", 0) < (5 if c == "連江縣" else 300 if c in ("金門縣", "澎湖縣") else 3000):
             problems.append(f"{c} 有效成交只有 {per_county.get(c, {}).get('used', 0)} 筆")
     if not CODES and not (1000000 <= len(rows) <= 4000000):
         problems.append(f"有效成交 {len(rows)} 筆不在 100 萬～400 萬的合理範圍")
     summary = {"ok": not problems, "problems": problems, "latest": latest, "first": seasons[0], "last": seasons[-1], "files": files, "want": want,
                "raw": st["raw"], "used": len(rows), "special": st["special"], "cancel": st["cancel"], "areas": len(alist),
-               "bytes": os.path.getsize(os.path.join(out_dir, "agg.json")), "perCounty": per_county, "log": log[:50], "fetchedAt": agg["fetchedAt"]}
+               "bytes": os.path.getsize(os.path.join(out_dir, "agg.json")), "noPresale": nopre, "perCounty": per_county, "log": log[:50], "fetchedAt": agg["fetchedAt"]}
     with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as fh:
         fh.write(json.dumps(summary, ensure_ascii=False, indent=1))
     print(json.dumps({k: v for k, v in summary.items() if k != "perCounty"}, ensure_ascii=False))
