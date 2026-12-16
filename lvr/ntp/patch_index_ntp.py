@@ -5,7 +5,7 @@
 切換鈕：新北放在台北右邊（河內前面）。高雄版若已有新北連結，先拿掉再把新北設成目前頁。"""
 import sys, re
 PARTS = 5
-EX_ADDR = '新北市EX_ADDR_PLACEHOLDER'
+EX_ADDR = '新北市永和區永和路二段166號'
 src, dst = sys.argv[1], sys.argv[2]
 parts = int(sys.argv[sys.argv.index('--parts') + 1]) if '--parts' in sys.argv else PARTS
 s = open(src, encoding='utf-8').read()

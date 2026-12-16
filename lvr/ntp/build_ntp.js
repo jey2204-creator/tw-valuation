@@ -3,7 +3,7 @@
    用法：node build_ntp.js <main.json> <land.json> <輸出 data.js>
    資料量大，輸出固定拆成 NPART 個檔：data.js（字典＋第一段）、data2.js、data3.js…（放在同一個資料夾）。全部都要發布。 */
 "use strict";
-var NPART=3;
+var NPART=5;
 var PING = 0.3025;
 var SPECIAL = /親友|親屬|二親等|員工|共有人|特殊關係|關係人|急買|急賣|瑕疵|凶宅|債務|債權|毛胚|協議價購|畸零地|地上權|政府機關|公共設施保留地|塔位|國防部|官兵|零星餘屋|眷改/;
 var EXTRA = /增建|加蓋|未登記建物|陽台外推|夾層/;
@@ -128,7 +128,7 @@ var p=last.split('S'),lastStartYm=(+p[0]+1911)*100+((+p[1]-1)*3+1);
 var track=rows.filter(function(r){return r.k==='b'&&r.cv;}),cancels=track.filter(function(r){return r.cd>0;});
 var badCancel=cancels.filter(function(r){return r.cd<r.date||Math.floor(r.cd/100)>latest+100;}).length;
 /* 門檻：min 每季最少筆數、lastMin 最新一季最少筆數、med 近 12 個月單價中位數合理範圍（萬／坪）、recentMin 近 12 個月有效成交最少筆數 */
-var LIM={'新北市':{min:8000,lastMin:8000,med:[25,90],recentMin:15000}},TOTAL=[250000,800000];
+var LIM={'新北市':{min:9000,lastMin:9000,med:[25,90],recentMin:18000}},TOTAL=[250000,800000];
 var byCounty={},problems=[];
 CNAMES.forEach(function(c){var all=rows.filter(function(r){return r.c===c;}),rc=recent.filter(function(r){return r.c===c;}),n=all.length,m=median(rc.map(function(r){return r.unit;}))/10000,L=LIM[c];
   var minS=null,minN=Infinity;sList.forEach(function(s){var v=perCS[c+s]||0;if(v<minN){minN=v;minS=s;}});
