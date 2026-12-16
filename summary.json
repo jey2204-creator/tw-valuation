@@ -1,0 +1,37 @@
+{
+ "codes": "uvxw",
+ "mcap": {
+  "withMcap": 1960,
+  "closes": 6176,
+  "pxDate": "20261216",
+  "err": []
+ },
+ "buildcase": {
+  "u_lvr_buildcase.csv": 196,
+  "v_lvr_buildcase.csv": 126,
+  "x_lvr_buildcase.csv": 18,
+  "w_lvr_buildcase.csv": 45
+ },
+ "names": 236,
+ "found": 220,
+ "how": {
+  "exact": 220,
+  "none": 13,
+  "skip": 3
+ },
+ "ids": 220,
+ "withJuristic": 24,
+ "dirErr": 0,
+ "juristicNames": 42,
+ "hopFound": 42,
+ "hop2": 18,
+ "listedL": 1098,
+ "listedO": 900,
+ "asof": "1151215",
+ "listedErr": [],
+ "gcis": {
+  "calls": 566,
+  "err": 0
+ },
+ "ok": true
+}
