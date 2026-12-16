@@ -155,7 +155,7 @@
  },
  "twse_stop": {
   "path": "/exchangeReport/BFI84U",
-  "rows": 21,
+  "rows": 16,
   "keys": [
    "Code",
    "Name",
@@ -164,32 +164,32 @@
    "Reason"
   ],
   "first": {
-   "Code": "00710B",
-   "Name": "復華彭博非投等債",
-   "StartDate": "1151211",
-   "EndDate": "1151216",
+   "Code": "00406A",
+   "Name": "主動中信台灣收益",
+   "StartDate": "1151228",
+   "EndDate": "1151231",
    "Reason": "分配收益"
   },
   "sample": [
-   {
-    "Code": "00711B",
-    "Name": "復華彭博新興債",
-    "StartDate": "1151211",
-    "EndDate": "1151216",
-    "Reason": "分配收益"
-   },
-   {
-    "Code": "00712",
-    "Name": "復華富時不動產",
-    "StartDate": "1151211",
-    "EndDate": "1151216",
-    "Reason": "分配收益"
-   },
    {
     "Code": "00713",
     "Name": "元大台灣高息低波",
     "StartDate": "1151215",
     "EndDate": "1151218",
+    "Reason": "分配收益"
+   },
+   {
+    "Code": "00728",
+    "Name": "第一金工業30",
+    "StartDate": "1151214",
+    "EndDate": "1151217",
+    "Reason": "分配收益"
+   },
+   {
+    "Code": "00907",
+    "Name": "永豐優息存股",
+    "StartDate": "1151217",
+    "EndDate": "1151222",
     "Reason": "分配收益"
    }
   ]
@@ -350,7 +350,7 @@
    "B": 0,
    "L": 1739
   },
-  "stop": 48,
+  "stop": 43,
   "N": 142
  }
 }
