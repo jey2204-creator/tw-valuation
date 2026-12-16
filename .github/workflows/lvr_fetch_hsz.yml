@@ -1,0 +1,38 @@
+name: 竹竹苗實價登錄行情板 抓內政部資料
+run-name: lvr hsz fetch ${{ inputs.tag }}
+# 竹竹苗(新竹市、新竹縣、苗栗縣)行情板專用；與其他板的 lvr_fetch*.yml 分開。由 Claude 的每季排程觸發；下載內政部開放資料，壓縮後放到獨立分支 lvr-data-hsz（每次覆蓋成單一 commit，不留歷史、不動 main）。
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "識別字（排程用來找到這一次的執行）"
+        required: false
+        default: "manual"
+permissions:
+  contents: write
+concurrency:
+  group: lvr-fetch-hsz
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 抓最近 20 季（三縣市主檔、土地明細、建案備查）
+        run: python lvr/fetch_lvr_hsz.py out
+      - name: 壓縮並覆蓋 lvr-data-hsz 分支
+        run: |
+          cd out
+          gzip -9 -n main.json land.json buildcase.json
+          echo '${{ inputs.tag }}' > tag.txt
+          ls -la
+          git init -q -b lvr-data-hsz
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "lvr hsz data ${{ inputs.tag }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" lvr-data-hsz:lvr-data-hsz
