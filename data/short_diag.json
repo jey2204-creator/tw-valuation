@@ -128,7 +128,7 @@
     " "
    ]
   ],
-  "title": "115年12月16日 平盤下得融(借)券賣出之證券名單",
+  "title": "115年12月17日 平盤下得融(借)券賣出之證券名單",
   "notes": [
    "本表所列有價證券為所有得為融資融券交易之上市有價證券，不含未取得融資融券資格者，或有「有價證券得為融資融券標準」第四條及第五條規定情事而暫停融資融券交易者。",
    "暫停融券賣出欄位*：具融資融券交易資格但當日暫停融券者，或有其他規定無法進行融券賣出者。",
@@ -194,7 +194,57 @@
    }
   ]
  },
- "tpex_swagger": "ERR HTTP Error 525: <none>",
+ "tpex_swagger": [
+  [
+   "/tpex_mainboard_margin_balance",
+   "上櫃股票融資融券餘額 上櫃股票融資融券餘額"
+  ],
+  [
+   "/tpex_margin_sbl",
+   "上櫃股票融券借券賣出餘額 上櫃股票融券借券賣出餘額"
+  ],
+  [
+   "/tpex_margin_trading_term",
+   "上櫃融資融券暫停融券賣出預告表 上櫃融資融券暫停融券賣出預告表"
+  ],
+  [
+   "/tpex_margin_trading_adjust",
+   "上櫃融資融券調整成數 上櫃融資融券調整成數"
+  ],
+  [
+   "/tpex_margin_trading_lend",
+   "上櫃融資融券標借 上櫃融資融券標借"
+  ],
+  [
+   "/tpex_margin_trading_margin_mark",
+   "上櫃平盤下得融(借)券賣出之證券名單 上櫃平盤下得融(借)券賣出之證券名單"
+  ],
+  [
+   "/tpex_margin_trading_margin_used",
+   "上櫃融資融券使用率報表 上櫃融資融券使用率報表"
+  ],
+  [
+   "/tpex_margin_trading_short_sell",
+   "上櫃融資融券增減排行表 上櫃融資融券增減排行表"
+  ],
+  [
+   "/tpex_short_sell",
+   "上櫃當日融券賣出與借券賣出成交量值 上櫃當日融券賣出與借券賣出成交量值"
+  ],
+  [
+   "/tpex_intraday_fee",
+   "上櫃應付現股當日沖銷券差借券費率 上櫃應付現股當日沖銷券差借券費率"
+  ]
+ ],
+ "tpex_base": "https://www.tpex.org.tw/openapi/v1",
+ "tpex_flat": {
+  "path": "/tpex_margin_trading_margin_mark",
+  "err": "<urlopen error [Errno 104] Connection reset by peer>"
+ },
+ "tpex_stop": {
+  "path": "/tpex_margin_trading_term",
+  "err": "<urlopen error [Errno 104] Connection reset by peer>"
+ },
  "srk": {
   "days": 30,
   "asof": "20261216",
@@ -205,18 +255,18 @@
  "out": {
   "md": "20261216",
   "fd": {
-   "twse": "20261216",
+   "twse": "20261217",
    "tpex": null
   },
   "n": 2252,
   "flat": 1253,
   "flatmarks": {
    "F": 1253,
-   "X": 18,
+   "X": 17,
    "B": 0,
    "L": 1001
   },
   "stop": 21,
-  "N": 180
+  "N": 175
  }
 }
