@@ -1,5 +1,5 @@
 // 多縣市板的鄉鎮市區輪廓 → towns.js：node build_towns.js <板代號> <輸出 towns.js> [預覽.svg](需要 npm 的 taiwan-atlas、topojson-client)
-// 由 build_towns_hsz.js 改成通用版(2026-12-16)：範圍自動抓，寬度最多 800、高度最多 760。很小的離島(面積不到 0.5 平方單位)不畫。
+// 由 build_towns_hsz.js 改成通用版(2026-12-16)：鄉鎮名照內政部原字(例如屏東縣「霧臺鄉」，成交資料也是這樣寫，不能改成「台」)；範圍自動抓，寬度最多 800、高度最多 760。很小的離島(面積不到 0.5 平方單位)不畫。
 const fs=require("fs"),path=require("path"),t=require("taiwan-atlas/towns-10t.json"),tj=require("topojson-client");
 const B=JSON.parse(fs.readFileSync(path.join(__dirname,"boards.json"),"utf8"))[process.argv[2]];if(!B)throw "boards.json 沒有 "+process.argv[2];
 const CS=B.counties,nm=s=>s.replace(/臺/g,"台");
@@ -18,7 +18,7 @@ const list=[];K.forEach(f=>{let big=null,ba=0,tot=0,d="";
   polys(f).forEach(p=>{if(!keep(p[0]))return;const R=p.map(r=>r.map(P)),A=Math.abs(area(R[0]));if(A<0.5)return;tot+=A;if(A>ba){ba=A;big=R[0];}
     R.forEach(r=>{const s=simp(r,0.5);if(s.length<4)return;d+="M"+s.map(q=>(+q[0].toFixed(1))+" "+(+q[1].toFixed(1))).join("L")+"Z";});});
   if(!big){console.error("沒有畫：",f.properties.COUNTYNAME+f.properties.TOWNNAME);return;}
-  const c=cen(big);list.push({c:nm(f.properties.COUNTYNAME),d:nm(f.properties.TOWNNAME),p:d,x:Math.round(c[0]),y:Math.round(c[1]),a:Math.max(900,Math.round(tot)),_a:Math.round(tot)});});
+  const c=cen(big);list.push({c:nm(f.properties.COUNTYNAME),d:f.properties.TOWNNAME,p:d,x:Math.round(c[0]),y:Math.round(c[1]),a:Math.max(900,Math.round(tot)),_a:Math.round(tot)});});
 list.sort((a,b)=>CS.indexOf(a.c)-CS.indexOf(b.c));
 /* 放大圖(boards.json 的 inset，選填；2026-12-16 基宜的基隆市加)：主圖上這個縣市的鄉鎮不標名字(a≤899)，另在 box 裡畫放大版(z:1，a≥900 標名字)。
    頁面要配合：地圖兩邊都畫選取框、畫 T.deco，地段行情圖只用 z 不是 1 的項目(patch_index.py 會依 inset 自動改)。 */
@@ -30,7 +30,7 @@ if(B.inset){const IN=B.inset,[IX,IY,IW,IH]=IN.box,F=K.filter(f=>nm(f.properties.
   list.forEach(e=>{if(e.c===IN.county)e.a=Math.min(e.a,899);});
   F.forEach(f=>{let big=null,ba=0,d="";polys(f).forEach(p=>{if(!keep(p[0]))return;const R=p.map(r=>r.map(q=>tf(P(q)))),A=Math.abs(area(R[0]));if(A<3)return;if(A>ba){ba=A;big=R[0];}
       R.forEach(r=>{const s=simp(r,0.6);if(s.length<4)return;d+="M"+s.map(q=>(+q[0].toFixed(1))+" "+(+q[1].toFixed(1))).join("L")+"Z";});});
-    const c=cen(big);list.push({c:IN.county,d:nm(f.properties.TOWNNAME),p:d,x:Math.round(c[0]),y:Math.round(c[1]),a:900,z:1});});
+    const c=cen(big);list.push({c:IN.county,d:f.properties.TOWNNAME,p:d,x:Math.round(c[0]),y:Math.round(c[1]),a:900,z:1});});
   deco="<g pointer-events='none'><rect x='"+IX+"' y='"+IY+"' width='"+IW+"' height='"+IH+"' rx='6' fill='none' stroke='var(--line)' stroke-width='1'/><text x='"+(IX+IW/2)+"' y='"+(IY+17)+"' style='fill:var(--muted)'>"+(IN.title||IN.county)+"("+Z.toFixed(1)+" 倍)</text>"+
     "<rect x='"+(b[0]-2).toFixed(1)+"' y='"+(b[1]-2).toFixed(1)+"' width='"+(b[2]-b[0]+4).toFixed(1)+"' height='"+(b[3]-b[1]+4).toFixed(1)+"' fill='none' stroke='var(--muted)' stroke-width='0.8' stroke-dasharray='3 3'/></g>";
   console.log("inset",IN.county,"zoom",Z.toFixed(2),"src bbox",b.map(v=>v.toFixed(0)).join(","));}

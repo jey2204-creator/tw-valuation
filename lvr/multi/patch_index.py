@@ -74,6 +74,9 @@ if B.get('inset'):
     assert body.count(a2) == 1
     body = body.replace(a2, 'var TL=T.list.filter(function(t){return !t.z;});\n  ' + a2)
     s = s[:i] + body + s[j:]
+# ---- 舊資料 hist.js(2026-12-16 嘉義・雲林加，101 年起的成屋成交，只有嘉義・雲林有這個檔)：其他板關掉，不去載入不存在的檔 ----
+if 'XKAH=1,' in s:
+    rep('XKAH=1,', 'XKAH=0,')
 left = len(re.findall('嘉義縣市|雲林縣的|雲嘉|三縣市"', s))
 open(out, 'w', encoding='utf-8').write(s)
 print('ok', bid, len(s), 'beta' if beta else 'prod', '該換沒換的字樣:', left, '(應為 0);程式裡保留的「嘉義市」', s.count('"嘉義市"'), '處')
