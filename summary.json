@@ -1,0 +1,16 @@
+{
+ "points": 23861,
+ "rows": 21753,
+ "sections": 1382,
+ "otherCounty": 2108,
+ "noSection": 0,
+ "failed": 0,
+ "failSample": [],
+ "samples": [
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>N</ctyCode>\n    <ctyName>彰化縣</ctyName>\n    <townCode>N07</townCode>\n    <townName>田中鎮</townName>\n    <officeCode>NE</officeCode>\n    <officeName>田中</officeName>\n    <sectCode>0772</sectCode>\n    <sectName>興酪段</sectName>\n    <villageCode>10007120016</villageCode>\n    <villageName>大崙里</villageName>\n</townVillageItem>\n",
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>N</ctyCode>\n    <ctyName>彰化縣</ctyName>\n    <townCode>N07</townCode>\n    <townName>田中鎮</townName>\n    <officeCode>NE</officeCode>\n    <officeName>田中</officeName>\n    <sectCode>0772</sectCode>\n    <sectName>興酪段</sectName>\n    <villageCode>10007120016</villageCode>\n    <villageName>大崙里</villageName>\n</townVillageItem>\n",
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>N</ctyCode>\n    <ctyName>彰化縣</ctyName>\n    <townCode>N07</townCode>\n    <townName>田中鎮</townName>\n    <officeCode>NE</officeCode>\n    <officeName>田中</officeName>\n    <sectCode>0772</sectCode>\n    <sectName>興酪段</sectName>\n    <villageCode>10007120016</villageCode>\n    <villageName>大崙里</villageName>\n</townVillageItem>\n"
+ ],
+ "seconds": 1626,
+ "ok": true
+}
