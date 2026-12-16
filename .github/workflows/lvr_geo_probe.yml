@@ -12,6 +12,10 @@ on:
         description: "門牌清單檔"
         required: false
         default: "lvr/geo/test.txt"
+      url:
+        description: "另外下載的開放資料網址(可空白)"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -27,6 +31,14 @@ jobs:
         with:
           python-version: "3.12"
       - run: python lvr/geo/geo_probe.py out "${{ inputs.list }}"
+      - name: 下載開放資料
+        if: ${{ inputs.url != '' }}
+        env:
+          U: ${{ inputs.url }}
+        run: |
+          curl -sSL --max-time 300 -o out/opendata.bin "$U"
+          ls -la out
+          gzip -9 -n out/opendata.bin
       - name: 覆蓋 lvr-geo 分支
         run: |
           cd out
