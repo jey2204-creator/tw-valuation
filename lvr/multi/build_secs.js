@@ -11,7 +11,7 @@ const cen={};Object.keys(acc).sort().forEach(k=>{const a=acc[k];cen[k]=[+(a[0]/a
 let alias=[];
 if(process.argv[5]){const need=JSON.parse(fs.readFileSync(process.argv[5],"utf8")),names={};
   Object.keys(cen).forEach(k=>{const p=k.split("|");if(p.length===3)(names[p[0]+"|"+p[2]]=names[p[0]+"|"+p[2]]||[]).push(p[1]);});
-  const rings={};T.list.forEach(t=>{rings[t.c+"|"+t.d]=t.p.split("M").filter(Boolean).map(s=>s.replace(/Z/g,"").split("L").map(q=>q.trim().split(/[ ,]+/).map(Number)));});
+  const rings={};T.list.filter(t=>!t.z).forEach(t=>{rings[t.c+"|"+t.d]=t.p.split("M").filter(Boolean).map(s=>s.replace(/Z/g,"").split("L").map(q=>q.trim().split(/[ ,]+/).map(Number)));});
   const dist=(c,d,p)=>{let m=1e9;(rings[c+"|"+d]||[]).forEach(r=>r.forEach(q=>{m=Math.min(m,Math.hypot(q[0]-p[0],q[1]-p[1]));}));return m/KM;};
   need.forEach(([c,d,s0])=>{const s=nm(s0),k=key(c,d,s);if(cen[k])return;
     const v=s.replace(/褔/g,"福");if(v!==s&&cen[key(c,d,v)]){cen[k]=cen[key(c,d,v)];alias.push([c,d,s0,"異體字",v]);return;}

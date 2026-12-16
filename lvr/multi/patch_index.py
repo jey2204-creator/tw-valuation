@@ -62,6 +62,18 @@ rep('<script src="data.js"></script>', '<script src="data.js"></script>' + ''.jo
 # ---- 切換鈕：嘉義・雲林變成連結，這個板放在 after 那個板的右邊、標成目前這一頁 ----
 rep('<span aria-current="page">嘉義・雲林</span>', '<a href="%s" data-prod="%s" data-beta="%sbeta/" title="切換到嘉義・雲林行情板">嘉義・雲林</a>' % (P + ('beta/' if beta else ''), P, P))
 rsub(r'(title="切換到%s行情板">%s</a>)(<a href="[^"]*/%s/[^>]*>%s</a>)?' % (B['after'], B['after'], B['dir'], NAME), r'\1<span aria-current="page">%s</span>' % NAME)
+# ---- 放大圖(boards.json 的 inset)：選取框兩邊都畫、畫放大圖外框、地段行情圖不畫放大圖的項目 ----
+if B.get('inset'):
+    rep("if(on)top=\"<path d='\"+t.p", "if(on)top+=\"<path d='\"+t.p")
+    rep('+s+top+lab+"</svg>"+lg;', '+s+top+lab+(T.deco||"")+"</svg>"+lg;')
+    rep('點任一區看數字並篩選。資料少於 5 筆的區不上色。', '點任一區看數字並篩選。資料少於 5 筆的區不上色。' + B['inset'].get('title', B['inset']['county']) + '在左上角，點哪一邊都可以。')
+    i = s.index('function renderSec(){'); j = s.index('\nfunction ', i + 10); body = s[i:j]
+    assert body.count('T.list.forEach(') == 2
+    body = body.replace('T.list.forEach(', 'TL.forEach(')
+    a2 = 'var sc=$("fCounty").value,sd=$("fDist").value,b=[1e9,1e9,-1e9,-1e9],hit=0;'
+    assert body.count(a2) == 1
+    body = body.replace(a2, 'var TL=T.list.filter(function(t){return !t.z;});\n  ' + a2)
+    s = s[:i] + body + s[j:]
 left = len(re.findall('嘉義縣市|雲林縣的|雲嘉|三縣市"', s))
 open(out, 'w', encoding='utf-8').write(s)
 print('ok', bid, len(s), 'beta' if beta else 'prod', '該換沒換的字樣:', left, '(應為 0);程式裡保留的「嘉義市」', s.count('"嘉義市"'), '處')
