@@ -7,7 +7,7 @@ const T=window.TOWNS,KM=T.kx/(111.32*Math.cos((T.lat1-(T.h-2*T.pad)/T.ky/2)*Math
 const key=(c,d,s)=>nm(c===CITY?c+"|"+s:c+"|"+d+"|"+s);
 raw.forEach(([lo,la,c,d,s])=>{const k=key(c,d,s),a=acc[k]||(acc[k]=[0,0,0]);a[0]+=(lo-T.lon0)*T.kx+T.pad;a[1]+=(T.lat1-la)*T.ky+T.pad;a[2]++;});
 const cen={};Object.keys(acc).sort().forEach(k=>{const a=acc[k];cen[k]=[+(a[0]/a[2]).toFixed(1),+(a[1]/a[2]).toFixed(1)];});
-// 對不到位置的地段(選填第 5 個參數 [["縣市","鄉鎮市區","地段"],...])：異體字(褔→福)、改名(新＋原名)、跨鄉鎮(同縣市只有另一個鄉鎮有同名地段，離邊界 3 公里內)
+// 對不到位置的地段(選填第 5 個參數 [["縣市","鄉鎮市區","地段"],...])：異體字(褔→福)、改名(新＋原名)、分段(X段→X一段、X二段…)、跨鄉鎮(同縣市只有另一個鄉鎮有同名地段，離邊界 3 公里內)
 let alias=[];
 if(process.argv[5]){const need=JSON.parse(fs.readFileSync(process.argv[5],"utf8")),names={};
   Object.keys(cen).forEach(k=>{const p=k.split("|");if(p.length===3)(names[p[0]+"|"+p[2]]=names[p[0]+"|"+p[2]]||[]).push(p[1]);});
@@ -16,6 +16,9 @@ if(process.argv[5]){const need=JSON.parse(fs.readFileSync(process.argv[5],"utf8"
   need.forEach(([c,d,s0])=>{const s=nm(s0),k=key(c,d,s);if(cen[k])return;
     const v=s.replace(/褔/g,"福");if(v!==s&&cen[key(c,d,v)]){cen[k]=cen[key(c,d,v)];alias.push([c,d,s0,"異體字",v]);return;}
     if(cen[key(c,d,"新"+s)]){cen[k]=cen[key(c,d,"新"+s)];alias.push([c,d,s0,"改名","新"+s]);return;}
+    // D 分段(2026-12-16 基宜加)：成交資料寫舊的「玉田段」，國土測繪中心已分成「玉田一段、玉田二段」→ 用同鄉鎮各分段的平均位置
+    {const base=s.replace(/段$/,""),ks=Object.keys(cen).filter(x=>{const p=x.split("|");return p[0]===c&&p[1]===d&&new RegExp("^"+base.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"[一二三四五六七八九十]+段$").test(p[2]);});
+     if(/段$/.test(s)&&ks.length){cen[k]=[+(ks.reduce((t,x)=>t+cen[x][0],0)/ks.length).toFixed(1),+(ks.reduce((t,x)=>t+cen[x][1],0)/ks.length).toFixed(1)];alias.push([c,d,s0,"分段",ks.map(x=>x.split("|")[2]).join("、")]);return;}}
     if(c===CITY)return;
     const o=(names[c+"|"+s]||[]).filter(x=>x!==d);if(o.length===1){const p=cen[key(c,o[0],s)],km=dist(c,d,p);if(km<=3){cen[k]=p;alias.push([c,d,s0,"跨鄉鎮",o[0]+" "+s+"(離"+d+"邊界 "+km.toFixed(1)+" 公里)"]);}}});
   fs.writeFileSync(process.argv[4]+".alias.json",JSON.stringify(alias,null,0));}

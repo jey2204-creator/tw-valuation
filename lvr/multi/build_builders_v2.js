@@ -24,7 +24,7 @@ function company(raw){
 }
 /* 一個起造人欄可能寫了好幾家公司，拆成一家一家；「有份公司」是官方資料的錯字 */
 function parts(s){s=String(s||"").replace(/等$/,"").replace(/有份公司/g,"有限公司");return s.match(/[^.\/、]+?公司/g)||[s];}
-var ALL={e:["高雄市",500],i:["嘉義市",50],q:["嘉義縣",50],p:["雲林縣",50],b:["台中市",500],h:["桃園市",500],d:["台南市",500],a:["台北市",500],f:["新北市",500],o:["新竹市",150],j:["新竹縣",250],k:["苗栗縣",250],n:["彰化縣",150],m:["南投縣",60],t:["屏東縣",100],c:["基隆市",40],g:["宜蘭縣",100],u:["花蓮縣",40],v:["台東縣",20],x:["澎湖縣",5],w:["金門縣",5],z:["連江縣",0]};
+var ALL={e:["高雄市",500],i:["嘉義市",50],q:["嘉義縣",50],p:["雲林縣",50],b:["台中市",500],h:["桃園市",500],d:["台南市",500],a:["台北市",500],f:["新北市",500],o:["新竹市",150],j:["新竹縣",250],k:["苗栗縣",250],n:["彰化縣",150],m:["南投縣",60],t:["屏東縣",100],c:["基隆市",20],g:["宜蘭縣",100],u:["花蓮縣",40],v:["台東縣",20],x:["澎湖縣",5],w:["金門縣",5],z:["連江縣",0]};
 var args=process.argv.slice(2),codes=String(args.shift()||"").toLowerCase();if(args.length<2||!codes||codes.split("").some(function(k){return !ALL[k];}))fail("用法：node build_builders_v2.js <縣市代碼 e、iqp、b、h 或 d> <buildcase.json> <輸出 builders.js> [公司登記.json]");
 var raw;try{raw=JSON.parse(fs.readFileSync(args[0],"utf8"));}catch(e){fail("讀不到輸入檔或不是 JSON："+e.message);}
 var C={},MINS={};codes.split("").forEach(function(k){C[k]=ALL[k][0];MINS[ALL[k][0]]=ALL[k][1];});
