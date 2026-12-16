@@ -1,0 +1,35 @@
+{
+ "ok": true,
+ "host": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+ "log": [
+  [
+   "https://overpass-api.de/api/interpreter",
+   "ERR",
+   "<urlopen error [Errno 101] Network is unreachable>"
+  ],
+  [
+   "https://overpass-api.de/api/interpreter",
+   "ERR",
+   "<urlopen error [Errno 101] Network is unreachable>"
+  ],
+  [
+   "https://overpass.kumi.systems/api/interpreter",
+   "ERR",
+   "Expecting value: line 1 column 1 (char 0)"
+  ],
+  [
+   "https://overpass.kumi.systems/api/interpreter",
+   "ERR",
+   "Expecting value: line 1 column 1 (char 0)"
+  ]
+ ],
+ "elements": 5360,
+ "byClass": {
+  "primary": 1557,
+  "trunk": 24,
+  "motorway": 199,
+  "tertiary": 2759,
+  "secondary": 821
+ },
+ "ts": "2026-12-16T14:58:36Z"
+}
