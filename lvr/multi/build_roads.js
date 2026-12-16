@@ -17,7 +17,7 @@ function dp(p,tol){if(p.length<3)return p;const keep=new Uint8Array(p.length);ke
 let segs=[];
 raw.elements.forEach(e=>{if(e.type!=='way'||!e.geometry)return;const c=CL[e.tags&&e.tags.highway];if(c===undefined)return;
   const ref=(e.tags.ref||'').trim(),name=(e.tags.name||'').trim();
-  const p=e.geometry.map(g=>[+(((g.lon-T.lon0)*T.kx+T.pad)).toFixed(1),+(((T.lat1-g.lat)*T.ky+T.pad)).toFixed(1)]);
+  const p=e.geometry.map(g=>[+(((g.lon-T.lon0)*T.kx+T.pad+(T.padLeft||0))).toFixed(1),+(((T.lat1-g.lat)*T.ky+T.pad)).toFixed(1)]);  // padLeft：主圖左邊留給放大框(2026-12-16)
   const ins=p.map(([x,y])=>!!townAt(x,y));
   let cur=[];for(let i=0;i<p.length;i++){const keep=ins[i]||ins[i-1]||ins[i+1];if(keep)cur.push(p[i]);else{if(cur.length>1)segs.push({c,ref,name,p:cur});cur=[];}}
   if(cur.length>1)segs.push({c,ref,name,p:cur});});

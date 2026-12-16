@@ -20,7 +20,7 @@ beta = '<div class="banner" id="betaBanner"' in s
 P = 'https://jey2204-creator.github.io/lvr-board/'
 NAME, CS = B['name'], B['counties']
 TXT = '、'.join(CS)                       # 彰化縣、南投縣
-ALT = '|'.join(CS)                        # 彰化縣|南投縣
+ALT = '|'.join(c.replace('台', '[臺台]') for c in CS)   # 彰化縣|南投縣；台東縣的門牌常寫「臺東縣」，兩種都要能去掉(2026-12-16)
 assert B['addr'] and B['stock'] and B['sampleNote'], 'boards.json 的 addr、stock、sampleNote 還沒填'
 # ---- 標題、說明文字 ----
 rep('content="嘉雲行情"', 'content="%s"' % B['short'])
@@ -63,16 +63,20 @@ rep('<script src="data.js"></script>', '<script src="data.js"></script>' + ''.jo
 rep('<span aria-current="page">嘉義・雲林</span>', '<a href="%s" data-prod="%s" data-beta="%sbeta/" title="切換到嘉義・雲林行情板">嘉義・雲林</a>' % (P + ('beta/' if beta else ''), P, P))
 rsub(r'(title="切換到%s行情板">%s</a>)(<a href="[^"]*/%s/[^>]*>%s</a>)?' % (B['after'], B['after'], B['dir'], NAME), r'\1<span aria-current="page">%s</span>' % NAME)
 # ---- 放大圖(boards.json 的 inset)：選取框兩邊都畫、畫放大圖外框、地段行情圖不畫放大圖的項目 ----
-if B.get('inset'):
+INSETS = B.get('insets') or ([B['inset']] if B.get('inset') else [])
+if INSETS:
     rep("if(on)top=\"<path d='\"+t.p", "if(on)top+=\"<path d='\"+t.p")
     rep('+s+top+lab+"</svg>"+lg;', '+s+top+lab+(T.deco||"")+"</svg>"+lg;')
-    rep('點任一區看數字並篩選。資料少於 5 筆的區不上色。', '點任一區看數字並篩選。資料少於 5 筆的區不上色。' + B['inset'].get('title', B['inset']['county']) + '在左上角，點哪一邊都可以。')
+    if any(i.get('only') for i in INSETS):
+        rep('點任一區看數字並篩選。資料少於 5 筆的區不上色。', '點任一區看數字並篩選。資料少於 5 筆的區不上色。' + '、'.join(i.get('title', i['county']) for i in INSETS) + '畫在左邊的框裡。')
+    else:
+        rep('點任一區看數字並篩選。資料少於 5 筆的區不上色。', '點任一區看數字並篩選。資料少於 5 筆的區不上色。' + INSETS[0].get('title', INSETS[0]['county']) + '在左上角，點哪一邊都可以。')
     i = s.index('function renderSec(){'); j = s.index('\nfunction ', i + 10); body = s[i:j]
     assert body.count('T.list.forEach(') == 2
     body = body.replace('T.list.forEach(', 'TL.forEach(')
     a2 = 'var sc=$("fCounty").value,sd=$("fDist").value,b=[1e9,1e9,-1e9,-1e9],hit=0;'
     assert body.count(a2) == 1
-    body = body.replace(a2, 'var TL=T.list.filter(function(t){return !t.z;});\n  ' + a2)
+    body = body.replace(a2, 'var TL=T.list.filter(function(t){return t.z!==1;});\n  ' + a2)  # z:1＝放大版(主圖上也有)；z:2＝只畫在放大框的離島，地段行情圖要用
     s = s[:i] + body + s[j:]
 # ---- 舊資料 hist.js(2026-12-16 嘉義・雲林加，101 年起的成屋成交，只有嘉義・雲林有這個檔)：其他板關掉，不去載入不存在的檔 ----
 if 'XKAH=1,' in s:

@@ -18,7 +18,7 @@ rep(s[:s.index('"use strict";')], '/* ' + B['name'] + '(' + '、'.join(cs) + ')�
     '   用法：node build_' + B['dir'] + '.js <main.json> <land.json> <輸出 data.js>\n'
     '   輸出固定拆成 NPART 個檔：data.js(字典＋第一段)、data2.js…(放在同一個資料夾)。全部都要發布。 */\n')
 rep('var NPART=5;', 'var NPART=%d;' % B['parts'])
-rep(".replace(/[臺台]北縣/g,'新北市')", ".replace(/巿/g,'市')")  # 2026-12-16 屏東加：官方門牌常把「市」打成「巿」(屏東市約 88%)，統一成「市」才查得到
+rep(".replace(/[臺台]北縣/g,'新北市')", ".replace(/巿/g,'市').replace(/臺(?=[北中南東][縣市])/g,'台')")  # 2026-12-17 花東加：台東的門牌多寫「臺東縣臺東市」，統一成「台」，頁面才去得掉縣市與鄉鎮、讀得出路名  # 2026-12-16 屏東加：官方門牌常把「市」打成「巿」(屏東市約 88%)，統一成「市」才查得到
 rep("var C={F:'新北市'},CNAMES=['新北市']", "var C={" + ','.join("%s:'%s'" % (a, b) for a, b in zip(codes, cs)) + "},CNAMES=[" + ','.join("'%s'" % c for c in cs) + "]")
 rep("_([F])_lvr_land_([AB])", "_([" + ''.join(codes) + "])_lvr_land_([AB])")
 lim = B.get('lim') or {c: {'min': 1, 'lastMin': 1, 'med': [1, 300], 'recentMin': 1} for c in cs}
@@ -28,6 +28,8 @@ rep("var dists={};rows.forEach(function(r){dists[r.d]=(dists[r.d]||0)+1;});", "v
 lo, hi = (ntown - 2, ntown + len(cs)) if ntown else (1, 999)
 rep("if(summary.districts<29||summary.districts>30)problems.push('行政區數 '+summary.districts+' 不合理（新北市應為 29 區）');",
     "if(summary.districts<%d||summary.districts>%d)problems.push('鄉鎮市區數 '+summary.districts+' 不合理(應該約 %d 個，另有各縣市的未分區)');" % (lo, hi, ntown))
+if B.get('minCancels') is not None:  # 小縣市板的解約筆數下限(預設 20)
+    rep("if(cancels.length<20)problems.push('解約紀錄只有 '+cancels.length+' 筆，少於 20", "if(cancels.length<%d)problems.push('解約紀錄只有 '+cancels.length+' 筆，少於 %d" % (B['minCancels'], B['minCancels']))
 assert s.count('新北') == 1, [l[:100] for l in s.split('\n') if '新北' in l]
 open(sys.argv[3], 'w', encoding='utf-8').write(s)
 print('ok', len(s), 'lim', 'config' if B.get('lim') else 'TEMP')

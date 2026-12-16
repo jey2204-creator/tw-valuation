@@ -5,7 +5,9 @@ const fs=require("fs");global.window={};eval(fs.readFileSync(process.argv[3],"ut
 const CITY="\u0000",nm=s=>String(s).replace(/臺/g,"台");
 const T=window.TOWNS,KM=T.kx/(111.32*Math.cos((T.lat1-(T.h-2*T.pad)/T.ky/2)*Math.PI/180)),raw=[].concat.apply([],process.argv[2].split(",").map(f=>JSON.parse(fs.readFileSync(f,"utf8")))),acc={};
 const key=(c,d,s)=>nm(c===CITY?c+"|"+s:c+"|"+d+"|"+s);
-raw.forEach(([lo,la,c,d,s])=>{const k=key(c,d,s),a=acc[k]||(acc[k]=[0,0,0]);a[0]+=(lo-T.lon0)*T.kx+T.pad;a[1]+=(T.lat1-la)*T.ky+T.pad;a[2]++;});
+// 換算：主圖用 towns.js 的 lon0/kx(主圖左邊另留 padLeft)；只畫在放大框裡的離島縣市(TOWNS.ins)再換到放大框(2026-12-16 花東離島加)
+const XY=(c,lo,la)=>{let x=(lo-T.lon0)*T.kx+T.pad+(T.padLeft||0),y=(T.lat1-la)*T.ky+T.pad;const I=T.ins&&T.ins[nm(c)];if(I){x=(x-I[0])*I[2]+I[3];y=(y-I[1])*I[2]+I[4];}return [x,y];};
+raw.forEach(([lo,la,c,d,s])=>{const k=key(c,d,s),a=acc[k]||(acc[k]=[0,0,0]),p=XY(c,lo,la);a[0]+=p[0];a[1]+=p[1];a[2]++;});
 const cen={};Object.keys(acc).sort().forEach(k=>{const a=acc[k];cen[k]=[+(a[0]/a[2]).toFixed(1),+(a[1]/a[2]).toFixed(1)];});
 // 對不到位置的地段(選填第 5 個參數 [["縣市","鄉鎮市區","地段"],...])：異體字(褔→福)、改名(新＋原名)、分段(X段→X一段、X二段…)、跨鄉鎮(同縣市只有另一個鄉鎮有同名地段，離邊界 3 公里內)
 let alias=[];
