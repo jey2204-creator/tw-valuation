@@ -61,7 +61,9 @@ def main():
     main_d, land_d, log, per = {}, {}, [], {}
     for s in seasons:
         for f in FILES:
+            t0 = time.time()
             st, t = get(f"/DownloadSeason?season={s}&fileName={f}")
+            print(s, f, st, len(t), f"{time.time()-t0:.1f}s", flush=True)  # 新北檔案大，印進度方便看卡在哪
             if ok_csv(st, t):
                 (land_d if f.endswith("_land.csv") else main_d)[f"{s}_{f}"] = t
                 per[f"{s}_{f}"] = [t.count("\n"), len(t.encode("utf-8"))]
