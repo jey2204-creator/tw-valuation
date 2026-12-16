@@ -1,0 +1,16 @@
+{
+ "points": 14038,
+ "rows": 12789,
+ "sections": 844,
+ "otherCounty": 1248,
+ "noSection": 1,
+ "failed": 0,
+ "failSample": [],
+ "samples": [
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <error>\n        <error>NO_LAND</error>\n        <message>查無地號</message>\n    </error>\n</townVillageItem>\n",
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>T</ctyCode>\n    <ctyName>屏東縣</ctyName>\n    <townCode>T21</townCode>\n    <townName>佳冬鄉</townName>\n    <officeCode>TF</officeCode>\n    <officeName>枋寮</officeName>\n    <sectCode>0865</sectCode>\n    <sectName>塭仔段</sectName>\n    <villageCode>10013210003</villageCode>\n    <villageName>賴家村</villageName>\n</townVillageItem>\n",
+  "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<townVillageItem>\n    <ctyCode>T</ctyCode>\n    <ctyName>屏東縣</ctyName>\n    <townCode>T21</townCode>\n    <townName>佳冬鄉</townName>\n    <officeCode>TF</officeCode>\n    <officeName>枋寮</officeName>\n    <sectCode>0824</sectCode>\n    <sectName>賴家段</sectName>\n    <villageCode>10013210003</villageCode>\n    <villageName>賴家村</villageName>\n</townVillageItem>\n"
+ ],
+ "seconds": 1163,
+ "ok": true
+}
