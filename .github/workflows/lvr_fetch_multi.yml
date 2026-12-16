@@ -1,0 +1,46 @@
+name: 多縣市行情板 抓內政部資料
+run-name: lvr multi fetch ${{ inputs.codes }} ${{ inputs.tag }}
+# 多縣市合一行情板(彰投等)共用；每個板用自己的結果分支(例如彰投 lvr-data-chw)。每次覆蓋成單一 commit，不留歷史、不動 main。
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "識別字(排程用來找到這一次的執行)"
+        required: false
+        default: "manual"
+      codes:
+        description: "官方縣市代碼，大寫、逗號分隔(彰投＝N,M)"
+        required: true
+      branch:
+        description: "結果要放的分支(彰投＝lvr-data-chw)"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: lvr-fetch-multi-${{ inputs.branch }}
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 抓最近 20 季(主檔、土地明細、建案備查)
+        env:
+          LVR_CODES: ${{ inputs.codes }}
+        run: python lvr/fetch_lvr_multi.py out
+      - name: 壓縮並覆蓋結果分支
+        run: |
+          cd out
+          gzip -9 -n main.json land.json buildcase.json
+          echo '${{ inputs.tag }}' > tag.txt
+          ls -la
+          git init -q -b out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "lvr multi data ${{ inputs.codes }} ${{ inputs.tag }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out:${{ inputs.branch }}

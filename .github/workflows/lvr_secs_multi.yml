@@ -1,0 +1,51 @@
+name: 多縣市行情板 地段位置取樣
+run-name: lvr multi secs ${{ inputs.branch }} ${{ inputs.tag }}
+# 多縣市合一行情板(彰投等)共用，地段行情圖用：向國土測繪中心查取樣點所在的地段。只在需要重建地段位置時手動執行（不是每季）。結果覆蓋到 inputs.branch 指定的分支(彰投＝lvr-secs-chw)。
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "識別字"
+        required: false
+        default: "manual"
+      limit:
+        description: "最多取樣幾點（0＝全部；測試時填小數字）"
+        required: false
+        default: "0"
+      grid:
+        description: "取樣點檔(lvr/ 底下，例如 multi/chw_sec_grid.json)"
+        required: true
+      counties:
+        description: "要留下的縣市，逗號分隔(例如 彰化縣,南投縣)"
+        required: true
+      branch:
+        description: "結果要放的分支(彰投＝lvr-secs-chw)"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: lvr-secs-multi-${{ inputs.branch }}
+  cancel-in-progress: false
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 取樣
+        run: python lvr/sample_secs_multi.py out ${{ inputs.limit }} ${{ inputs.grid }} "${{ inputs.counties }}"
+      - name: 壓縮並覆蓋結果分支
+        run: |
+          cd out
+          gzip -9 -n secs_raw.json
+          echo '${{ inputs.tag }}' > tag.txt
+          ls -la
+          git init -q -b out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "lvr multi secs ${{ inputs.tag }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out:${{ inputs.branch }}
