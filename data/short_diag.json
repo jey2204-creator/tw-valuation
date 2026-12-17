@@ -285,7 +285,7 @@
  },
  "tpex_stop": {
   "path": "/tpex_margin_trading_term",
-  "rows": 27,
+  "rows": 25,
   "keys": [
    "Date",
    "SecuritiesCompanyCode",
@@ -295,7 +295,7 @@
    "Reason"
   ],
   "first": {
-   "Date": "1151216",
+   "Date": "1151217",
    "SecuritiesCompanyCode": "00697B",
    "CompanyName": "元大美債7-10",
    "ShortSaleSuspensionStartDate": "1151215",
@@ -304,7 +304,7 @@
   },
   "sample": [
    {
-    "Date": "1151216",
+    "Date": "1151217",
     "SecuritiesCompanyCode": "00751B",
     "CompanyName": "元大AAA至A公司債",
     "ShortSaleSuspensionStartDate": "1151215",
@@ -312,7 +312,7 @@
     "Reason": ""
    },
    {
-    "Date": "1151216",
+    "Date": "1151217",
     "SecuritiesCompanyCode": "00787B",
     "CompanyName": "元大10年IG醫療債",
     "ShortSaleSuspensionStartDate": "1151215",
@@ -320,7 +320,7 @@
     "Reason": ""
    },
    {
-    "Date": "1151216",
+    "Date": "1151217",
     "SecuritiesCompanyCode": "00836B",
     "CompanyName": "永豐10年A公司債",
     "ShortSaleSuspensionStartDate": "1151217",
@@ -350,7 +350,7 @@
    "B": 0,
    "L": 1739
   },
-  "stop": 43,
+  "stop": 41,
   "N": 142
  }
 }
