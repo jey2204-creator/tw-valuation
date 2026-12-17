@@ -1,0 +1,169 @@
+<body>
+<div class="wrap">
+<div id="betaBanner" style="background:#b45309;color:#fff;padding:6px 10px;border-radius:6px;margin:0 0 -8px;font-size:13px">🧪 Beta 測試版(中國城市總覽 Beta:確認沒問題才會更新到正式版)</div>
+  <header>
+    <div>
+      <h1>中國 70 城房價總覽</h1>
+      <p class="sub" id="dataInfo">資料載入中</p>
+    </div>
+    <!--NAV-->
+  </header>
+
+  <div class="panel warnbox">⚠️ 中國沒有公開的逐筆成交資料。這一頁的<b>漲跌</b>用國家統計局每月公布的 70 個大中城市住宅銷售價格<b>指數</b>(官方，只有漲跌、沒有價格);<b>均價</b>用中指研究院的百城樣本均價(民間機構，樣本樓盤的平均，不是成交均價)。兩個來源的口徑不同，漲跌方向有時不一致，以官方指數為主。</div>
+
+  <div class="panel bar">
+    <div class="grp" id="kindGrp"><span>看哪一種</span><button data-k="sec">二手住宅</button><button data-k="new">新建商品住宅</button></div>
+    <div class="grp" id="unitGrp"><span>均價單位</span><button data-u="tw">台幣萬/坪</button><button data-u="cn">人民幣元/㎡</button></div>
+    <label class="rate">匯率 1 人民幣 = <input id="rate" type="number" step="0.01" min="1" max="10" inputmode="decimal"> 台幣</label>
+  </div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <section class="panel">
+    <div class="scope"><h2 id="c1Title">價格指數走勢</h2></div>
+    <div class="bar" style="margin-bottom:8px">
+      <div class="grp rng" data-for="c1"><span>期間</span><button data-r="36">3 年</button><button data-r="0">全部</button></div>
+      <div class="grp" id="baseGrp"><span>基準</span><button data-b="start">期間起點 = 100</button><button data-b="peak">各自高點 = 100</button></div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <svg id="c1" role="img" aria-label="指數走勢圖"></svg>
+    <div id="c1Read" class="read"></div>
+    <p class="note" id="c1Note"></p>
+  </section>
+
+  <section class="panel">
+    <div class="scope"><h2>70 城之中，當月比上月上漲的城市數</h2></div>
+    <div class="bar" style="margin-bottom:8px"><div class="grp rng" data-for="c2"><span>期間</span><button data-r="36">3 年</button><button data-r="0">全部</button></div></div>
+    <svg id="c2" role="img" aria-label="上漲城市數"></svg>
+    <div id="c2Read" class="read"></div>
+    <p class="note">每個月環比指數大於 100 的城市有幾個(滿分 70)。這是看市場「廣度」的常用指標:上漲城市數由少變多，通常比全國平均更早反映回溫。</p>
+  </section>
+
+  <section class="panel">
+    <div class="scope"><h2 id="tblTitle">70 城排行</h2></div>
+    <div class="bar" style="margin-bottom:8px">
+      <div class="grp" id="tierGrp"><span>城市級別</span><button data-t="0">全部</button><button data-t="1">一線</button><button data-t="2">二線</button><button data-t="3">三線</button></div>
+      <span class="note">點欄位標題排序;點「＋」把城市加到上面的走勢圖(最多 6 條線)</span>
+    </div>
+    <div class="tscroll"><table id="tbl"></table></div>
+    <p class="note" id="tblNote"></p>
+  </section>
+
+  <section class="panel" id="cihPanel">
+    <div class="scope"><h2 id="cihTitle">中指百城樣本均價</h2></div>
+    <div class="bar" style="margin-bottom:8px">
+      <div class="grp" id="cihGrp"><span>範圍</span><button data-c="all">100 城全部</button><button data-c="out">不在 70 城裡的</button></div>
+    </div>
+    <div class="tscroll" style="max-height:70vh;overflow-y:auto"><table id="tbl2"></table></div>
+    <p class="note" id="cihNote"></p>
+  </section>
+
+  <section class="panel note">
+    <b>說明</b>
+    <ul>
+      <li>指數來源:國家統計局每月的「70 個大中城市商品住宅銷售價格變動情況」新聞稿。調查範圍是各城市的市轄區(不含縣);新建商品住宅用房管部門的網簽資料，二手住宅用仲介機構與平台上報加實地採價。</li>
+      <li>官方每月只公布環比(上月 = 100)與同比(上年同月 = 100)，沒有定基指數。這一頁的走勢是把環比逐月連乘算出來的;最早 12 個月再用同比往前推 12 個月。官方數字只到小數 1 位，連乘會累積進位誤差(和官方同比核對，中位數差約 0.1 個百分點)，所以「距高點」「近 3 年」是近似值。</li>
+      <li>「距高點」的高點是這一頁資料期間內(約 6 年)的最高點，不是歷史最高。</li>
+      <li>一線 = 北京、上海、廣州、深圳;二線 = 31 個省會、自治區首府與計畫單列市等;三線 = 其餘 35 城(國家統計局的分法)。各級別與 70 城的數字是城市的<b>簡單平均</b>，和官方新聞稿的級別數字(官方自己的算法)會有小差異。</li>
+      <li>新建商品住宅的價格受各地備案價與限價政策影響，跌幅通常比二手小;看市場真實冷熱，二手住宅較有參考性，所以這一頁預設看二手。</li>
+      <li>均價來源:中指研究院官網首頁公開的百城價格指數表(新建、二手各 100 城，租金 50 城)，每月抓一次。中國的面積是<b>建築面積</b>(含公攤)，口徑和台灣含公設接近，換成萬/坪後大致可以直接比。</li>
+      <li>換算:1 坪 = 3.30579 ㎡。台幣數字用上面那一個匯率換算，漲跌是人民幣計價，<b>不含匯率變動</b>。</li>
+    </ul>
+  </section>
+</div>
+<script src="data.js"></script>
+<script>
+(function(){
+"use strict";
+var D=window.CND,$=function(i){return document.getElementById(i);};
+if(!D){$("dataInfo").textContent="資料檔載入失敗，請重新整理";return;}
+var SVG="http://www.w3.org/2000/svg",M2P=3.30579,COL=["var(--s1)","var(--s2)","var(--s3)","var(--s4)","var(--s5)","var(--s6)"];
+var TN={1:"一線",2:"二線",3:"三線"};
+var ST={kind:"sec",u:"tw",rate:4.95,rng:{c1:0,c2:0},base:"start",tier:0,sort:"def",dir:-1,cih:"all",sort2:"np",dir2:-1,pins:["g1","g2","g3"]};
+try{var s=JSON.parse(localStorage.getItem("cnStat")||"{}");if(s.u==="tw"||s.u==="cn")ST.u=s.u;if(s.rate>1&&s.rate<10)ST.rate=+s.rate;if(s.kind==="new"||s.kind==="sec")ST.kind=s.kind;}catch(e){}
+function save(){try{localStorage.setItem("cnStat",JSON.stringify({u:ST.u,rate:ST.rate,kind:ST.kind}));}catch(e){}}
+/*HELPERS*/
+var MS=mlist(D.m0,D.n),N=D.n,R0=D.rel0,KN={"new":"新建商品住宅","sec":"二手住宅"};
+var byS={};D.cities.forEach(function(c){byS[c.s]=c;});
+var cihBy={};if(D.cih)D.cih.c.forEach(function(x){cihBy[x.s]=x;});
+function cvP(v){return v==null?null:(ST.u==="tw"?v*M2P*ST.rate/1e4:v);}
+function fP(v){return v==null?"—":(ST.u==="tw"?fmtN(v,1):fmtN(v,0));}
+function uP(){return ST.u==="tw"?"萬台幣/坪":"元/㎡";}
+function avgArr(list,f){var out=[];for(var i=0;i<N;i++){var s=0,n=0;list.forEach(function(c){var v=f(c)[i];if(v!=null){s+=v;n++;}});out.push(n?s/n:null);}return out;}
+/* 群組(級別、70 城)的指數:各城市指數的簡單平均 */
+var GRP={g1:{n:"一線平均",f:function(c){return c.t===1;}},g2:{n:"二線平均",f:function(c){return c.t===2;}},g3:{n:"三線平均",f:function(c){return c.t===3;}},g0:{n:"70 城平均",f:function(){return true;}}};
+function serIdx(id){if(GRP[id]){var l=D.cities.filter(GRP[id].f);return avgArr(l,function(c){return c[ST.kind].idx;});}return byS[id]?byS[id][ST.kind].idx:[];}
+function serName(id){return GRP[id]?GRP[id].n:(byS[id]?byS[id].n:id);}
+function avgLast(list,key){var s=0,n=0;list.forEach(function(c){var v=c[ST.kind][key][N-1];if(v!=null){s+=v;n++;}});return n?s/n:null;}
+function chg(a,i,k){return (a[i]==null||i-k<0||a[i-k]==null)?null:(a[i]/a[i-k]-1)*100;}
+function fromPeak(a){var mx=-1;a.forEach(function(v){if(v!=null&&v>mx)mx=v;});return mx>0?(a[N-1]/mx-1)*100:null;}
+function peakAt(a){var mx=-1,mi=0;a.forEach(function(v,i){if(v!=null&&v>mx){mx=v;mi=i;}});return mi;}
+function tiles(){var k=ST.kind,h="",all=D.cities;
+  function tile(a,b,u,n){return '<div class="tile"><div class="k">'+a+'</div><div class="v">'+b+(u?"<small>"+u+"</small>":"")+'</div><div class="n">'+n+"</div></div>";}
+  var up=all.filter(function(c){return c[k].mom[N-1]>100;}).length,fl=all.filter(function(c){return c[k].mom[N-1]===100;}).length,upP=all.filter(function(c){return c[k].mom[N-2]>100;}).length;
+  var y=avgLast(all,"yoy")-100;
+  h+=tile("70 城"+KN[k]+"同比("+ymT(MS[N-1])+")",(y>0?"+":"")+y.toFixed(1),"%","簡單平均　環比 "+pctH(avgLast(all,"mom")-100,2));
+  h+=tile("環比上漲城市數",String(up),"/ 70","持平 "+fl+"、下跌 "+(70-up-fl)+"　上月 "+upP+" 個");
+  [1,2,3].forEach(function(t){var l=all.filter(function(c){return c.t===t;}),yy=avgLast(l,"yoy")-100,ix=serIdx("g"+t);h+=tile(TN[t]+"城市同比",(yy>0?"+":"")+yy.toFixed(1),"%","環比 "+pctH(avgLast(l,"mom")-100,2)+"　距高點 "+pctH(fromPeak(ix)));});
+  if(D.cih){var c=D.cih[k];h+=tile("中指百城"+(k==="new"?"新建":"二手")+"均價("+ymT(D.cih.month)+")",fP(cvP(c[0])),uP(),"環比 "+pctH(c[1],2)+"　同比 "+pctH(c[2],2));}
+  $("tiles").innerHTML=h;}
+function chips(){var h="";ST.pins.forEach(function(id,i){h+='<span><i style="background:'+COL[i%6]+'"></i>'+serName(id)+'<button data-id="'+id+'" aria-label="移除 '+serName(id)+'">×</button></span>';});
+  ["g0","g1","g2","g3"].forEach(function(g){if(ST.pins.indexOf(g)<0)h+='<span class="fix"><button data-add="'+g+'" style="padding:0">＋ '+GRP[g].n+"</button></span>";});
+  $("chips").innerHTML=h;}
+function draw1(){var r=ST.rng.c1,L=cut(MS,r),off=N-L.length;chips();
+  $("c1Title").textContent=KN[ST.kind]+"價格指數走勢("+(ST.base==="peak"?"各自高點 = 100":"期間起點 = 100")+")";
+  var ser=ST.pins.map(function(id,i){var a=cut(serIdx(id),r),b;if(ST.base==="peak"){b=-1;serIdx(id).forEach(function(v){if(v!=null&&v>b)b=v;});}else{b=a[0];}
+      return {name:serName(id),color:COL[i%6],vals:a.map(function(v){return (v==null||!b)?null:v/b*100;})};});
+  if(!ser.length){$("c1").innerHTML="";$("c1Read").textContent="請從下方排行點「＋」加入城市";return;}
+  lineChart("c1",{labels:L,read:"c1Read",fmt:function(v){return fmtN(v,1);},series:ser,flag:function(i){return i+off<R0?"用同比回推":"";}});
+  $("c1Note").textContent="指數由官方環比逐月連乘而成，"+ymT(MS[0])+"～"+ymT(MS[R0-1])+" 這 12 個月是用同比回推。數字 90 代表比基準低 10%。";}
+function draw2(){var r=ST.rng.c2,L=cut(MS.slice(R0),r);
+  function cnt(k){var a=[];for(var i=R0;i<N;i++){a.push(D.cities.filter(function(c){return c[k].mom[i]>100;}).length);}return cut(a,r);}
+  lineChart("c2",{labels:L,read:"c2Read",zero:true,unit:"個城市",fmt:function(v){return fmtN(v,0);},series:[{name:"二手住宅",color:"var(--s1)",vals:cnt("sec")},{name:"新建商品住宅",color:"var(--s2)",vals:cnt("new")}]});}
+function spark(a){var w=66,h=22,lo=Infinity,hi=-Infinity;a.forEach(function(v){if(v!=null){if(v<lo)lo=v;if(v>hi)hi=v;}});var d="";a.forEach(function(v,i){if(v==null)return;d+=(d?"L":"M")+(i/(a.length-1)*(w-2)+1).toFixed(1)+","+(h-2-(v-lo)/((hi-lo)||1)*(h-4)).toFixed(1);});
+  return '<svg class="sp" viewBox="0 0 '+w+" "+h+'"><path d="'+d+'" fill="none" stroke="var(--chart)" stroke-width="1.4"/></svg>';}
+var COLS=[["def","城市"],["t","級別"],["mom","環比"],["yoy","同比"],["y3","近 3 年"],["pk","距高點"],["sp","走勢"],["np","新建均價"],["sp2","二手均價"]];
+function rowsOf(){var k=ST.kind;return D.cities.map(function(c,i){var a=c[k].idx,x=cihBy[c.s]||{};return {c:c,def:-i,t:-c.t,mom:c[k].mom[N-1]-100,yoy:c[k].yoy[N-1]-100,y3:chg(a,N-1,36),pk:fromPeak(a),pkAt:peakAt(a),np:x.np==null?null:x.np,sp2:x.sp==null?null:x.sp};});}
+function drawTbl(){var rs=rowsOf().filter(function(r){return !ST.tier||r.c.t===ST.tier;}),s=ST.sort,dir=ST.dir;
+  rs.sort(function(a,b){var x=a[s],y=b[s];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (x-y)*dir;});
+  var h="<thead><tr><th></th>";COLS.forEach(function(c){if(c[0]==="sp"){h+='<th class="hm">'+c[1]+"</th>";return;}
+    h+='<th tabindex="0" data-s="'+c[0]+'" class="'+(c[0]==="def"||c[0]==="t"?"":"num")+'"'+(s===c[0]?' aria-sort="'+(dir<0?"descending":"ascending")+'"':"")+">"+c[1]+(c[0]==="np"||c[0]==="sp2"?"("+uP()+")":"")+(s===c[0]?(dir<0?" ▼":" ▲"):"")+"</th>";});
+  h+="</tr></thead><tbody>";
+  rs.forEach(function(r,i){var c=r.c,on=ST.pins.indexOf(c.s)>=0;
+    h+='<tr><td><button class="pin'+(on?" on":"")+'" data-pin="'+c.s+'" aria-label="'+(on?"從走勢圖移除 ":"加到走勢圖 ")+c.n+'">'+(on?"✓":"＋")+'</button></td><td><span class="rk">'+(i+1)+"</span> "+c.n+"</td><td>"+TN[c.t]+'</td><td class="num">'+pctH(r.mom,1)+'</td><td class="num">'+pctH(r.yoy,1)+'</td><td class="num">'+pctH(r.y3,1)+'</td><td class="num">'+pctH(r.pk,1)+'</td><td class="hm">'+spark(c[ST.kind].idx)+'</td><td class="num">'+fP(cvP(r.np))+'</td><td class="num">'+fP(cvP(r.sp2))+"</td></tr>";});
+  $("tbl").innerHTML=h+"</tbody>";
+  $("tblTitle").textContent="70 城排行:"+KN[ST.kind]+"("+ymT(MS[N-1])+")";
+  $("tblNote").textContent="環比、同比是官方數字;近 3 年、距高點是連乘算出的近似值(高點指 "+ymT(MS[0])+" 以來)。均價是中指 "+(D.cih?ymT(D.cih.month):"")+" 的樣本均價，70 城裡有 "+D.cities.filter(function(c){return cihBy[c.s];}).length+" 城在中指的百城名單內，其餘顯示「—」。";}
+var COLS2=[["nm0","城市"],["np","新建均價"],["nm","環比"],["sp","二手均價"],["sm","環比"],["ratio","二手/新建"],["r","租金"],["yld","租金回報率"]];
+function drawCih(){if(!D.cih){$("cihPanel").style.display="none";return;}
+  var rs=D.cih.c.filter(function(x){return ST.cih==="all"||!x.in70;}).map(function(x){return {x:x,np:x.np,nm:x.nm,sp:x.sp,sm:x.sm,r:x.r,ratio:(x.np&&x.sp)?x.sp/x.np*100:null,yld:(x.r&&x.sp)?x.r*12/x.sp*100:null};}),s=ST.sort2,dir=ST.dir2;
+  rs.sort(function(a,b){var x=a[s],y=b[s];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (x-y)*dir;});
+  var h="<thead><tr>";COLS2.forEach(function(c,i){if(i===0){h+="<th>"+c[1]+"</th>";return;}
+    h+='<th tabindex="0" data-s="'+c[0]+'" class="num"'+(s===c[0]?' aria-sort="'+(dir<0?"descending":"ascending")+'"':"")+">"+c[1]+(c[0]==="np"||c[0]==="sp"?"("+uP()+")":c[0]==="r"?"("+(ST.u==="tw"?"台幣/坪/月":"元/㎡/月")+")":"")+(s===c[0]?(dir<0?" ▼":" ▲"):"")+"</th>";});
+  h+="</tr></thead><tbody>";
+  rs.forEach(function(r,i){var x=r.x;h+='<tr><td><span class="rk">'+(i+1)+"</span> "+x.n+(x.in70?"":' <span class="lown">非 70 城</span>')+'</td><td class="num">'+fP(cvP(r.np))+'</td><td class="num">'+pctH(r.nm,2)+'</td><td class="num">'+fP(cvP(r.sp))+'</td><td class="num">'+pctH(r.sm,2)+'</td><td class="num">'+(r.ratio==null?"—":r.ratio.toFixed(0)+"%")+'</td><td class="num">'+(r.r==null?"—":(ST.u==="tw"?fmtN(r.r*M2P*ST.rate,0):fmtN(r.r,0)))+'</td><td class="num">'+(r.yld==null?"—":r.yld.toFixed(2)+"%")+"</td></tr>";});
+  $("tbl2").innerHTML=h+"</tbody>";
+  $("cihTitle").textContent="中指百城樣本均價("+ymT(D.cih.month)+")";
+  var c=D.cih;$("cihNote").textContent="百城平均:新建 "+fP(cvP(c["new"][0]))+" "+uP()+"、二手 "+fP(cvP(c.sec[0]))+" "+uP()+"、50 城平均租金 "+(ST.u==="tw"?fmtN(c.rent[0]*M2P*ST.rate,0)+" 台幣/坪/月":fmtN(c.rent[0],0)+" 元/㎡/月")+"。「二手/新建」低於 100% 代表二手比新建便宜;租金回報率 = 月租金 × 12 ÷ 二手均價，是未扣費用的毛回報，只有 50 個有租金資料的城市算得出來。";}
+function all(){tiles();draw1();draw2();drawTbl();drawCih();}
+/*GRP*/
+grp("kindGrp","data-k",function(){return ST.kind;},function(v){ST.kind=v;save();all();});
+grp("unitGrp","data-u",function(){return ST.u;},function(v){ST.u=v;save();tiles();drawTbl();drawCih();});
+grp("baseGrp","data-b",function(){return ST.base;},function(v){ST.base=v;draw1();});
+grp("tierGrp","data-t",function(){return ST.tier;},function(v){ST.tier=+v;drawTbl();});
+grp("cihGrp","data-c",function(){return ST.cih;},function(v){ST.cih=v;drawCih();});
+Array.prototype.forEach.call(document.querySelectorAll(".rng"),function(g){var f=g.getAttribute("data-for");g.id="rng_"+f;grp(g.id,"data-r",function(){return ST.rng[f];},function(v){ST.rng[f]=+v;({c1:draw1,c2:draw2})[f]();});});
+function toggle(id){var i=ST.pins.indexOf(id);if(i>=0)ST.pins.splice(i,1);else{if(ST.pins.length>=6)ST.pins.shift();ST.pins.push(id);}draw1();drawTbl();}
+$("chips").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;toggle(b.getAttribute("data-id")||b.getAttribute("data-add"));});
+function sorter(tid,keyS,keyD,redraw){function go(th){var s=th.getAttribute("data-s");if(!s)return;if(ST[keyS]===s)ST[keyD]=-ST[keyD];else{ST[keyS]=s;ST[keyD]=-1;}redraw();}
+  $(tid).addEventListener("click",function(ev){var p=ev.target.closest("button[data-pin]");if(p){toggle(p.getAttribute("data-pin"));return;}var th=ev.target.closest("th[data-s]");if(th)go(th);});
+  $(tid).addEventListener("keydown",function(ev){if(ev.key!=="Enter"&&ev.key!==" ")return;var th=ev.target.closest("th[data-s]");if(th){ev.preventDefault();go(th);}});}
+sorter("tbl","sort","dir",drawTbl);sorter("tbl2","sort2","dir2",drawCih);
+var ri=$("rate");ri.value=ST.rate;ri.addEventListener("change",function(){var v=parseFloat(ri.value);if(!(v>1&&v<10)){ri.value=ST.rate;return;}ST.rate=v;save();tiles();drawTbl();drawCih();});
+$("dataInfo").textContent="官方指數到 "+ymT(MS[N-1])+(D.cih?"，中指均價到 "+ymT(D.cih.month):"")+"　資料抓取 "+(D.fetched||"").slice(0,10)+"(每月更新一次)";
+all();
+var rz=null,lw=window.innerWidth;addEventListener("resize",function(){if(window.innerWidth===lw)return;lw=window.innerWidth;clearTimeout(rz);rz=setTimeout(function(){draw1();draw2();},200);});
+})();
+</script>
+</body>
+</html>
