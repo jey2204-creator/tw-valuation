@@ -1,0 +1,33 @@
+{
+ "fetched": "2026-12-17T07:54Z",
+ "rvd": {
+  "1.1M.csv": 29424,
+  "1.2M.csv": 42199,
+  "1.3M.csv": 25430,
+  "1.4M.csv": 25390,
+  "1.5M.csv": 28973,
+  "7.3.csv": 9203,
+  "Private_Domestic-Completions.csv": 2401,
+  "Private_Domestic-Stock.csv": 2065,
+  "Private_Domestic-Vacancy.csv": 3390,
+  "Private_Domestic-Take-up.csv": 1019,
+  "Private_Dom_Stock_by_District_Chi.csv": 1207,
+  "Dom_Forecast_Completions_by_Class_and_District_Chi.csv": 1656,
+  "Dom_Stock_Completions_and_Vacancy_by_District_Chi.csv": 1132,
+  "Dom_Completions_and_Forecast_Completions_by_District_Chi.csv": 1242
+ },
+ "lr": {
+  "n": 71,
+  "first": "202101",
+  "last": "202611",
+  "miss": [
+   [
+    "202612",
+    404
+   ]
+  ]
+ },
+ "problems": [],
+ "district": 796586,
+ "ok": true
+}
