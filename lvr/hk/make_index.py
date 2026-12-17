@@ -41,7 +41,11 @@ nav = re.search(r'<nav class="cityswitch".*?</nav>', tw, re.S).group(0)
 twa = re.search(r'<a [^>]*title="切換到全台[^"]*"[^>]*>全台</a>', hn)
 assert twa, "找不到全台連結"
 nav, n = re.subn(r'<span aria-current="page">全台</span>', twa.group(0), nav); assert n == 1
+nav = re.sub(r'<a [^>]*>香港</a>', "", nav)  # 其他板加了「香港」之後，樣板裡會有這顆連結
 nav = nav.replace("</nav>", '<span aria-current="page">香港</span></nav>')
+# 靜態連結:Beta 頁連各板 Beta、正式版連各板正式版(頁面載入時 Beta 也會再依 #betaBanner 改一次)
+nav = re.sub(r'href="[^"]*"( data-prod="([^"]*)" data-beta="([^"]*)")', lambda m: 'href="%s"%s' % (m.group(3) if mode != "prod" else m.group(2), m.group(1)), nav)
+assert nav.count("<a ") == 14 and nav.count("香港") == 1, nav.count("<a ")
 sw = re.search(r'<script>addEventListener\("DOMContentLoaded".*?</script>', tw, re.S).group(0)
 body = open(os.path.join(here, "index_body.html"), encoding="utf-8").read()
 assert body.count("<!--NAV-->") == 1
