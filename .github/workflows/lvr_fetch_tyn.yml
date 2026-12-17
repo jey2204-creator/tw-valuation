@@ -8,6 +8,14 @@ on:
         description: "識別字"
         required: false
         default: "manual"
+      branch:
+        description: "結果要放的分支(測試時改掉)"
+        required: false
+        default: "lvr-data-tyn"
+      full:
+        description: "完整季數(預設 20，只給測試用)"
+        required: false
+        default: "20"
 permissions:
   contents: write
 concurrency:
@@ -23,6 +31,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: 抓桃園最近 20 季（主檔、土地明細、建案備查）
+        env:
+          LVR_SEASONS: ${{ inputs.full || '20' }}
         run: python lvr/fetch_lvr_tyn.py out
       - name: 壓縮並覆蓋 lvr-data-tyn 分支
         run: |
@@ -30,9 +40,10 @@ jobs:
           gzip -9 -n main.json land.json buildcase.json
           echo '${{ inputs.tag }}' > tag.txt
           ls -la
-          git init -q -b lvr-data-tyn
+          BR="${{ inputs.branch || 'lvr-data-tyn' }}"
+          git init -q -b "$BR"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -q -m "lvr tyn data ${{ inputs.tag }}"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" lvr-data-tyn:lvr-data-tyn
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$BR:$BR"

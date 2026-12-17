@@ -15,6 +15,8 @@
 """
 import datetime, json, os, sys, time, urllib.request
 
+FULL = int(os.environ.get("LVR_FULL", "20"))  # 完整季數(只給測試用)
+
 BASE = "https://plvr.land.moi.gov.tw"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 FILES = ["O_lvr_land_A.csv", "O_lvr_land_B.csv", "J_lvr_land_A.csv", "J_lvr_land_B.csv", "K_lvr_land_A.csv", "K_lvr_land_B.csv",
@@ -39,6 +41,28 @@ def ok_csv(status, t):
     return status == 200 and (t.startswith("鄉鎮市區") or t.startswith("編號"))
 
 
+# 2026-12-17 預售不再丟舊季：最近 N 季以前、PRE_FROM(110S4)以後的季別只多抓預售 B 主檔與 B 的土地明細，
+# 一起放進 main.json／land.json。summary 的 main／land(／sec)仍然只算最近 N 季，多抓的記在 summary.pre。
+PRE_FROM = (110, 4)
+PRE_FILES = [f for f in FILES if "_lvr_land_B" in f]
+
+
+def pre_list(first):
+    y, q = PRE_FROM
+    fy, fq = (int(x) for x in first.split("S"))
+    out = []
+    while (y, q) < (fy, fq):
+        out.append(f"{y}S{q}")
+        q += 1
+        if q == 5:
+            y, q = y + 1, 1
+    return out
+
+
+def pre_count(d, pre):
+    return sum(1 for k in d if k.split("_")[0] in pre)
+
+
 def main():
     out_dir = sys.argv[1] if len(sys.argv) > 1 else "out"
     os.makedirs(out_dir, exist_ok=True)
@@ -58,15 +82,16 @@ def main():
             y, q = y - 1, 4
         tries += 1
     seasons, yy, qq = [], y, q
-    for _ in range(20):
+    for _ in range(FULL):
         seasons.insert(0, f"{yy}S{qq}")
         qq -= 1
         if qq == 0:
             yy, qq = yy - 1, 4
 
     main_d, land_d, sec_d, log = {}, {}, {}, []
-    for s in seasons:
-        for f in FILES:
+    pre_seasons = pre_list(seasons[0])
+    for s, flist in [(x, PRE_FILES) for x in pre_seasons] + [(x, FILES) for x in seasons]:
+        for f in flist:
             t0 = time.time()
             st, t = get(f"/DownloadSeason?season={s}&fileName={f}")
             print(s, f, st, len(t), f"{time.time()-t0:.1f}s", flush=True)
@@ -100,10 +125,13 @@ def main():
         with open(p, "w", encoding="utf-8") as fh:
             fh.write(dump(obj))
         sizes[name] = os.path.getsize(p)
-    summary = {"latest": f"{y}S{q}", "first": seasons[0], "seasons": len(seasons), "main": len(main_d), "land": len(land_d),
-               "sec": len(sec_d), "buildcase": len(bc), "bytes": sizes, "log": log, "buildcaseLog": bc_log,
+    np_ = len(pre_seasons)
+    pm, pl, ps = pre_count(main_d, pre_seasons), pre_count(land_d, pre_seasons), pre_count(sec_d, pre_seasons)
+    summary = {"latest": f"{y}S{q}", "first": seasons[0], "seasons": len(seasons), "main": len(main_d) - pm, "land": len(land_d) - pl,
+               "sec": len(sec_d) - ps, "pre": {"from": pre_seasons[0] if pre_seasons else None, "seasons": np_, "main": pm, "land": pl, "sec": ps}, "buildcase": len(bc), "bytes": sizes, "log": log, "buildcaseLog": bc_log,
                "fetchedAt": now.strftime("%Y-%m-%d %H:%M")}
-    ok = len(main_d) == 120 and len(land_d) == 40 and len(sec_d) == 80 and not log
+    ok = (len(main_d) - pm == 6 * FULL and len(land_d) - pl == 2 * FULL and len(sec_d) - ps == 4 * FULL
+          and pm == 3 * np_ and pl == np_ and ps == 2 * np_ and not log)
     summary["ok"] = ok
     with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as fh:
         fh.write(json.dumps(summary, ensure_ascii=False, indent=1))

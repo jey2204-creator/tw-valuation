@@ -33,6 +33,28 @@ def ok_csv(status, t):
     return status == 200 and (t.startswith("鄉鎮市區") or t.startswith("編號"))
 
 
+# 2026-12-17 預售不再丟舊季：最近 N 季以前、PRE_FROM(110S4)以後的季別只多抓預售 B 主檔與 B 的土地明細，
+# 一起放進 main.json／land.json。summary 的 main／land(／sec)仍然只算最近 N 季，多抓的記在 summary.pre。
+PRE_FROM = (110, 4)
+PRE_FILES = [f for f in FILES if "_lvr_land_B" in f]
+
+
+def pre_list(first):
+    y, q = PRE_FROM
+    fy, fq = (int(x) for x in first.split("S"))
+    out = []
+    while (y, q) < (fy, fq):
+        out.append(f"{y}S{q}")
+        q += 1
+        if q == 5:
+            y, q = y + 1, 1
+    return out
+
+
+def pre_count(d, pre):
+    return sum(1 for k in d if k.split("_")[0] in pre)
+
+
 def main():
     out_dir = sys.argv[1] if len(sys.argv) > 1 else "out"
     os.makedirs(out_dir, exist_ok=True)
@@ -59,8 +81,9 @@ def main():
             yy, qq = yy - 1, 4
 
     main_d, land_d, log, per = {}, {}, [], {}
-    for s in seasons:
-        for f in FILES:
+    pre_seasons = pre_list(seasons[0])
+    for s, flist in [(x, PRE_FILES) for x in pre_seasons] + [(x, FILES) for x in seasons]:
+        for f in flist:
             st, t = get(f"/DownloadSeason?season={s}&fileName={f}")
             if ok_csv(st, t):
                 (land_d if f.endswith("_land.csv") else main_d)[f"{s}_{f}"] = t
@@ -84,10 +107,13 @@ def main():
         with open(p, "w", encoding="utf-8") as fh:
             fh.write(dump(obj))
         sizes[name] = os.path.getsize(p)
-    summary = {"latest": f"{y}S{q}", "first": seasons[0], "seasons": len(seasons), "main": len(main_d), "land": len(land_d),
+    np_ = len(pre_seasons)
+    pm, pl = pre_count(main_d, pre_seasons), pre_count(land_d, pre_seasons)
+    summary = {"latest": f"{y}S{q}", "first": seasons[0], "seasons": len(seasons), "main": len(main_d) - pm, "land": len(land_d) - pl,
+               "pre": {"from": pre_seasons[0] if pre_seasons else None, "seasons": np_, "main": pm, "land": pl},
                "buildcase": len(bc), "bytes": sizes, "log": log, "buildcaseLog": bc_log, "perFile": per,
                "fetchedAt": now.strftime("%Y-%m-%d %H:%M")}
-    ok = len(main_d) == NSEASON * 2 and len(land_d) == NSEASON * 2 and not log
+    ok = len(main_d) - pm == NSEASON * 2 and len(land_d) - pl == NSEASON * 2 and pm == np_ and pl == np_ and not log
     summary["ok"] = ok
     with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as fh:
         fh.write(json.dumps(summary, ensure_ascii=False, indent=1))

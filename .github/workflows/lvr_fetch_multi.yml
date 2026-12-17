@@ -14,6 +14,10 @@ on:
       branch:
         description: "結果要放的分支(彰投＝lvr-data-chw)"
         required: true
+      full:
+        description: "完整季數(預設 20，只給測試用)"
+        required: false
+        default: "20"
 permissions:
   contents: write
 concurrency:
@@ -31,6 +35,7 @@ jobs:
       - name: 抓最近 20 季(主檔、土地明細、建案備查)
         env:
           LVR_CODES: ${{ inputs.codes }}
+          LVR_FULL: ${{ inputs.full || '20' }}
         run: python lvr/fetch_lvr_multi.py out
       - name: 壓縮並覆蓋結果分支
         run: |
