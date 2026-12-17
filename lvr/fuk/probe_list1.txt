@@ -1,0 +1,8 @@
+# 福岡行情板:e-Stat 2020 國勢調查 小地域(町丁・字)界線，福岡市 7 區，世界測地系緯度經度
+estat_40131.zip	https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=40131&coordSys=1&format=shape&downloadType=5&datum=2011
+estat_40132.zip	https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=40132&coordSys=1&format=shape&downloadType=5&datum=2011
+estat_40133.zip	https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=40133&coordSys=1&format=shape&downloadType=5&datum=2011
+estat_40134.zip	https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=40134&coordSys=1&format=shape&downloadType=5&datum=2011
+estat_40135.zip	https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=40135&coordSys=1&format=shape&downloadType=5&datum=2011
+estat_40136.zip	https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=40136&coordSys=1&format=shape&downloadType=5&datum=2011
+estat_40137.zip	https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=40137&coordSys=1&format=shape&downloadType=5&datum=2011
