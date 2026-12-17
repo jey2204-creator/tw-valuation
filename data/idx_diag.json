@@ -1,12 +1,12 @@
 {
- "at": "2026-12-17 22:09:17",
+ "at": "2026-12-17 22:23:04",
  "req": [
   {
    "tag": "twse-ohlc",
    "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json",
    "status": 200,
    "len": 999,
-   "sec": 0.7,
+   "sec": 1.0,
    "rows": 13
   },
   {
@@ -14,7 +14,7 @@
    "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json",
    "status": 200,
    "len": 1617,
-   "sec": 4.0,
+   "sec": 4.2,
    "fields": [
     "日期",
     "成交股數",
@@ -38,7 +38,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 1443,
-   "sec": 8.2,
+   "sec": 0.8,
    "fields": [
     "日期",
     "成交張數",
@@ -60,26 +60,9 @@
   {
    "tag": "tpex-ohlc-new",
    "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F12%2F01&id=&response=json",
-   "status": 525,
-   "len": 1236,
-   "sec": 14.8,
-   "rows": 0
-  },
-  {
-   "tag": "tpex-ohlc-new2",
-   "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inxh?date=2026%2F12%2F01&id=&response=json",
-   "status": 200,
-   "len": 11504,
-   "sec": 2.7,
-   "head": "<!DOCTYPE html><html lang=\"zh-Hant-tw\"><head><title>404 - 證券櫃檯買賣中心</title><meta charset=\"utf-8\"><meta na",
-   "rows": 0
-  },
-  {
-   "tag": "tpex-ohlc-old",
-   "url": "www.tpex.org.tw/web/stock/iNdex_info/inxh/Inx_result.php?l=zh-tw&d=115/12&o=json",
    "status": 200,
    "len": 976,
-   "sec": 4.9,
+   "sec": 9.7,
    "fields": [
     "日期",
     "開市",
@@ -103,7 +86,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=2y&interval=1d",
    "status": 200,
    "len": 49833,
-   "sec": 0.1,
+   "sec": 0.2,
    "rows": 501,
    "last_ts": [
     "2026-12-14 09:30:00+00:00",
@@ -143,7 +126,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=2y&interval=1d",
    "status": 200,
    "len": 47236,
-   "sec": 1.7,
+   "sec": 1.6,
    "rows": 501,
    "last_ts": [
     "2026-12-14 09:30:00+00:00",
@@ -223,7 +206,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=2y&interval=1d",
    "status": 200,
    "len": 46705,
-   "sec": 1.7,
+   "sec": 1.6,
    "rows": 501,
    "last_ts": [
     "2026-12-14 09:30:00+00:00",
@@ -263,7 +246,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=2y&interval=1d",
    "status": 200,
    "len": 49515,
-   "sec": 1.7,
+   "sec": 1.6,
    "rows": 487,
    "last_ts": [
     "2026-12-15 09:00:00+00:00",
@@ -283,7 +266,7 @@
    "url": "api.stock.naver.com/chart/domestic/index/KOSPI/day?startDateTime=202411170000&endDateTime=202612172359",
    "status": 200,
    "len": 84169,
-   "sec": 1.1,
+   "sec": 1.7,
    "keys": [
     "accumulatedTradingVolume",
     "closePrice",
@@ -309,7 +292,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10y&interval=1mo",
    "status": 200,
    "len": 13746,
-   "sec": 0.5,
+   "sec": 0.1,
    "rows": 121,
    "last_ts": [
     "2026-11-01 00:00:00+00:00",
@@ -368,7 +351,7 @@
    "tag": "yahoo-TWD=X-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/TWD%3DX?range=2y&interval=1d",
    "status": 200,
-   "len": 55820,
+   "len": 55825,
    "sec": 1.6,
    "skip": [
     "2025-01-01",
@@ -395,28 +378,28 @@
    "tag": "yahoo-TWD=X-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/TWD%3DX?range=10y&interval=1mo",
    "status": 200,
-   "len": 13898,
+   "len": 13903,
    "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-11-01 00:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-17 14:10:09+00:00"
+    "2026-12-17 14:23:36+00:00"
    ],
    "sample": [
     "2026-12-18",
     33.06,
     33.17,
     33.04,
-    33.12
+    33.11
    ]
   },
   {
    "tag": "yahoo-DX-Y.NYB-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?range=2y&interval=1d",
    "status": 200,
-   "len": 56804,
-   "sec": 1.7,
+   "len": 56802,
+   "sec": 1.6,
    "skip": [
     "2026-10-24",
     "2026-10-31",
@@ -451,21 +434,21 @@
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-17 09:00:15+00:00"
+    "2026-12-17 09:13:42+00:00"
    ],
    "sample": [
     "2026-12-17",
     106.55,
     106.57,
     106.09,
-    106.26
+    106.34
    ]
   }
  ],
  "notes": [],
  "tpex_good": {
   "val": "new",
-  "ohlc": "old"
+  "ohlc": "new"
  },
  "n": {
   "twse": 26,
