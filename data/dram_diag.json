@@ -1,52 +1,42 @@
 {
- "at": "2026-12-17 19:16",
+ "at": "2026-12-17 22:09",
  "ok": true,
  "try": [
   {
    "src": "stockanalysis",
    "url": "https://stockanalysis.com/etf/dram/holdings/",
    "status": 200,
-   "len": 98265,
+   "len": 97490,
    "lines": 25,
    "n": 11,
-   "tot": 99.87,
-   "asof": "20261216",
+   "tot": 99.88,
+   "asof": "20261217",
    "why": "",
    "head": ""
   }
  ],
  "src": "stockanalysis",
- "asof": "20261216",
+ "asof": "20261217",
  "n": 11,
- "tot": 99.87,
- "cash": 33.54,
+ "tot": 99.88,
+ "cash": 32.63,
  "unk": [],
  "shares": 11,
  "lines": [
   [
    "KRX:005930",
    "Samsung Electronics Co., Ltd.",
-   16.52,
-   15382258.0,
+   15.84,
+   15025058.0,
    [
     "kr005930",
     "s"
    ]
   ],
   [
-   "KRX:000660",
-   "SK hynix Inc.",
-   14.58,
-   2018331.0,
-   [
-    "kr000660",
-    "s"
-   ]
-  ],
-  [
    "595112103.TRS 011928 NM",
    "MICRON TECHNOLOGY, INC.-SWAP-NMRA-L",
-   13.96,
+   14.66,
    2235533.0,
    [
     "usMU",
@@ -56,7 +46,7 @@
   [
    "595112103.TRS 112131 GS",
    "MICRON TECHNOLOGY, INC.-SWAP-GOLD-L",
-   13.66,
+   14.34,
    2187659.0,
    [
     "usMU",
@@ -64,9 +54,19 @@
    ]
   ],
   [
+   "KRX:000660",
+   "SK hynix Inc.",
+   14.04,
+   1969921.0,
+   [
+    "kr000660",
+    "s"
+   ]
+  ],
+  [
    "B.0 01.05.27",
    "United States Treasury Bill 01/05/2027",
-   11.74,
+   11.43,
    1400000000.0,
    [
     null,
@@ -76,7 +76,7 @@
   [
    "6771720.TRS 112131 GS",
    "SAMSUNG ELECTRONICS -SWAP-GOLD-L",
-   8.48,
+   8.33,
    7896879.0,
    [
     "kr005930",
@@ -86,7 +86,7 @@
   [
    "6450267.TRS 112131 GS",
    "SK HYNIX INC-SWAP-GOLD-L",
-   7.73,
+   7.62,
    1069984.0,
    [
     "kr000660",
@@ -96,7 +96,7 @@
   [
    "XIB.0 01.28.27",
    "United States Treasury Bill 01/28/2027",
-   6.69,
+   6.51,
    800000000.0,
    [
     null,
@@ -106,7 +106,7 @@
   [
    "B.0 02.16.27",
    "United States Treasury Bill 02/16/2027",
-   6.26,
+   6.09,
    750000000.0,
    [
     null,
@@ -116,8 +116,8 @@
   [
    "BTMTQT8.TRS 112131 GS",
    "CXMT CORPORATION-SWAP-GOLD-L",
-   5.79,
-   115248829.0,
+   5.56,
+   113478339.0,
    [
     "cn688825",
     "w"
@@ -126,8 +126,8 @@
   [
    "STX",
    "Seagate Technology Holdings plc",
-   4.14,
-   963788.0,
+   4.41,
+   949218.0,
    [
     "usSTX",
     "s"
@@ -136,8 +136,8 @@
   [
    "WDC",
    "Western Digital Corporation",
-   3.93,
-   1492331.0,
+   4.18,
+   1469771.0,
    [
     "usWDC",
     "s"
@@ -146,7 +146,7 @@
   [
    "B.0 02.04.27",
    "United States Treasury Bill 02/04/2027",
-   3.76,
+   3.66,
    450000000.0,
    [
     null,
@@ -156,7 +156,7 @@
   [
    "B.0 02.23.27",
    "United States Treasury Bill 02/23/2027",
-   3.34,
+   3.25,
    400000000.0,
    [
     null,
@@ -166,8 +166,8 @@
   [
    "SNDK",
    "Sandisk Corporation",
-   2.81,
-   4068040.0,
+   3.01,
+   4006000.0,
    [
     "usSNDK",
     "s"
@@ -176,8 +176,8 @@
   [
    "285A.JP",
    "Kioxia Holdings Corp",
-   2.37,
-   5246442.0,
+   2.28,
+   5166072.0,
    [
     "jp285A",
     "s"
@@ -186,8 +186,8 @@
   [
    "2408.TT",
    "Nanya Technology Corp",
-   2.0,
-   28277631.0,
+   2.06,
+   27843351.0,
    [
     "2408",
     "s"
@@ -196,7 +196,7 @@
   [
    "B.0 02.11.27",
    "United States Treasury Bill 02/11/2027",
-   1.67,
+   1.63,
    200000000.0,
    [
     null,
@@ -204,30 +204,10 @@
    ]
   ],
   [
-   "MU",
-   "Micron Technology, Inc.",
-   1.24,
-   198868.0,
-   [
-    "usMU",
-    "s"
-   ]
-  ],
-  [
-   "603986.C1",
-   "GigaDevice Semiconductor Inc",
-   0.92,
-   3307931.0,
-   [
-    "cn603986",
-    "s"
-   ]
-  ],
-  [
    "2344.TT",
    "Winbond Electronics Corp",
-   0.9,
-   37781745.0,
+   0.94,
+   37201295.0,
    [
     "2344",
     "s"
@@ -236,10 +216,30 @@
   [
    "SKHY",
    "SK hynix Inc.",
-   0.84,
+   0.89,
    850000.0,
    [
     "usSKHY",
+    "s"
+   ]
+  ],
+  [
+   "603986.C1",
+   "GigaDevice Semiconductor Inc",
+   0.88,
+   3257171.0,
+   [
+    "cn603986",
+    "s"
+   ]
+  ],
+  [
+   "MU",
+   "Micron Technology, Inc.",
+   0.84,
+   127898.0,
+   [
+    "usMU",
     "s"
    ]
   ],
@@ -254,20 +254,20 @@
    ]
   ],
   [
-   "JPY",
-   "Lazard Japanese Equity ETF",
-   0.01,
-   187114861.0,
+   "TWD",
+   "NEW TAIWAN DOLLAR",
+   0,
+   20170387.0,
    [
     null,
     "c"
    ]
   ],
   [
-   "TWD",
-   "NEW TAIWAN DOLLAR",
-   0.01,
-   20170386.0,
+   "CNY",
+   "CHINESE YUAN",
+   0,
+   null,
    [
     null,
     "c"
