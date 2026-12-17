@@ -2,6 +2,7 @@
    差別：縣市(官方代碼 N 彰化縣、M 南投縣)、發布前檢查門檻、輸出檔數(NPART)。
    用法：node build_chw.js <main.json> <land.json> <輸出 data.js>
    輸出固定拆成 NPART 個檔：data.js(字典＋第一段)、data2.js…(放在同一個資料夾)。全部都要發布。 */
+/* 2026-12-17 預售保留舊季：main.json 裡比最近 20 季更早的季別只有預售 B 檔(抓檔腳本從 110S4 起多抓)，這些「只有預售的季」不做每季筆數檢查，也不算進 seasons 標示(標示＝成屋有檔的第一季)，另外記在 BUILTIN.pre。 */
 "use strict";
 var NPART=2;
 var PING = 0.3025;
@@ -89,13 +90,16 @@ function fail(msg){console.log(JSON.stringify({ok:false,error:msg}));process.exi
 var args=process.argv.slice(2).filter(function(a){return a!=='--force';});if(args.length<3)fail('用法：node build_ntp.js <main.json> <land.json> <輸出 data.js>');
 var raw,land;try{raw=JSON.parse(fs.readFileSync(args[0],'utf8'));land=JSON.parse(fs.readFileSync(args[1],'utf8'));}catch(e){fail('讀不到輸入檔或不是 JSON：'+e.message);}
 var hw=function(s){return String(s||'').replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);});};
-var C={N:'彰化縣',M:'南投縣'},CNAMES=['彰化縣','南投縣'],rows=[],seen={},perSeason={},perCS={},seasons={};
-Object.keys(raw).sort().forEach(function(k){var m=/^(\d+)S(\d)_([NM])_lvr_land_([AB])\.csv$/.exec(k);if(!m)return;var s=m[1]+'S'+m[2];seasons[s]=1;
+var C={N:'彰化縣',M:'南投縣'},CNAMES=['彰化縣','南投縣'],rows=[],seen={},perSeason={},perCS={},seasons={},seasonsA={};
+Object.keys(raw).sort().forEach(function(k){var m=/^(\d+)S(\d)_([NM])_lvr_land_([AB])\.csv$/.exec(k);if(!m)return;var s=m[1]+'S'+m[2];seasons[s]=1;if(m[4]==='A')seasonsA[s]=1;
   toRows(parseCSV(raw[k]),m[4].toLowerCase(),C[m[3]]).forEach(function(r){if(seen[r.id])return;seen[r.id]=1;rows.push(r);perSeason[s]=(perSeason[s]||0)+1;perCS[r.c+s]=(perCS[r.c+s]||0)+1;});
   raw[k]=null;});
 rows.forEach(function(r){if(!r.d)r.d='未分區';}); // 官方資料少數幾筆沒有行政區
 var sList=Object.keys(seasons).sort(function(a,b){var x=a.split('S'),y=b.split('S');return (x[0]-y[0])||(x[1]-y[1]);});
 if(!sList.length)fail('輸入檔裡沒有任何季別資料');
+/* sFull＝成屋 A 檔也有的季(完整季)；更早、只有預售的季是 sPre */
+var sFull=sList.filter(function(s){return seasonsA[s];}),sPre=sList.filter(function(s){return !seasonsA[s];});
+if(!sFull.length)fail('輸入檔裡沒有任何成屋季別');
 /* 地段：每筆成交取土地明細裡出現最多次的地段名 */
 var idSec={};
 Object.keys(land).forEach(function(k){parseCSV(land[k]).slice(2).forEach(function(r){if(r[0]&&r[1])(idSec[r[0]]=idSec[r[0]]||[]).push(r[1].trim());});land[k]=null;});
@@ -131,18 +135,23 @@ var badCancel=cancels.filter(function(r){return r.cd<r.date||Math.floor(r.cd/100
 var LIM={"彰化縣":{"min":1400,"lastMin":1500,"med":[12,50],"recentMin":1800},"南投縣":{"min":500,"lastMin":600,"med":[10,45],"recentMin":700}},TOTAL=[70000, 250000];
 var byCounty={},problems=[];
 CNAMES.forEach(function(c){var all=rows.filter(function(r){return r.c===c;}),rc=recent.filter(function(r){return r.c===c;}),n=all.length,m=median(rc.map(function(r){return r.unit;}))/10000,L=LIM[c];
-  var minS=null,minN=Infinity;sList.forEach(function(s){var v=perCS[c+s]||0;if(v<minN){minN=v;minS=s;}});
+  var minS=null,minN=Infinity;sFull.forEach(function(s){var v=perCS[c+s]||0;if(v<minN){minN=v;minS=s;}});
   var secPct=+(all.filter(function(r){return r.sn;}).length/Math.max(1,n)*100).toFixed(1);
   byCounty[c]={rows:n,lastSeasonRows:perCS[c+last]||0,minSeason:minS,minSeasonRows:minN,recent12mMedianWanPerPing:+m.toFixed(1),recent12mCount:rc.length,sectionPct:secPct};
   if(!n){problems.push(c+' 完全沒有資料（檔案可能沒抓到）');return;}
-  sList.forEach(function(s){if((perCS[c+s]||0)<L.min)problems.push(c+' '+s+' 只有 '+(perCS[c+s]||0)+' 筆，少於 '+L.min);});
+  sFull.forEach(function(s){if((perCS[c+s]||0)<L.min)problems.push(c+' '+s+' 只有 '+(perCS[c+s]||0)+' 筆，少於 '+L.min);});
   if((perCS[c+last]||0)<L.lastMin)problems.push(c+' 最新一季 '+last+' 只有 '+(perCS[c+last]||0)+' 筆，少於 '+L.lastMin);
   if(!(m>=L.med[0]&&m<=L.med[1]))problems.push(c+' 近 12 個月單價中位數 '+m.toFixed(1)+' 萬／坪 不在 '+L.med[0]+'～'+L.med[1]+' 的合理範圍');
   if(rc.length<L.recentMin)problems.push(c+' 近 12 個月有效成交只有 '+rc.length+' 筆，少於 '+L.recentMin);
   if(secPct<90)problems.push(c+' 只有 '+secPct+'% 的成交對得到地段，少於 90%（土地明細檔 *_land.csv 可能沒抓到）');});
 var dists={};rows.forEach(function(r){var k=r.c+r.d;dists[k]=(dists[k]||0)+1;});
-var summary={ok:true,seasons:sList.length,first:sList[0],last:last,rows:rows.length,lastSeasonRows:perSeason[last]||0,latestTradeMonth:latest,districts:Object.keys(dists).length,byCounty:byCounty,presaleTrackable:track.length,cancels:cancels.length,cancelPct:+(cancels.length/Math.max(1,track.length)*100).toFixed(2)};
-if(sList.length<16)problems.push('季數只有 '+sList.length+'，少於 16');
+var summary={ok:true,seasons:sFull.length,first:sFull[0],last:last,rows:rows.length,lastSeasonRows:perSeason[last]||0,latestTradeMonth:latest,districts:Object.keys(dists).length,byCounty:byCounty,presaleTrackable:track.length,cancels:cancels.length,cancelPct:+(cancels.length/Math.max(1,track.length)*100).toFixed(2)};
+if(sFull.length<16)problems.push('季數只有 '+sFull.length+'，少於 16');
+/* 只有預售的季：要排在所有完整季之前、季別連續、每季至少要有預售成交 */
+if(sPre.length){summary.presaleFirst=sPre[0];summary.presaleOnlySeasons=sPre.length;summary.presaleOnlyRows=sPre.reduce(function(n,s){return n+(perSeason[s]||0);},0);
+  if(sList.indexOf(sFull[0])!==sPre.length)problems.push('只有預售的季('+sPre.join('、')+')沒有全部排在完整季之前，可能有成屋檔沒抓到');
+  sPre.forEach(function(s){if(!(perSeason[s]>0))problems.push('只有預售的季 '+s+' 沒有任何預售成交');});}
+for(var gi=1;gi<sList.length;gi++){var ga=sList[gi-1].split('S'),gb=sList[gi].split('S');if((+gb[0])*4+(+gb[1])-((+ga[0])*4+(+ga[1]))!==1)problems.push('季別不連續：'+sList[gi-1]+' 之後是 '+sList[gi]);}
 if(rows.length<TOTAL[0]||rows.length>TOTAL[1])problems.push('總筆數 '+rows.length+' 不在 '+TOTAL[0]+'～'+TOTAL[1]+' 的合理範圍');
 if(latest<lastStartYm)problems.push('最新交易月份 '+latest+' 早於最新一季的起始月 '+lastStartYm);
 if(summary.districts<37||summary.districts>41)problems.push('鄉鎮市區數 '+summary.districts+' 不合理(應該約 39 個，另有各縣市的未分區)');
@@ -164,7 +173,7 @@ var out=rows.map(function(r){var a=[r.id,ix('c',r.c),ix('d',r.d),r.k==='b'?1:0,i
   return a;});
 rows=null;
 var label=function(s){var q=s.split('S');return q[0]+'年第'+q[1]+'季';};
-var body={seasons:label(sList[0])+'至'+label(last),dict:dict,rows:[]},per=Math.ceil(out.length/NPART),enc=function(o){return JSON.stringify(o).replace(/</g,'\\u003c');},files=[],maxB=0;
+var body=sPre.length?{seasons:label(sFull[0])+'至'+label(last),pre:label(sPre[0]),dict:dict,rows:[]}:{seasons:label(sFull[0])+'至'+label(last),dict:dict,rows:[]},per=Math.ceil(out.length/NPART),enc=function(o){return JSON.stringify(o).replace(/</g,'\\u003c');},files=[],maxB=0;
 for(var pi=0;pi<NPART;pi++){var part=out.slice(pi*per,(pi+1)*per),fn=pi?args[2].replace(/\.js$/,(pi+1)+'.js'):args[2];
   if(pi===0){body.rows=part;fs.writeFileSync(fn,'window.BUILTIN='+enc(body)+';');}
   else fs.writeFileSync(fn,'window.BUILTIN.rows=window.BUILTIN.rows.concat('+enc(part)+');');
