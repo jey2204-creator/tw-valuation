@@ -24,7 +24,10 @@ def seasons(a, b):
 
 
 def main():
+    global FILES
     out_dir, a, b = sys.argv[1], sys.argv[2], sys.argv[3]
+    if len(sys.argv) > 4 and sys.argv[4] == "B":  # 2026-12-17:檢查舊的預售檔用(第 4 個參數 B)
+        FILES = [f.replace("_A", "_B") for f in FILES]
     os.makedirs(out_dir, exist_ok=True)
     main_d, land_d, log, rows = {}, {}, [], {}
     for s in seasons(a, b):

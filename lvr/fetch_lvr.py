@@ -10,6 +10,10 @@
   - out/buildcase.json：預售屋建案備查主檔 i／q／p_lvr_buildcase.csv（建設公司對照用，非必要）
   - out/summary.json：季別、筆數、檔案大小、抓不到的檔案
 任何主檔或土地明細抓不到就以非 0 結束，不產生不完整的資料。
+
+2026-12-17 起(預售不再丟舊季)：20 季以前、PRE_FROM(110S4，預售即時申報與建案備查上路後的第一個完整季)以後的季別，
+只多抓預售 B 主檔與 B 的土地明細，一起放進 main.json／land.json。summary 的 main／land／sec 仍然只算最近 20 季
+(120／40／80)，多抓的另外記在 summary.pre。環境變數 LVR_FULL 可以改「完整季數」(預設 20，只給測試用)。
 """
 import datetime, json, os, sys, time, urllib.request
 
@@ -18,6 +22,9 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 FILES = ["I_lvr_land_A.csv", "I_lvr_land_B.csv", "Q_lvr_land_A.csv", "Q_lvr_land_B.csv", "P_lvr_land_A.csv", "P_lvr_land_B.csv",
          "I_lvr_land_A_land.csv", "I_lvr_land_B_land.csv", "Q_lvr_land_A_land.csv", "Q_lvr_land_B_land.csv",
          "P_lvr_land_A_land.csv", "P_lvr_land_B_land.csv"]
+PRE_FROM = (110, 4)
+PRE_FILES = [f for f in FILES if "_B" in f]
+FULL = int(os.environ.get("LVR_FULL", "20"))
 
 
 def get(path, tries=4):
@@ -56,23 +63,38 @@ def main():
             y, q = y - 1, 4
         tries += 1
     seasons, yy, qq = [], y, q
-    for _ in range(20):
+    for _ in range(FULL):
         seasons.insert(0, f"{yy}S{qq}")
         qq -= 1
         if qq == 0:
             yy, qq = yy - 1, 4
 
+    # 20 季以前只保留預售：從 PRE_FROM 到 seasons[0] 的前一季
+    pre_seasons, py, pq = [], PRE_FROM[0], PRE_FROM[1]
+    fy, fq = (int(x) for x in seasons[0].split("S"))
+    while (py, pq) < (fy, fq):
+        pre_seasons.append(f"{py}S{pq}")
+        pq += 1
+        if pq == 5:
+            py, pq = py + 1, 1
+
     main_d, land_d, sec_d, log = {}, {}, {}, []
-    for s in seasons:
-        for f in FILES:
+    pre_n = {"main": 0, "land": 0, "sec": 0}
+    for s, flist, pre in [(s, PRE_FILES, True) for s in pre_seasons] + [(s, FILES, False) for s in seasons]:
+        for f in flist:
             st, t = get(f"/DownloadSeason?season={s}&fileName={f}")
             if ok_csv(st, t):
                 if f.startswith("I_") and f.endswith("_land.csv"):
                     land_d[f"{s}_{f}"] = t
+                    kind = "land"
                 elif f.endswith("_land.csv"):
                     sec_d[f"{s}_{f}"] = t
+                    kind = "sec"
                 else:
                     main_d[f"{s}_{f}"] = t
+                    kind = "main"
+                if pre:
+                    pre_n[kind] += 1
             else:
                 log.append([s, f, st, t[:40]])
             time.sleep(0.2)
@@ -96,10 +118,13 @@ def main():
         with open(p, "w", encoding="utf-8") as fh:
             fh.write(dump(obj))
         sizes[name] = os.path.getsize(p)
-    summary = {"latest": f"{y}S{q}", "first": seasons[0], "seasons": len(seasons), "main": len(main_d), "land": len(land_d),
-               "sec": len(sec_d), "buildcase": len(bc), "bytes": sizes, "log": log, "buildcaseLog": bc_log,
-               "fetchedAt": now.strftime("%Y-%m-%d %H:%M")}
-    ok = len(main_d) == 120 and len(land_d) == 40 and len(sec_d) == 80 and not log
+    np_ = len(pre_seasons)
+    summary = {"latest": f"{y}S{q}", "first": seasons[0], "seasons": len(seasons), "main": len(main_d) - pre_n["main"],
+               "land": len(land_d) - pre_n["land"], "sec": len(sec_d) - pre_n["sec"], "buildcase": len(bc),
+               "pre": {"from": pre_seasons[0] if pre_seasons else None, "seasons": np_, **pre_n},
+               "bytes": sizes, "log": log, "buildcaseLog": bc_log, "fetchedAt": now.strftime("%Y-%m-%d %H:%M")}
+    ok = (summary["main"] == 6 * FULL and summary["land"] == 2 * FULL and summary["sec"] == 4 * FULL
+          and pre_n == {"main": 3 * np_, "land": np_, "sec": 2 * np_} and not log)
     summary["ok"] = ok
     with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as fh:
         fh.write(json.dumps(summary, ensure_ascii=False, indent=1))

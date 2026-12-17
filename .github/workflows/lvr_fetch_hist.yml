@@ -16,6 +16,14 @@ on:
         description: "結束季別"
         required: false
         default: "110S3"
+      kind:
+        description: "A 成屋(預設)或 B 預售(檢查用)"
+        required: false
+        default: "A"
+      branch:
+        description: "結果要放的分支"
+        required: false
+        default: "lvr-hist"
 permissions:
   contents: write
 concurrency:
@@ -31,16 +39,17 @@ jobs:
         with:
           python-version: "3.12"
       - name: 抓舊季別成屋主檔與土地明細
-        run: python lvr/fetch_lvr_hist.py out "${{ inputs.from }}" "${{ inputs.to }}"
+        run: python lvr/fetch_lvr_hist.py out "${{ inputs.from }}" "${{ inputs.to }}" "${{ inputs.kind || 'A' }}"
       - name: 壓縮並覆蓋 lvr-hist 分支
         run: |
           cd out
           gzip -9 -n main.json land.json
           echo '${{ inputs.tag }}' > tag.txt
           ls -la
-          git init -q -b lvr-hist
+          BR="${{ inputs.branch || 'lvr-hist' }}"
+          git init -q -b "$BR"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -q -m "lvr hist ${{ inputs.tag }}"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" lvr-hist:lvr-hist
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$BR:$BR"
