@@ -1,0 +1,198 @@
+{
+ "fetched": "2026-12-17T15:55Z",
+ "problems": [],
+ "list": {
+  "https://www.cathay-red.com.tw/tw/About/House": [
+   200,
+   70336
+  ],
+  "https://www.cathay-red.com.tw/tw/About/House?page=2": [
+   200,
+   53529
+  ]
+ },
+ "files": {
+  "2021Q4": {
+   "url": "https://www.cathay-red.com.tw/Content/Upload/files/about/about-house/report/2021/110report_Q4.pdf",
+   "status": 200,
+   "pdf": 8039590,
+   "text": 62492,
+   "pages": 126,
+   "rc": 0,
+   "hit": 9
+  },
+  "2022Q1": {
+   "url": "https://www.cathay-red.com.tw/Content/Upload/files/about/about-house/report/2022/111report_Q1.pdf",
+   "status": 200,
+   "pdf": 4342193,
+   "text": 64512,
+   "pages": 109,
+   "rc": 0,
+   "hit": 10
+  },
+  "2022Q2": {
+   "url": "https://www.cathay-red.com.tw/Content/Upload/files/about/about-house/report/2022/111report_Q2.pdf",
+   "status": 200,
+   "pdf": 6132998,
+   "text": 45167,
+   "pages": 112,
+   "rc": 0,
+   "hit": 9
+  },
+  "2022Q3": {
+   "url": "https://www.cathay-red.com.tw/Content/Upload/files/about/about-house/report/2022/111report_Q3.pdf",
+   "status": 200,
+   "pdf": 6168087,
+   "text": 46317,
+   "pages": 112,
+   "rc": 0,
+   "hit": 9
+  },
+  "2022Q4": {
+   "url": "https://www.cathay-red.com.tw/Content/Upload/files/about/about-house/report/2022/111report_Q4.pdf",
+   "status": 200,
+   "pdf": 6891455,
+   "text": 59825,
+   "pages": 124,
+   "rc": 0,
+   "hit": 9
+  },
+  "2023Q1": {
+   "url": "https://www.cathay-red.com.tw/Content/Upload/files/about/about-house/report/2023/112report_Q1.pdf",
+   "status": 200,
+   "pdf": 9651148,
+   "text": 47465,
+   "pages": 114,
+   "rc": 0,
+   "hit": 10
+  },
+  "2023Q2": {
+   "url": "https://www.cathay-red.com.tw/Content/Upload/files/about/about-house/report/2023/112report_Q2.pdf",
+   "status": 200,
+   "pdf": 8912392,
+   "text": 51340,
+   "pages": 115,
+   "rc": 0,
+   "hit": 10
+  },
+  "2023Q3": {
+   "url": "https://www.cathay-red.com.tw/Content/Upload/files/about/about-house/report/2023/112report_Q3.pdf",
+   "status": 200,
+   "pdf": 8156606,
+   "text": 46342,
+   "pages": 113,
+   "rc": 0,
+   "hit": 10
+  },
+  "2023Q4": {
+   "url": "https://www.cathay-red.com.tw/Content/Upload/files/about/about-house/report/2024/112report_Q4.pdf",
+   "status": 200,
+   "pdf": 8457697,
+   "text": 57503,
+   "pages": 124,
+   "rc": 0,
+   "hit": 10
+  },
+  "2024Q1": {
+   "url": "https://www.cathay-red.com.tw/Content/Upload/files/about/about-house/report/2024/113report_Q1.pdf",
+   "status": 200,
+   "pdf": 7667581,
+   "text": 45842,
+   "pages": 112,
+   "rc": 0,
+   "hit": 9
+  },
+  "2024Q2": {
+   "url": "https://www.cathay-red.com.tw/Content/Upload/files/about/about-house/report/2024/113report_Q2.pdf",
+   "status": 200,
+   "pdf": 6327942,
+   "text": 47253,
+   "pages": 114,
+   "rc": 0,
+   "hit": 10
+  },
+  "2024Q3": {
+   "url": "https://www.cathay-red.com.tw/Content/Upload/files/about/about-house/report/2024/113report_Q3.pdf",
+   "status": 200,
+   "pdf": 6175346,
+   "text": 46507,
+   "pages": 113,
+   "rc": 0,
+   "hit": 10
+  },
+  "2024Q4": {
+   "url": "https://www.cathay-red.com.tw/Content/Upload/files/about/about-house/report/2025/113report_Q4.pdf",
+   "status": 200,
+   "pdf": 6693807,
+   "text": 59440,
+   "pages": 123,
+   "rc": 0,
+   "hit": 10
+  },
+  "2025Q1": {
+   "url": "https://www.cathay-red.com.tw/Content/Upload/files/about/about-house/report/2025/114report_Q1.pdf",
+   "status": 200,
+   "pdf": 6075177,
+   "text": 45471,
+   "pages": 112,
+   "rc": 0,
+   "hit": 10
+  },
+  "2025Q2": {
+   "url": "https://www.cathay-red.com.tw/Content/Upload/files/about/about-house/report/2025/114report_Q2.pdf",
+   "status": 200,
+   "pdf": 6192687,
+   "text": 45226,
+   "pages": 112,
+   "rc": 0,
+   "hit": 10
+  },
+  "2025Q3": {
+   "url": "https://www.cathay-red.com.tw/Content/Upload/files/about/news/2025/1030/114report_Q3.pdf",
+   "status": 200,
+   "pdf": 5871082,
+   "text": 45351,
+   "pages": 112,
+   "rc": 0,
+   "hit": 10
+  },
+  "2025Q4": {
+   "url": "https://www.cathay-red.com.tw/Content/Upload/files/about/about-house/report/2025/114report_Q4.pdf",
+   "status": 200,
+   "pdf": 6383700,
+   "text": 60082,
+   "pages": 123,
+   "rc": 0,
+   "hit": 10
+  },
+  "2026Q1": {
+   "url": "https://www.cathay-red.com.tw/Content/Upload/files/about/about-house/report/2026/115report_Q1.pdf",
+   "status": 200,
+   "pdf": 5974468,
+   "text": 47782,
+   "pages": 112,
+   "rc": 0,
+   "hit": 10
+  },
+  "2026Q2": {
+   "url": "https://www.cathay-red.com.tw/Content/Upload/files/about/about-house/report/2026/115report_Q2.pdf",
+   "status": 200,
+   "pdf": 4542732,
+   "text": 71275,
+   "pages": 110,
+   "rc": 0,
+   "hit": 10
+  },
+  "2026Q3": {
+   "url": "https://www.cathay-red.com.tw/Content/Upload/files/about/about-house/report/2026/115report_Q3.pdf",
+   "status": 200,
+   "pdf": 8214293,
+   "text": 47906,
+   "pages": 112,
+   "rc": 0,
+   "hit": 10
+  }
+ },
+ "found": 63,
+ "latest": "2026Q3"
+}
