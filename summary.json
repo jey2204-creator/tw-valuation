@@ -1,0 +1,58 @@
+{
+ "estat_40131.zip": {
+  "url": "https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=40131&coordSys=1&format=shape&downloadType=5&datum=2011",
+  "status": 200,
+  "ctype": "application/octet-stream",
+  "size": 255508,
+  "final": "https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=40131&coordSys=1&format=shape&downloadType=5&datum=2011",
+  "sec": 2.3
+ },
+ "estat_40132.zip": {
+  "url": "https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=40132&coordSys=1&format=shape&downloadType=5&datum=2011",
+  "status": 200,
+  "ctype": "application/octet-stream",
+  "size": 140571,
+  "final": "https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=40132&coordSys=1&format=shape&downloadType=5&datum=2011",
+  "sec": 1.8
+ },
+ "estat_40133.zip": {
+  "url": "https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=40133&coordSys=1&format=shape&downloadType=5&datum=2011",
+  "status": 200,
+  "ctype": "application/octet-stream",
+  "size": 100071,
+  "final": "https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=40133&coordSys=1&format=shape&downloadType=5&datum=2011",
+  "sec": 1.5
+ },
+ "estat_40134.zip": {
+  "url": "https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=40134&coordSys=1&format=shape&downloadType=5&datum=2011",
+  "status": 200,
+  "ctype": "application/octet-stream",
+  "size": 140578,
+  "final": "https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=40134&coordSys=1&format=shape&downloadType=5&datum=2011",
+  "sec": 1.6
+ },
+ "estat_40135.zip": {
+  "url": "https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=40135&coordSys=1&format=shape&downloadType=5&datum=2011",
+  "status": 200,
+  "ctype": "application/octet-stream",
+  "size": 232751,
+  "final": "https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=40135&coordSys=1&format=shape&downloadType=5&datum=2011",
+  "sec": 1.6
+ },
+ "estat_40136.zip": {
+  "url": "https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=40136&coordSys=1&format=shape&downloadType=5&datum=2011",
+  "status": 200,
+  "ctype": "application/octet-stream",
+  "size": 75615,
+  "final": "https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=40136&coordSys=1&format=shape&downloadType=5&datum=2011",
+  "sec": 1.4
+ },
+ "estat_40137.zip": {
+  "url": "https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=40137&coordSys=1&format=shape&downloadType=5&datum=2011",
+  "status": 200,
+  "ctype": "application/octet-stream",
+  "size": 172601,
+  "final": "https://www.e-stat.go.jp/gis/statmap-search/data?dlserveyId=A002005212020&code=40137&coordSys=1&format=shape&downloadType=5&datum=2011",
+  "sec": 1.7
+ }
+}
