@@ -1,0 +1,36 @@
+name: 香港官方統計板 抓開放資料
+run-name: lvr hk fetch ${{ inputs.tag }}
+# 差餉物業估價署、土地註冊處、民政事務總署(DATA.GOV.HK)。結果覆蓋到分支 lvr-data-hk(單一 commit，不動 main)。手動或排程觸發。
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "識別字"
+        required: false
+        default: "manual"
+permissions:
+  contents: write
+concurrency:
+  group: lvr-fetch-hk
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python lvr/fetch_hk.py out
+      - name: 覆蓋 lvr-data-hk 分支
+        run: |
+          cd out
+          echo '${{ inputs.tag }}' > tag.txt
+          ls -la
+          git init -q -b lvr-data-hk
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "lvr hk data ${{ inputs.tag }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" lvr-data-hk:lvr-data-hk
