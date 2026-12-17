@@ -1,0 +1,40 @@
+name: 香港行情板 資料來源實測
+run-name: lvr hk probe ${{ inputs.tag }}
+# 香港行情板第 1 步:依 lvr/hk/probe_list.txt 逐一抓，結果覆蓋到分支 lvr-hk-probe(單一 commit，不動 main)。手動執行。
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "識別字"
+        required: false
+        default: "manual"
+      list:
+        description: "清單檔"
+        required: false
+        default: "lvr/hk/probe_list.txt"
+permissions:
+  contents: write
+concurrency:
+  group: lvr-hk-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python lvr/hk/probe.py out ${{ inputs.list }}
+      - name: 覆蓋 lvr-hk-probe 分支
+        run: |
+          cd out
+          echo '${{ inputs.tag }}' > tag.txt
+          ls -la
+          git init -q -b lvr-hk-probe
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "hk probe ${{ inputs.tag }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" lvr-hk-probe:lvr-hk-probe
