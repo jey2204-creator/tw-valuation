@@ -1,3 +1,12 @@
+<style>
+.tmwrap{position:relative;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg,#f6f8fb)}
+#tmap{display:block;width:100%;height:auto;max-height:78vh}
+#tmap path.tw{stroke:#fff;stroke-width:.6;cursor:pointer;vector-effect:non-scaling-stroke}
+#tmap path.tw:hover,#tmap path.tw.sel{stroke:#111;stroke-width:2}
+#tmap path.wd{fill:none;stroke:#334155;stroke-width:1.6;pointer-events:none;vector-effect:non-scaling-stroke}
+#tmap text{pointer-events:none;paint-order:stroke;stroke:#fff;fill:#111;text-anchor:middle}
+#tmap text.wn{cursor:pointer;pointer-events:auto;font-weight:700}
+</style>
 <body>
 <div class="wrap">
 <div id="betaBanner" style="background:#b45309;color:#fff;padding:6px 10px;border-radius:6px;margin:0 0 -8px;font-size:13px">🧪 Beta 測試版(福岡行情板 Beta:確認沒問題才會更新到正式版)</div>
@@ -20,6 +29,18 @@
   </div>
 
   <div class="tiles" id="tiles"></div>
+
+  <section class="panel" id="tmPanel">
+    <div class="scope"><h2 id="tmTitle">町丁地段行情圖</h2><button id="tmAll" hidden>看全市</button></div>
+    <div class="bar" style="margin-bottom:8px">
+      <div class="grp" id="tmMGrp"><span>指標</span><button data-m="m">單價</button><button data-m="chg">漲跌</button><button data-m="n">筆數</button></div>
+      <div class="grp" id="tmPGrp"><span>期間</span><button data-p="4">近 1 年</button><button data-p="8">近 2 年</button><button data-p="20">近 5 年</button></div>
+    </div>
+    <div class="tmwrap"><svg id="tmap" role="img" aria-label="福岡市町丁地段行情圖"></svg></div>
+    <div class="legend" id="tmLeg"></div>
+    <div id="tmInfo" class="read">點地圖上的町看行情;點區的名字或上面的 7 區地圖可以放大到那一區</div>
+    <p class="note" id="tmNote"></p>
+  </section>
 
   <div class="two">
     <section class="panel">
@@ -96,12 +117,13 @@
 
 <script src="data.js"></script>
 <script src="geo.js"></script>
+<script src="towns.js"></script>
 <script>
 (function(){
 "use strict";
 var D=window.FKD,G=window.FKGEO,R=D.rec,QM=D.meta.qmax,Q0=2005*4+2;
 var KN=["中古公寓","透天","土地"],SN=["問卷","成約"];
-var LS="fkStat",st={kind:0,src:"all",unit:"tw",rate:0.204,excl:true,ward:-1,rng:20,line:"city",extra:[],tw:8,tn:5,ly:8,town:null,stn:-1,q:"",sortT:{k:"n",d:-1},show:100};
+var LS="fkStat",st={tmM:"m",tmP:8,kind:0,src:"all",unit:"tw",rate:0.204,excl:true,ward:-1,rng:20,line:"city",extra:[],tw:8,tn:5,ly:8,town:null,stn:-1,q:"",sortT:{k:"n",d:-1},show:100};
 try{var sv=JSON.parse(localStorage.getItem(LS)||"{}");["unit","rate","excl","src"].forEach(function(k){if(sv[k]!==undefined)st[k]=sv[k];});}catch(e){}
 function save(){try{localStorage.setItem(LS,JSON.stringify({unit:st.unit,rate:st.rate,excl:st.excl,src:st.src}));}catch(e){}}
 var $=function(id){return document.getElementById(id);};
@@ -124,11 +146,11 @@ function inQ(x,from,to){return x[12]>from&&x[12]<=to;}
 /* 控制列 */
 function bindGrp(id,attr,key,num){var g=$(id);g.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var v=b.dataset[attr];st[key]=num?+v:v;if(key==="kind"){st.town=null;st.stn=-1;}if(key==="src"||key==="unit")save();st.show=100;render();});}
 bindGrp("kindGrp","k","kind",1);bindGrp("srcGrp","s","src",0);bindGrp("unitGrp","u","unit",0);bindGrp("rngGrp","r","rng",1);bindGrp("lineGrp","l","line",0);
-bindGrp("twGrp","y","tw",1);bindGrp("tnGrp","n","tn",1);bindGrp("lyGrp","y","ly",1);
-function syncBtns(){[["kindGrp","k","kind"],["srcGrp","s","src"],["unitGrp","u","unit"],["rngGrp","r","rng"],["lineGrp","l","line"],["twGrp","y","tw"],["tnGrp","n","tn"],["lyGrp","y","ly"]].forEach(function(a){$(a[0]).querySelectorAll("button").forEach(function(b){b.classList.toggle("on",String(b.dataset[a[1]])===String(st[a[2]]));});});}
+bindGrp("twGrp","y","tw",1);bindGrp("tmMGrp","m","tmM",0);bindGrp("tmPGrp","p","tmP",1);bindGrp("tnGrp","n","tn",1);bindGrp("lyGrp","y","ly",1);
+function syncBtns(){[["tmMGrp","m","tmM"],["tmPGrp","p","tmP"],["kindGrp","k","kind"],["srcGrp","s","src"],["unitGrp","u","unit"],["rngGrp","r","rng"],["lineGrp","l","line"],["twGrp","y","tw"],["tnGrp","n","tn"],["lyGrp","y","ly"]].forEach(function(a){$(a[0]).querySelectorAll("button").forEach(function(b){b.classList.toggle("on",String(b.dataset[a[1]])===String(st[a[2]]));});});}
 $("rate").value=st.rate;$("rate").addEventListener("change",function(){var v=+this.value;if(v>0.05&&v<1){st.rate=v;save();render();}else this.value=st.rate;});
 $("excl").checked=st.excl;$("excl").addEventListener("change",function(){st.excl=this.checked;save();render();});
-$("clrWard").addEventListener("click",function(){setWard(-1);});
+$("clrWard").addEventListener("click",function(){setWard(-1);});$("tmAll").addEventListener("click",function(){setWard(-1);});
 $("clrList").addEventListener("click",function(){st.town=null;st.stn=-1;st.q="";$("q").value="";st.show=100;renderList();});
 $("q").addEventListener("input",function(){st.q=this.value.trim();st.show=100;renderList();});
 $("moreBtn").addEventListener("click",function(){st.show+=100;renderList();});
@@ -225,7 +247,7 @@ function renderTowns(S){
   if(!rows.length)h+='<tr><td colspan="10" class="note">這個條件下沒有町達到最少筆數</td></tr>';
   $("townTbl").innerHTML=h+"</tbody>";
   $("townTbl").querySelectorAll("th[data-k]").forEach(function(th){function go(){var k=th.dataset.k;if(st.sortT.k===k)st.sortT.d*=-1;else st.sortT={k:k,d:(k==="t"||k==="s"||k==="w")?1:-1};renderTowns(S);}th.addEventListener("click",go);th.addEventListener("keydown",function(e){if(e.key==="Enter")go();});});
-  $("townTbl").querySelectorAll("tr.row").forEach(function(r){r.addEventListener("click",function(){st.town=r.dataset.k;st.stn=-1;st.show=100;renderList();$("listPanel").scrollIntoView({behavior:"smooth"});});});
+  $("townTbl").querySelectorAll("tr.row").forEach(function(r){r.addEventListener("click",function(){st.town=r.dataset.k;st.townName=null;st.stn=-1;st.show=100;renderList();$("listPanel").scrollIntoView({behavior:"smooth"});});});
   $("townTitle").textContent=(st.ward<0?"福岡市":D.wards[st.ward])+" 町排行("+KN[st.kind]+","+rows.length+" 個町)";
 }
 
@@ -251,9 +273,10 @@ function renderSt(S){
 }
 
 /* 逐筆 */
+function townHas(x){var p=st.town.split("|");return x[2]===+p[0]&&p[1].split(",").indexOf(String(x[3]))>=0;}
 function listRows(){
   var S=scopeRec(),q=st.q;
-  return S.filter(function(x){if(st.ly&&!inQ(x,QM-st.ly,QM))return false;if(st.town&&(x[2]+"|"+x[3])!==st.town)return false;if(st.stn>=0&&x[4]!==st.stn)return false;
+  return S.filter(function(x){if(st.ly&&!inQ(x,QM-st.ly,QM))return false;if(st.town&&!townHas(x))return false;if(st.stn>=0&&x[4]!==st.stn)return false;
     if(q){var t=D.towns[x[3]],s=x[4]>=0?D.stations[x[4]]:"";if(t.indexOf(q)<0&&s.indexOf(q)<0)return false;}return true;});
 }
 function rowCells(x){
@@ -269,7 +292,7 @@ function renderList(){
   L.slice(0,st.show).forEach(function(x){var c=rowCells(x);h+="<tr>"+c.map(function(v,i){return keep[i]?"<td"+((i===4||i===5)?' class="num"':"")+">"+esc(v)+"</td>":"";}).join("")+"</tr>";});
   $("listTbl").innerHTML=h+"</tbody>";
   $("moreBtn").hidden=L.length<=st.show;
-  var tag=st.town?D.towns[+st.town.split("|")[1]]+"("+D.wards[+st.town.split("|")[0]]+")":st.stn>=0?D.stations[st.stn]+" 站":(st.ward<0?"福岡市":D.wards[st.ward]);
+  var tag=st.town?(st.townName||D.towns[+st.town.split("|")[1].split(",")[0]])+"("+D.wards[+st.town.split("|")[0]]+")":st.stn>=0?D.stations[st.stn]+" 站":(st.ward<0?"福岡市":D.wards[st.ward]);
   $("listTitle").textContent="逐筆明細:"+tag+" · "+KN[st.kind];
   $("listNote").textContent="共 "+L.length.toLocaleString()+" 筆，顯示 "+Math.min(L.length,st.show).toLocaleString()+" 筆;依季別新到舊。";
   $("clrList").hidden=!(st.town||st.stn>=0);
@@ -279,9 +302,49 @@ $("csvBtn").addEventListener("click",function(){var L=listRows();L.sort(function
   var lines=[hd.join(",")].concat(L.map(function(x){var u=up(x);return [qn(x[12]),SN[x[1]],D.wards[x[2]],D.towns[x[3]],x[6],isFinite(u)?Math.round(u):"",x[7],x[8]>0?x[8]:"",D.layouts[x[11]],x[9]>0?x[9]:"",D.structs[x[10]],x[4]>=0?D.stations[x[4]]:"",x[5]>=0?x[5]:"",D.plans[x[13]],D.notes[x[14]]].map(function(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(",");}));
   var blob=new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="fukuoka_"+KN[st.kind]+".csv";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);});
 
+/* 町丁地段行情圖 */
+var TM=window.FKTOWN,SEQ=["#fff5d6","#fde3a0","#fcc373","#f99a4e","#ec6a36","#cf3e2a","#9e1f1f"],DIV=["#1d4ed8","#60a5fa","#bfdbfe","#f1f5f9","#fecaca","#f87171","#b91c1c"];
+function tmStats(){
+  var P=st.tmP,idx={};TM.towns.forEach(function(t,i){t.t.forEach(function(k){idx[t.w+"|"+k]=i;});});
+  var cur=TM.towns.map(function(){return [];}),prev=TM.towns.map(function(){return [];});
+  R.forEach(function(x){if(!base(x))return;var i=idx[x[2]+"|"+x[3]];if(i===undefined)return;var u=up(x);if(!isFinite(u))return;
+    if(inQ(x,QM-P,QM))cur[i].push([u,x]);else if(inQ(x,QM-2*P,QM-P))prev[i].push(u);});
+  return TM.towns.map(function(t,i){var c=cur[i],m=med(c.map(function(a){return a[0];})),pm=med(prev[i]);
+    return {n:c.length,m:c.length>=3?m:NaN,chg:(c.length>=3&&prev[i].length>=3)?m/pm-1:NaN,age:med(agesOf(c.map(function(a){return a[1];}))),pn:prev[i].length};});
+}
+function qbins(vals,k){vals=vals.slice().sort(function(a,b){return a-b;});var b=[];for(var i=1;i<k;i++)b.push(vals[Math.floor(vals.length*i/k)]);return b;}
+function renderTownMap(){
+  var S=tmStats(),M=st.tmM,vals=S.map(function(s){return s[M];}).filter(function(v){return isFinite(v)&&(M!=="n"||v>0);});
+  var col;
+  if(M==="chg"){var cut=[-0.15,-0.05,-0.01,0.01,0.05,0.15];col=function(v){if(!isFinite(v))return "#e5e7eb";var i=0;while(i<cut.length&&v>cut[i])i++;return DIV[i];};
+    $("tmLeg").innerHTML=["< -15%","-15~-5%","-5~-1%","持平","+1~5%","+5~15%","> +15%"].map(function(l,i){return '<span><i style="background:'+DIV[i]+'"></i>'+l+'</span>';}).join("")+'<span><i style="background:#e5e7eb"></i>樣本不足</span>';}
+  else{var bins=qbins(vals,7);col=function(v){if(!isFinite(v)||(M==="n"&&!v))return "#e5e7eb";var i=0;while(i<bins.length&&v>=bins[i])i++;return SEQ[i];};
+    var edges=[Math.min.apply(null,vals)].concat(bins).concat([Math.max.apply(null,vals)]);
+    var f=M==="n"?function(v){return Math.round(v);}:fu;
+    $("tmLeg").innerHTML=SEQ.map(function(c,i){return '<span><i style="background:'+c+'"></i>'+f(edges[i])+"~"+f(edges[i+1])+'</span>';}).join("")+'<span><i style="background:#e5e7eb"></i>'+(M==="n"?"沒有成交":"少於 3 筆")+'</span><span>'+(M==="n"?"筆":uName())+'</span>';}
+  var vb=[0,0,TM.w,TM.h],z=st.ward>=0;
+  if(z){var b=TM.wards[st.ward].b,pw=(b[2]-b[0])*0.06+8,ph=(b[3]-b[1])*0.06+8;vb=[b[0]-pw,b[1]-ph,b[2]-b[0]+2*pw,b[3]-b[1]+2*ph];}
+  var k=vb[2]/TM.w,h="";
+  TM.towns.forEach(function(t,i){if(z&&t.w!==st.ward)return;var s=S[i];h+='<path class="tw'+(st.town&&st.town===t.w+"|"+t.t.join(",")?' sel':'')+'" data-i="'+i+'" fill="'+col(s[M])+'" d="'+t.d+'"/>';});
+  TM.wards.forEach(function(w,i){if(z&&i!==st.ward)return;h+='<path class="wd" d="'+w.d+'"/>';});
+  if(z){TM.towns.forEach(function(t,i){if(t.w!==st.ward)return;var s=S[i],fs=11*k*1.6;if(t.s<fs*3.2)return;h+='<text x="'+t.c[0]+'" y="'+t.c[1]+'" font-size="'+fs.toFixed(1)+'" stroke-width="'+(fs/4).toFixed(1)+'">'+esc(t.n)+'</text>';
+    if(isFinite(s[M])&&!(M==="n"&&!s.n))h+='<text x="'+t.c[0]+'" y="'+(t.c[1]+fs*1.05).toFixed(1)+'" font-size="'+(fs*0.9).toFixed(1)+'" stroke-width="'+(fs/4).toFixed(1)+'">'+(M==="chg"?((s.chg>0?"+":"")+(s.chg*100).toFixed(0)+"%"):M==="n"?s.n:fu(s.m))+'</text>';});}
+  else TM.wards.forEach(function(w,i){var cx=(w.b[0]+w.b[2])/2,cy=(w.b[1]+w.b[3])/2,g=G.wards[i];h+='<text class="wn" data-w="'+i+'" x="'+cx+'" y="'+cy+'" font-size="30" stroke-width="7">'+D.wards[i]+'</text>';});
+  var svg=$("tmap");svg.setAttribute("viewBox",vb.map(function(v){return v.toFixed(1);}).join(" "));svg.innerHTML=h;
+  function info(i){var t=TM.towns[i],s=S[i];$("tmInfo").innerHTML="<b>"+esc(t.n)+"</b>("+D.wards[t.w]+")· 近 "+(st.tmP/4)+" 年 "+s.n+" 筆 · 單價中位數 "+fu(s.m)+" "+uName()+" · 漲跌 "+(isFinite(s.chg)?pct(1+s.chg,1):"—")+(st.kind<2&&isFinite(s.age)?" · 屋齡 "+s.age.toFixed(0)+" 年":"")+(t.t.length?' <button class="nm" id="tmGo">看逐筆 ›</button>':' <span class="note">沒有成交資料</span>');
+    var g=$("tmGo");if(g)g.addEventListener("click",function(){$("listPanel").scrollIntoView({behavior:"smooth"});});}
+  svg.querySelectorAll("path.tw").forEach(function(p){var i=+p.dataset.i;p.addEventListener("mouseenter",function(){info(i);});
+    p.addEventListener("click",function(){var t=TM.towns[i];if(!t.t.length){info(i);return;}st.town=t.w+"|"+t.t.join(",");st.townName=t.n;st.stn=-1;st.show=100;
+      svg.querySelectorAll("path.tw.sel").forEach(function(q){q.classList.remove("sel");});p.classList.add("sel");info(i);renderList();});});
+  svg.querySelectorAll("text.wn").forEach(function(tx){tx.addEventListener("click",function(){setWard(+tx.dataset.w);});});
+  $("tmTitle").textContent=(st.ward<0?"福岡市":D.wards[st.ward])+" 町丁地段行情圖("+KN[st.kind]+")";$("tmAll").hidden=st.ward<0;
+  var withV=S.filter(function(s){return isFinite(s[M])&&(M!=="n"||s.n);}).length;
+  $("tmNote").textContent=(M==="m"?"顏色分 7 級，每級的町數差不多(分位數分級);":M==="chg"?"漲跌 = 這段期間的單價中位數 ÷ 再前一段同樣長的期間 − 1，兩段都要至少 3 筆;":"")+"少於 3 筆的町不上色。界線:e-Stat 2020 國勢調查小地域(丁目合併成町)。"+withV+" / "+TM.towns.length+" 個町有顏色。";
+}
+
 function render(){
   syncBtns();var S=scopeRec(),WS=wardStats();
-  renderTiles(S);renderMap(WS);renderWardTbl(WS);renderChart();renderTowns(S);renderAge(S);renderSt(S);renderList();
+  renderTiles(S);renderTownMap();renderMap(WS);renderWardTbl(WS);renderChart();renderTowns(S);renderAge(S);renderSt(S);renderList();
 }
 $("dataInfo").textContent="國交省不動產價格資料 · 福岡市 7 區 · "+D.meta.rows.toLocaleString()+" 筆 · 2005 Q3 ~ "+D.meta.qmaxName+"";
 render();
