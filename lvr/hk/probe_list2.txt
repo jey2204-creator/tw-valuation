@@ -1,0 +1,8 @@
+srpe_main.js	https://www.srpe.gov.hk/opip/v1.0.7/js/index.oAhJuu2J.1796891466469.js
+datagov_ckan1.json	https://data.gov.hk/api/3/action/package_search?q=first-hand+residential
+datagov_srpa.html	https://data.gov.hk/en-datasets/provider/hk-srpa
+datagov_hd.html	https://data.gov.hk/en-datasets/provider/hk-housing
+hf_a.json	https://huggingface.co/api/datasets?search=hong-kong&limit=100
+hf_b.json	https://huggingface.co/api/datasets?search=hongkong&limit=100
+hf_c.json	https://huggingface.co/api/datasets?search=hk-property&limit=100
+hf_d.json	https://huggingface.co/api/datasets?search=real-estate&limit=100
