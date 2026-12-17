@@ -1,0 +1,5 @@
+datagov_lr.html	https://data.gov.hk/en-data/dataset/hk-lr-data4-landreg
+hf_lr.parquet	https://huggingface.co/datasets/milleleaf/hk-property/resolve/main/lr.parquet
+hf_index.json	https://huggingface.co/datasets/milleleaf/hk-property/resolve/main/index.json
+rvd_stock_district_chi.csv	https://www.rvd.gov.hk/datagovhk/Private_Dom_Stock_by_District_Chi.csv
+rvd_fc_district_chi.csv	https://www.rvd.gov.hk/datagovhk/Dom_Forecast_Completions_by_Class_and_District_Chi.csv
