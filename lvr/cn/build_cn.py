@@ -64,18 +64,46 @@ def parse_table(text, kind):
         i += 1
     return res
 
-ks = sorted(raw["nbs"])
-for a, b in zip(ks, ks[1:]):
-    if (int(b[:4]) * 12 + int(b[4:])) - (int(a[:4]) * 12 + int(a[4:])) != 1:
-        problems.append("月份不連續 %s→%s" % (a, b))
-R = len(ks)
-tabs = {"new": [], "sec": []}
-for k in ks:
+prev = None
+if prevp and os.path.exists(prevp):
+    try:
+        _s = open(prevp, encoding="utf-8").read().strip()
+        prev = json.loads(_s[_s.index("=") + 1:].rstrip(";"))
+    except Exception as e:  # noqa: BLE001
+        warns.append("舊 data.js 讀不到:%s" % str(e)[:60])
+fetched_ks = sorted(raw["nbs"])
+parsed = {}
+for k in fetched_ks:
+    parsed[k] = {}
     for kind in ("new", "sec"):
         t = parse_table(raw["nbs"][k]["text"], kind)
         if len(t) != 70:
             problems.append("%s %s 只解析到 %d 城" % (k, kind, len(t)))
-        tabs[kind].append(t)
+        parsed[k][kind] = t
+# 統計局的清單只留最近約 60 個月，更早的月份從舊 data.js 併回來(舊檔的環比、同比原樣保留)
+kept = 0
+if prev and prev.get("cities") and prev.get("m0"):
+    py, pm = int(prev["m0"][:4]), int(prev["m0"][5:])
+    for i in range(prev.get("rel0", 12), prev["n"]):
+        t = py * 12 + pm - 1 + i
+        k = "%04d%02d" % (t // 12, t % 12 + 1)
+        if k in parsed:
+            continue
+        parsed[k] = {"new": {}, "sec": {}}; kept += 1
+        for c in prev["cities"]:
+            for kind in ("new", "sec"):
+                mo, yo = c[kind]["mom"][i], c[kind]["yoy"][i]
+                if mo is not None and yo is not None:
+                    parsed[k][kind][c["s"]] = (mo, yo)
+        for kind in ("new", "sec"):
+            if len(parsed[k][kind]) != 70:
+                problems.append("舊資料 %s %s 只有 %d 城" % (k, kind, len(parsed[k][kind])))
+ks = sorted(parsed)
+for a, b in zip(ks, ks[1:]):
+    if (int(b[:4]) * 12 + int(b[4:])) - (int(a[:4]) * 12 + int(a[4:])) != 1:
+        problems.append("月份不連續 %s→%s" % (a, b))
+R = len(ks)
+tabs = {"new": [parsed[k]["new"] for k in ks], "sec": [parsed[k]["sec"] for k in ks]}
 def ym(k, add=0):
     t = int(k[:4]) * 12 + int(k[4:]) - 1 + add
     return "%04d-%02d" % (t // 12, t % 12 + 1)
@@ -117,13 +145,6 @@ for kind in ("new", "sec"):
 if R < 24: problems.append("只有 %d 個月" % R)
 
 # ---- 中指百城
-prev = None
-if prevp and os.path.exists(prevp):
-    try:
-        s = open(prevp, encoding="utf-8").read().strip()
-        prev = json.loads(s[s.index("=") + 1:].rstrip(";"))
-    except Exception as e:  # noqa: BLE001
-        warns.append("舊 data.js 讀不到:%s" % str(e)[:60])
 cih = None
 txt = (raw.get("cih") or {}).get("text") or ""
 def cih_parse(t):
@@ -160,11 +181,11 @@ if cih:
     hist[cih["month"]] = {"new": cih["new"][0], "sec": cih["sec"][0], "c": {x["s"]: [x["np"], x["sp"]] for x in cih["c"]}}
 
 CND = {"fetched": summ.get("fetched"), "tag": tag, "m0": m0, "n": N, "rel0": 12, "last": ym(ks[-1]), "cities": cities, "cih": cih, "cihHist": hist,
-       "src": raw["nbs"][ks[-1]]["url"]}
+       "src": raw["nbs"][fetched_ks[-1]]["url"] if fetched_ks else None}
 js = "window.CND=" + json.dumps(CND, ensure_ascii=False, separators=(",", ":")) + ";\n"
 open(os.path.join(out, "data.js"), "w", encoding="utf-8").write(js)
 def avg(a): return round(sum(a) / len(a), 2)
-chk = {"ok": not problems, "problems": problems, "warns": sorted(set(warns)), "tag": tag, "months": [m0, ym(ks[-1]), N], "releases": R,
+chk = {"ok": not problems, "problems": problems, "warns": sorted(set(warns)), "tag": tag, "months": [m0, ym(ks[-1]), N], "releases": R, "fetchedMonths": len(fetched_ks), "keptFromPrev": kept,
        "chainVsYoY": {"median": None if md is None else round(md, 3), "max": None if mx is None else round(mx, 2), "n": len(diffs)},
        "newYoYavg": avg([c["new"]["yoy"][-1] for c in cities]), "secYoYavg": avg([c["sec"]["yoy"][-1] for c in cities]),
        "newUp": sum(1 for c in cities if c["new"]["mom"][-1] > 100), "secUp": sum(1 for c in cities if c["sec"]["mom"][-1] > 100),
