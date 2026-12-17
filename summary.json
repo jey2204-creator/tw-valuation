@@ -1,0 +1,337 @@
+{
+ "latest": "115S3",
+ "first": "111S1",
+ "seasons": 19,
+ "main": 38,
+ "land": 38,
+ "pre": {
+  "from": "110S4",
+  "seasons": 1,
+  "main": 1,
+  "land": 1
+ },
+ "buildcase": 1,
+ "bytes": {
+  "main.json": 107414172,
+  "land.json": 53973868,
+  "buildcase.json": 408907
+ },
+ "log": [],
+ "buildcaseLog": [],
+ "perFile": {
+  "110S4_B_lvr_land_B.csv": [
+   8214,
+   2507637
+  ],
+  "110S4_B_lvr_land_B_land.csv": [
+   14469,
+   1234080
+  ],
+  "111S1_B_lvr_land_A.csv": [
+   13997,
+   4359581
+  ],
+  "111S1_B_lvr_land_B.csv": [
+   5829,
+   1768832
+  ],
+  "111S1_B_lvr_land_A_land.csv": [
+   21648,
+   2242797
+  ],
+  "111S1_B_lvr_land_B_land.csv": [
+   14007,
+   1187728
+  ],
+  "111S2_B_lvr_land_A.csv": [
+   14839,
+   4685901
+  ],
+  "111S2_B_lvr_land_B.csv": [
+   4612,
+   1398225
+  ],
+  "111S2_B_lvr_land_A_land.csv": [
+   22770,
+   2395897
+  ],
+  "111S2_B_lvr_land_B_land.csv": [
+   10020,
+   863057
+  ],
+  "111S3_B_lvr_land_A.csv": [
+   12150,
+   3832140
+  ],
+  "111S3_B_lvr_land_B.csv": [
+   3299,
+   1001788
+  ],
+  "111S3_B_lvr_land_A_land.csv": [
+   18195,
+   1892663
+  ],
+  "111S3_B_lvr_land_B_land.csv": [
+   7729,
+   664576
+  ],
+  "111S4_B_lvr_land_A.csv": [
+   14562,
+   4932562
+  ],
+  "111S4_B_lvr_land_B.csv": [
+   3606,
+   1106489
+  ],
+  "111S4_B_lvr_land_A_land.csv": [
+   20566,
+   2129070
+  ],
+  "111S4_B_lvr_land_B_land.csv": [
+   7710,
+   665406
+  ],
+  "112S1_B_lvr_land_A.csv": [
+   11652,
+   3786709
+  ],
+  "112S1_B_lvr_land_B.csv": [
+   2836,
+   876123
+  ],
+  "112S1_B_lvr_land_A_land.csv": [
+   17973,
+   1872908
+  ],
+  "112S1_B_lvr_land_B_land.csv": [
+   4974,
+   431800
+  ],
+  "112S2_B_lvr_land_A.csv": [
+   12739,
+   4128404
+  ],
+  "112S2_B_lvr_land_B.csv": [
+   3832,
+   1195881
+  ],
+  "112S2_B_lvr_land_A_land.csv": [
+   19055,
+   1926929
+  ],
+  "112S2_B_lvr_land_B_land.csv": [
+   7377,
+   631979
+  ],
+  "112S3_B_lvr_land_A.csv": [
+   12832,
+   4155541
+  ],
+  "112S3_B_lvr_land_B.csv": [
+   5237,
+   1634729
+  ],
+  "112S3_B_lvr_land_A_land.csv": [
+   20695,
+   2087216
+  ],
+  "112S3_B_lvr_land_B_land.csv": [
+   13372,
+   1161837
+  ],
+  "112S4_B_lvr_land_A.csv": [
+   13143,
+   4314435
+  ],
+  "112S4_B_lvr_land_B.csv": [
+   5292,
+   1648250
+  ],
+  "112S4_B_lvr_land_A_land.csv": [
+   19405,
+   1944301
+  ],
+  "112S4_B_lvr_land_B_land.csv": [
+   11667,
+   1014045
+  ],
+  "113S1_B_lvr_land_A.csv": [
+   14166,
+   4826069
+  ],
+  "113S1_B_lvr_land_B.csv": [
+   6787,
+   2097242
+  ],
+  "113S1_B_lvr_land_A_land.csv": [
+   20287,
+   2105264
+  ],
+  "113S1_B_lvr_land_B_land.csv": [
+   13791,
+   1174737
+  ],
+  "113S2_B_lvr_land_A.csv": [
+   14261,
+   4668478
+  ],
+  "113S2_B_lvr_land_B.csv": [
+   8034,
+   2518570
+  ],
+  "113S2_B_lvr_land_A_land.csv": [
+   20986,
+   2182517
+  ],
+  "113S2_B_lvr_land_B_land.csv": [
+   16261,
+   1402488
+  ],
+  "113S3_B_lvr_land_A.csv": [
+   17105,
+   5765323
+  ],
+  "113S3_B_lvr_land_B.csv": [
+   9484,
+   2977941
+  ],
+  "113S3_B_lvr_land_A_land.csv": [
+   25096,
+   2640931
+  ],
+  "113S3_B_lvr_land_B_land.csv": [
+   18915,
+   1630744
+  ],
+  "113S4_B_lvr_land_A.csv": [
+   14438,
+   4960539
+  ],
+  "113S4_B_lvr_land_B.csv": [
+   3860,
+   1225707
+  ],
+  "113S4_B_lvr_land_A_land.csv": [
+   20525,
+   2147131
+  ],
+  "113S4_B_lvr_land_B_land.csv": [
+   10965,
+   948562
+  ],
+  "114S1_B_lvr_land_A.csv": [
+   11890,
+   4044488
+  ],
+  "114S1_B_lvr_land_B.csv": [
+   2251,
+   706106
+  ],
+  "114S1_B_lvr_land_A_land.csv": [
+   17787,
+   1868404
+  ],
+  "114S1_B_lvr_land_B_land.csv": [
+   8854,
+   758710
+  ],
+  "114S2_B_lvr_land_A.csv": [
+   11847,
+   4008979
+  ],
+  "114S2_B_lvr_land_B.csv": [
+   1948,
+   609735
+  ],
+  "114S2_B_lvr_land_A_land.csv": [
+   17442,
+   1838548
+  ],
+  "114S2_B_lvr_land_B_land.csv": [
+   5083,
+   437664
+  ],
+  "114S3_B_lvr_land_A.csv": [
+   11571,
+   3954278
+  ],
+  "114S3_B_lvr_land_B.csv": [
+   1618,
+   510517
+  ],
+  "114S3_B_lvr_land_A_land.csv": [
+   16335,
+   1713582
+  ],
+  "114S3_B_lvr_land_B_land.csv": [
+   4777,
+   409123
+  ],
+  "114S4_B_lvr_land_A.csv": [
+   12227,
+   4362562
+  ],
+  "114S4_B_lvr_land_B.csv": [
+   1260,
+   397331
+  ],
+  "114S4_B_lvr_land_A_land.csv": [
+   15854,
+   1675062
+  ],
+  "114S4_B_lvr_land_B_land.csv": [
+   3559,
+   300401
+  ],
+  "115S1_B_lvr_land_A.csv": [
+   9435,
+   3243063
+  ],
+  "115S1_B_lvr_land_B.csv": [
+   1364,
+   426960
+  ],
+  "115S1_B_lvr_land_A_land.csv": [
+   13657,
+   1432808
+  ],
+  "115S1_B_lvr_land_B_land.csv": [
+   3139,
+   268843
+  ],
+  "115S2_B_lvr_land_A.csv": [
+   10667,
+   3657864
+  ],
+  "115S2_B_lvr_land_B.csv": [
+   1053,
+   334287
+  ],
+  "115S2_B_lvr_land_A_land.csv": [
+   14585,
+   1537614
+  ],
+  "115S2_B_lvr_land_B_land.csv": [
+   2079,
+   179018
+  ],
+  "115S3_B_lvr_land_A.csv": [
+   10694,
+   3654282
+  ],
+  "115S3_B_lvr_land_B.csv": [
+   1497,
+   477220
+  ],
+  "115S3_B_lvr_land_A_land.csv": [
+   15836,
+   1670715
+  ],
+  "115S3_B_lvr_land_B_land.csv": [
+   2608,
+   223319
+  ]
+ },
+ "fetchedAt": "2026-12-17 20:55",
+ "ok": true
+}
