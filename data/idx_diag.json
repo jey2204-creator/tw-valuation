@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18 17:14:23",
+ "at": "2026-12-18 19:17:15",
  "req": [
   {
    "tag": "twse-ohlc",
@@ -13,7 +13,7 @@
    "tag": "twse-val",
    "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json",
    "status": 200,
-   "len": 1526,
+   "len": 1701,
    "sec": 4.4,
    "fields": [
     "日期",
@@ -25,9 +25,9 @@
    ],
    "sample": [
     "115/12/18",
-    "12,853,394,120",
-    "1,043,605,722,55",
-    "4,499,121",
+    "12,910,292,120",
+    "1,059,704,025,77",
+    "4,499,221",
     "38,437.38",
     "170.15"
    ],
@@ -36,9 +36,18 @@
   {
    "tag": "tpex-val-new",
    "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F12%2F01&id=&response=json",
+   "status": 0,
+   "len": 62,
+   "sec": 32.5,
+   "head": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
+   "rows": 0
+  },
+  {
+   "tag": "tpex-val-old",
+   "url": "www.tpex.org.tw/web/stock/aftertrading/daily_trading_index/st41_result.php?l=zh-tw&d=115/12&o=json",
    "status": 200,
    "len": 1504,
-   "sec": 4.7,
+   "sec": 4.8,
    "fields": [
     "日期",
     "成交張數",
@@ -60,27 +69,9 @@
   {
    "tag": "tpex-ohlc-new",
    "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F12%2F01&id=&response=json",
-   "status": 0,
-   "len": 62,
-   "sec": 26.1,
-   "head": "URLError: <urlopen error [Errno 104] Connection reset by peer>",
-   "rows": 0
-  },
-  {
-   "tag": "tpex-ohlc-new2",
-   "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inxh?date=2026%2F12%2F01&id=&response=json",
-   "status": 200,
-   "len": 11504,
-   "sec": 5.6,
-   "head": "<!DOCTYPE html><html lang=\"zh-Hant-tw\"><head><title>404 - 證券櫃檯買賣中心</title><meta charset=\"utf-8\"><meta na",
-   "rows": 0
-  },
-  {
-   "tag": "tpex-ohlc-old",
-   "url": "www.tpex.org.tw/web/stock/iNdex_info/inxh/Inx_result.php?l=zh-tw&d=115/12&o=json",
    "status": 200,
    "len": 1035,
-   "sec": 2.3,
+   "sec": 6.2,
    "fields": [
     "日期",
     "開市",
@@ -284,7 +275,7 @@
    "url": "api.stock.naver.com/chart/domestic/index/KOSPI/day?startDateTime=202411180000&endDateTime=202612182359",
    "status": 200,
    "len": 84335,
-   "sec": 1.5,
+   "sec": 1.6,
    "keys": [
     "accumulatedTradingVolume",
     "closePrice",
@@ -300,7 +291,7 @@
     "openPrice": 5145.57,
     "highPrice": 5236.44,
     "lowPrice": 5113.76,
-    "accumulatedTradingVolume": 214355,
+    "accumulatedTradingVolume": 227718,
     "foreignRetentionRate": 0.0
    },
    "rows": 509
@@ -369,7 +360,7 @@
    "tag": "yahoo-TWD=X-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/TWD%3DX?range=2y&interval=1d",
    "status": 200,
-   "len": 55827,
+   "len": 55829,
    "sec": 1.6,
    "skip": [
     "2025-01-01",
@@ -396,13 +387,13 @@
    "tag": "yahoo-TWD=X-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/TWD%3DX?range=10y&interval=1mo",
    "status": 200,
-   "len": 13903,
+   "len": 13905,
    "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-11-01 00:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-18 09:15:26+00:00"
+    "2026-12-18 11:18:23+00:00"
    ],
    "sample": [
     "2026-12-18",
@@ -416,7 +407,7 @@
    "tag": "yahoo-DX-Y.NYB-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?range=2y&interval=1d",
    "status": 200,
-   "len": 56802,
+   "len": 56824,
    "sec": 1.6,
    "skip": [
     "2026-10-24",
@@ -446,13 +437,13 @@
    "tag": "yahoo-DX-Y.NYB-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?range=10y&interval=1mo",
    "status": 200,
-   "len": 13557,
+   "len": 13579,
    "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-18 04:05:29+00:00"
+    "2026-12-18 06:08:26+00:00"
    ],
    "sample": [
     "2026-12-18",
@@ -465,15 +456,15 @@
  ],
  "notes": [],
  "tpex_good": {
-  "val": "new",
-  "ohlc": "old"
+  "val": "old",
+  "ohlc": "new"
  },
  "n": {
   "twse": 28,
   "tpex": 28,
   "days": 260,
-  "T00": 261,
-  "O00": 261
+  "T00": 260,
+  "O00": 260
  },
  "us": {
   "IXIC": {
@@ -539,7 +530,7 @@
    "day": "20261218",
    "row": [
     5150.48,
-    2.14,
+    2.28,
     5145.57,
     5236.44,
     5113.76
@@ -591,7 +582,7 @@
    "day": "20261218",
    "row": [
     38437.38,
-    10436.1,
+    10597,
     39030.44,
     39409.04,
     38131.29
