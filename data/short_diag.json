@@ -283,7 +283,49 @@
  },
  "tpex_stop": {
   "path": "/tpex_margin_trading_term",
-  "err": "HTTP Error 525: <none>"
+  "rows": 23,
+  "keys": [
+   "Date",
+   "SecuritiesCompanyCode",
+   "CompanyName",
+   "ShortSaleSuspensionStartDate",
+   "ShortSaleSuspensionEndDate",
+   "Reason"
+  ],
+  "first": {
+   "Date": "1151218",
+   "SecuritiesCompanyCode": "00697B",
+   "CompanyName": "元大美債7-10",
+   "ShortSaleSuspensionStartDate": "1151215",
+   "ShortSaleSuspensionEndDate": "1151218",
+   "Reason": ""
+  },
+  "sample": [
+   {
+    "Date": "1151218",
+    "SecuritiesCompanyCode": "00751B",
+    "CompanyName": "元大AAA至A公司債",
+    "ShortSaleSuspensionStartDate": "1151215",
+    "ShortSaleSuspensionEndDate": "1151218",
+    "Reason": ""
+   },
+   {
+    "Date": "1151218",
+    "SecuritiesCompanyCode": "00787B",
+    "CompanyName": "元大10年IG醫療債",
+    "ShortSaleSuspensionStartDate": "1151215",
+    "ShortSaleSuspensionEndDate": "1151218",
+    "Reason": ""
+   },
+   {
+    "Date": "1151218",
+    "SecuritiesCompanyCode": "00836B",
+    "CompanyName": "永豐10年A公司債",
+    "ShortSaleSuspensionStartDate": "1151217",
+    "ShortSaleSuspensionEndDate": "1151222",
+    "Reason": ""
+   }
+  ]
  },
  "srk": {
   "days": 30,
@@ -306,7 +348,7 @@
    "B": 0,
    "L": 1740
   },
-  "stop": 17,
+  "stop": 40,
   "N": 141
  }
 }
