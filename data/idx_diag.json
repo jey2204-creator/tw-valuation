@@ -1,12 +1,12 @@
 {
- "at": "2026-12-18 21:53:40",
+ "at": "2026-12-18 22:13:21",
  "req": [
   {
    "tag": "twse-ohlc",
    "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json",
    "status": 200,
    "len": 1061,
-   "sec": 0.6,
+   "sec": 1.2,
    "rows": 14
   },
   {
@@ -14,7 +14,7 @@
    "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json",
    "status": 200,
    "len": 1701,
-   "sec": 3.7,
+   "sec": 4.2,
    "fields": [
     "日期",
     "成交股數",
@@ -38,7 +38,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 1504,
-   "sec": 2.3,
+   "sec": 0.8,
    "fields": [
     "日期",
     "成交張數",
@@ -62,7 +62,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 1035,
-   "sec": 3.6,
+   "sec": 3.0,
    "fields": [
     "日期",
     "開市",
@@ -266,7 +266,7 @@
    "url": "api.stock.naver.com/chart/domestic/index/KOSPI/day?startDateTime=202411180000&endDateTime=202612182359",
    "status": 200,
    "len": 84335,
-   "sec": 1.1,
+   "sec": 1.6,
    "keys": [
     "accumulatedTradingVolume",
     "closePrice",
@@ -292,7 +292,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10y&interval=1mo",
    "status": 200,
    "len": 13751,
-   "sec": 0.5,
+   "sec": 0.1,
    "rows": 121,
    "last_ts": [
     "2026-11-01 00:00:00+00:00",
@@ -384,7 +384,7 @@
    "last_ts": [
     "2026-11-01 00:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-18 13:52:46+00:00"
+    "2026-12-18 14:12:59+00:00"
    ],
    "sample": [
     "2026-12-19",
@@ -398,7 +398,7 @@
    "tag": "yahoo-DX-Y.NYB-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?range=2y&interval=1d",
    "status": 200,
-   "len": 56824,
+   "len": 56823,
    "sec": 1.6,
    "skip": [
     "2026-10-24",
@@ -428,20 +428,20 @@
    "tag": "yahoo-DX-Y.NYB-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?range=10y&interval=1mo",
    "status": 200,
-   "len": 13557,
+   "len": 13554,
    "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-18 08:44:11+00:00"
+    "2026-12-18 09:03:53+00:00"
    ],
    "sample": [
     "2026-12-18",
     106.05,
-    106.24,
+    106.29,
     105.81,
-    106.19
+    106.28
    ]
   }
  ],
