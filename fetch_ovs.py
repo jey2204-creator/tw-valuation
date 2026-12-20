@@ -33,7 +33,7 @@ SFX = {"us": [""], "jp": [".T"], "kr": [".KS", ".KQ"], "cn": [".SS", ".SZ"]}
 # 2026-12-15：🍲 餐飲主題（patch_food.py，beta 階段先備資料）：MCD、YUM、SBUX、CMG＋日股 Zensho、Skylark（EXTRA_JP）
 EXTRA = ["DRAM", "UFO", "BOTZ", "ITA", "TAN", "GRID", "XLF", "KBE", "ITB", "IGV", "IONQ", "RGTI", "QBTS", "QTUM", "MCD", "YUM", "SBUX", "CMG"]
 EXTRA_JP = [["7550", "善商控股"], ["3197", "雲雀控股"]]
-CNX = {"DRAM": "Roundhill記憶體ETF", "UFO": "Procure太空ETF", "BOTZ": "機器人與AI ETF", "ITA": "美國航太軍工ETF", "TAN": "太陽能ETF",
+CNX = {"AGLT": "Agility機器人", "DRAM": "Roundhill記憶體ETF", "UFO": "Procure太空ETF", "BOTZ": "機器人與AI ETF", "ITA": "美國航太軍工ETF", "TAN": "太陽能ETF",
        "GRID": "智慧電網ETF", "XLF": "美國金融ETF", "KBE": "美國銀行ETF", "ITB": "美國房屋營建ETF", "IGV": "北美軟體ETF",
        "IONQ": "IonQ", "RGTI": "Rigetti", "QBTS": "D-Wave量子", "QTUM": "量子運算ETF",
        "MCD": "麥當勞", "YUM": "百勝餐飲", "SBUX": "星巴克", "CMG": "Chipotle墨西哥餐"}
