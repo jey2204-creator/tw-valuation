@@ -283,7 +283,7 @@
  },
  "tpex_stop": {
   "path": "/tpex_margin_trading_term",
-  "rows": 18,
+  "rows": 21,
   "keys": [
    "Date",
    "SecuritiesCompanyCode",
@@ -293,7 +293,7 @@
    "Reason"
   ],
   "first": {
-   "Date": "1151220",
+   "Date": "1151221",
    "SecuritiesCompanyCode": "00836B",
    "CompanyName": "永豐10年A公司債",
    "ShortSaleSuspensionStartDate": "1151217",
@@ -302,7 +302,7 @@
   },
   "sample": [
    {
-    "Date": "1151220",
+    "Date": "1151221",
     "SecuritiesCompanyCode": "00856B",
     "CompanyName": "永豐1-3年美公債",
     "ShortSaleSuspensionStartDate": "1151217",
@@ -310,7 +310,7 @@
     "Reason": ""
    },
    {
-    "Date": "1151220",
+    "Date": "1151221",
     "SecuritiesCompanyCode": "00857B",
     "CompanyName": "永豐20年美公債",
     "ShortSaleSuspensionStartDate": "1151217",
@@ -318,7 +318,7 @@
     "Reason": ""
    },
    {
-    "Date": "1151220",
+    "Date": "1151221",
     "SecuritiesCompanyCode": "00950B",
     "CompanyName": "凱基A級公司債",
     "ShortSaleSuspensionStartDate": "1151228",
@@ -348,7 +348,7 @@
    "B": 0,
    "L": 1740
   },
-  "stop": 36,
+  "stop": 39,
   "N": 141
  }
 }
