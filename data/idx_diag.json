@@ -1,12 +1,12 @@
 {
- "at": "2026-12-22 06:10:26",
+ "at": "2026-12-22 06:28:31",
  "req": [
   {
    "tag": "twse-ohlc",
    "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json",
    "status": 200,
    "len": 1123,
-   "sec": 1.5,
+   "sec": 1.2,
    "rows": 15
   },
   {
@@ -14,7 +14,7 @@
    "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json",
    "status": 200,
    "len": 1784,
-   "sec": 4.2,
+   "sec": 4.4,
    "fields": [
     "日期",
     "成交股數",
@@ -38,7 +38,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 1564,
-   "sec": 0.7,
+   "sec": 8.3,
    "fields": [
     "日期",
     "成交張數",
@@ -62,7 +62,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 1093,
-   "sec": 2.6,
+   "sec": 2.3,
    "fields": [
     "日期",
     "開市",
@@ -86,7 +86,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=2y&interval=1d",
    "status": 200,
    "len": 49729,
-   "sec": 0.2,
+   "sec": 0.1,
    "rows": 500,
    "last_ts": [
     "2026-12-17 09:30:00+00:00",
@@ -111,7 +111,7 @@
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-21 17:10:35+00:00"
+    "2026-12-21 17:15:59+00:00"
    ],
    "sample": [
     "2026-12-22",
@@ -146,12 +146,12 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=10y&interval=1mo",
    "status": 200,
    "len": 12976,
-   "sec": 1.7,
+   "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-21 17:10:39+00:00"
+    "2026-12-21 17:15:59+00:00"
    ],
    "sample": [
     "2026-12-22",
@@ -166,7 +166,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=2y&interval=1d",
    "status": 200,
    "len": 51660,
-   "sec": 1.7,
+   "sec": 1.6,
    "rows": 500,
    "last_ts": [
     "2026-12-17 09:30:00+00:00",
@@ -206,7 +206,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=2y&interval=1d",
    "status": 200,
    "len": 46618,
-   "sec": 1.7,
+   "sec": 1.6,
    "rows": 500,
    "last_ts": [
     "2026-12-17 09:30:00+00:00",
@@ -226,7 +226,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=10y&interval=1mo",
    "status": 200,
    "len": 12626,
-   "sec": 1.7,
+   "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
@@ -246,7 +246,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=2y&interval=1d",
    "status": 200,
    "len": 49225,
-   "sec": 1.7,
+   "sec": 1.6,
    "skip": [
     "2026-12-21"
    ],
@@ -269,7 +269,7 @@
    "url": "api.stock.naver.com/chart/domestic/index/KOSPI/day?startDateTime=202411220000&endDateTime=202612222359",
    "status": 200,
    "len": 83837,
-   "sec": 1.3,
+   "sec": 1.6,
    "keys": [
     "accumulatedTradingVolume",
     "closePrice",
@@ -295,7 +295,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10y&interval=1mo",
    "status": 200,
    "len": 13691,
-   "sec": 0.3,
+   "sec": 0.1,
    "rows": 121,
    "last_ts": [
     "2026-11-01 00:00:00+00:00",
@@ -358,7 +358,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/TWD%3DX?range=2y&interval=1d",
    "status": 200,
    "len": 55639,
-   "sec": 1.7,
+   "sec": 1.6,
    "skip": [
     "2025-01-01",
     "2025-04-17",
@@ -370,7 +370,7 @@
    "last_ts": [
     "2026-12-17 00:00:00+00:00",
     "2026-12-18 00:00:00+00:00",
-    "2026-12-21 22:09:37+00:00"
+    "2026-12-21 22:27:23+00:00"
    ],
    "sample": [
     "2026-12-18",
@@ -390,7 +390,7 @@
    "last_ts": [
     "2026-11-01 00:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-21 22:09:37+00:00"
+    "2026-12-21 22:27:23+00:00"
    ],
    "sample": [
     "2026-12-22",
@@ -440,14 +440,14 @@
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-21 17:00:57+00:00"
+    "2026-12-21 17:19:06+00:00"
    ],
    "sample": [
     "2026-12-22",
     106.44,
     106.43,
     106.05,
-    106.17
+    106.15
    ]
   }
  ],
@@ -468,7 +468,7 @@
    "day": "20261221",
    "row": [
     25017.28,
-    79.16,
+    79.42,
     25069.1,
     25174.38,
     24881.69
