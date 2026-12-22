@@ -1,6 +1,6 @@
 {
  "mL": {
-  "rows": 1320,
+  "rows": 1321,
   "fields": [
    "代號",
    "名稱",
@@ -23,6 +23,7 @@
    "",
    "@",
    "OX",
+   "OX!",
    "X"
   ],
   "notes": []
@@ -236,7 +237,49 @@
  "tpex_base": "https://www.tpex.org.tw/openapi/v1",
  "tpex_flat": {
   "path": "/tpex_margin_trading_margin_mark",
-  "err": "The read operation timed out"
+  "rows": 855,
+  "keys": [
+   "Date",
+   "SecuritiesCompanyCode",
+   "CompanyName",
+   "BannedFromMarginShortSelling",
+   "BannedFromSBLShortSelling",
+   "SubjectToUptickRule"
+  ],
+  "first": {
+   "Date": "1151223",
+   "SecuritiesCompanyCode": "00411A",
+   "CompanyName": "主動統一前沿科技",
+   "BannedFromMarginShortSelling": "",
+   "BannedFromSBLShortSelling": "",
+   "SubjectToUptickRule": ""
+  },
+  "sample": [
+   {
+    "Date": "1151223",
+    "SecuritiesCompanyCode": "00679B",
+    "CompanyName": "元大美債20年",
+    "BannedFromMarginShortSelling": "",
+    "BannedFromSBLShortSelling": "",
+    "SubjectToUptickRule": ""
+   },
+   {
+    "Date": "1151223",
+    "SecuritiesCompanyCode": "00687B",
+    "CompanyName": "國泰20年美債",
+    "BannedFromMarginShortSelling": "",
+    "BannedFromSBLShortSelling": "",
+    "SubjectToUptickRule": ""
+   },
+   {
+    "Date": "1151223",
+    "SecuritiesCompanyCode": "00694B",
+    "CompanyName": "富邦美債1-3",
+    "BannedFromMarginShortSelling": "",
+    "BannedFromSBLShortSelling": "",
+    "SubjectToUptickRule": ""
+   }
+  ]
  },
  "tpex_stop": {
   "path": "/tpex_margin_trading_term",
@@ -286,26 +329,26 @@
  },
  "srk": {
   "days": 30,
-  "asof": "20261221",
+  "asof": "20261222",
   "backfill": 0,
   "errs": [],
   "sec": 0
  },
  "out": {
-  "md": "20261221",
+  "md": "20261222",
   "fd": {
    "twse": "20261222",
-   "tpex": null
+   "tpex": "20261223"
   },
-  "n": 2250,
-  "flat": 1254,
+  "n": 2251,
+  "flat": 2109,
   "flatmarks": {
-   "F": 1254,
-   "X": 8,
+   "F": 2109,
+   "X": 31,
    "B": 0,
-   "L": 1002
+   "L": 1740
   },
   "stop": 38,
-  "N": 169
+  "N": 145
  }
 }
