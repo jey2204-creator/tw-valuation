@@ -1,12 +1,12 @@
 {
- "at": "2026-12-23 04:18",
+ "at": "2026-12-23 04:44",
  "ok": true,
  "try": [
   {
    "src": "stockanalysis",
    "url": "https://stockanalysis.com/etf/dram/holdings/",
    "status": 200,
-   "len": 97836,
+   "len": 97835,
    "lines": 25,
    "n": 11,
    "tot": 100.54,
