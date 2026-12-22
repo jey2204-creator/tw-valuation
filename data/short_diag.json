@@ -191,141 +191,7 @@
    }
   ]
  },
- "tpex_swagger": [
-  [
-   "/tpex_mainboard_margin_balance",
-   "上櫃股票融資融券餘額 上櫃股票融資融券餘額"
-  ],
-  [
-   "/tpex_margin_sbl",
-   "上櫃股票融券借券賣出餘額 上櫃股票融券借券賣出餘額"
-  ],
-  [
-   "/tpex_margin_trading_term",
-   "上櫃融資融券暫停融券賣出預告表 上櫃融資融券暫停融券賣出預告表"
-  ],
-  [
-   "/tpex_margin_trading_adjust",
-   "上櫃融資融券調整成數 上櫃融資融券調整成數"
-  ],
-  [
-   "/tpex_margin_trading_lend",
-   "上櫃融資融券標借 上櫃融資融券標借"
-  ],
-  [
-   "/tpex_margin_trading_margin_mark",
-   "上櫃平盤下得融(借)券賣出之證券名單 上櫃平盤下得融(借)券賣出之證券名單"
-  ],
-  [
-   "/tpex_margin_trading_margin_used",
-   "上櫃融資融券使用率報表 上櫃融資融券使用率報表"
-  ],
-  [
-   "/tpex_margin_trading_short_sell",
-   "上櫃融資融券增減排行表 上櫃融資融券增減排行表"
-  ],
-  [
-   "/tpex_short_sell",
-   "上櫃當日融券賣出與借券賣出成交量值 上櫃當日融券賣出與借券賣出成交量值"
-  ],
-  [
-   "/tpex_intraday_fee",
-   "上櫃應付現股當日沖銷券差借券費率 上櫃應付現股當日沖銷券差借券費率"
-  ]
- ],
- "tpex_base": "https://www.tpex.org.tw/openapi/v1",
- "tpex_flat": {
-  "path": "/tpex_margin_trading_margin_mark",
-  "rows": 855,
-  "keys": [
-   "Date",
-   "SecuritiesCompanyCode",
-   "CompanyName",
-   "BannedFromMarginShortSelling",
-   "BannedFromSBLShortSelling",
-   "SubjectToUptickRule"
-  ],
-  "first": {
-   "Date": "1151222",
-   "SecuritiesCompanyCode": "00411A",
-   "CompanyName": "主動統一前沿科技",
-   "BannedFromMarginShortSelling": "",
-   "BannedFromSBLShortSelling": "",
-   "SubjectToUptickRule": ""
-  },
-  "sample": [
-   {
-    "Date": "1151222",
-    "SecuritiesCompanyCode": "00679B",
-    "CompanyName": "元大美債20年",
-    "BannedFromMarginShortSelling": "",
-    "BannedFromSBLShortSelling": "",
-    "SubjectToUptickRule": ""
-   },
-   {
-    "Date": "1151222",
-    "SecuritiesCompanyCode": "00687B",
-    "CompanyName": "國泰20年美債",
-    "BannedFromMarginShortSelling": "",
-    "BannedFromSBLShortSelling": "",
-    "SubjectToUptickRule": ""
-   },
-   {
-    "Date": "1151222",
-    "SecuritiesCompanyCode": "00694B",
-    "CompanyName": "富邦美債1-3",
-    "BannedFromMarginShortSelling": "",
-    "BannedFromSBLShortSelling": "",
-    "SubjectToUptickRule": ""
-   }
-  ]
- },
- "tpex_stop": {
-  "path": "/tpex_margin_trading_term",
-  "rows": 21,
-  "keys": [
-   "Date",
-   "SecuritiesCompanyCode",
-   "CompanyName",
-   "ShortSaleSuspensionStartDate",
-   "ShortSaleSuspensionEndDate",
-   "Reason"
-  ],
-  "first": {
-   "Date": "1151221",
-   "SecuritiesCompanyCode": "00836B",
-   "CompanyName": "永豐10年A公司債",
-   "ShortSaleSuspensionStartDate": "1151217",
-   "ShortSaleSuspensionEndDate": "1151222",
-   "Reason": ""
-  },
-  "sample": [
-   {
-    "Date": "1151221",
-    "SecuritiesCompanyCode": "00856B",
-    "CompanyName": "永豐1-3年美公債",
-    "ShortSaleSuspensionStartDate": "1151217",
-    "ShortSaleSuspensionEndDate": "1151222",
-    "Reason": ""
-   },
-   {
-    "Date": "1151221",
-    "SecuritiesCompanyCode": "00857B",
-    "CompanyName": "永豐20年美公債",
-    "ShortSaleSuspensionStartDate": "1151217",
-    "ShortSaleSuspensionEndDate": "1151222",
-    "Reason": ""
-   },
-   {
-    "Date": "1151221",
-    "SecuritiesCompanyCode": "00950B",
-    "CompanyName": "凱基A級公司債",
-    "ShortSaleSuspensionStartDate": "1151228",
-    "ShortSaleSuspensionEndDate": "1151231",
-    "Reason": ""
-   }
-  ]
- },
+ "tpex_swagger": "ERR The read operation timed out",
  "srk": {
   "days": 30,
   "asof": "20261221",
@@ -337,17 +203,17 @@
   "md": "20261221",
   "fd": {
    "twse": "20261222",
-   "tpex": "20261222"
+   "tpex": null
   },
   "n": 2250,
-  "flat": 2109,
+  "flat": 1254,
   "flatmarks": {
-   "F": 2109,
-   "X": 37,
+   "F": 1254,
+   "X": 8,
    "B": 0,
-   "L": 1740
+   "L": 1002
   },
-  "stop": 38,
-  "N": 140
+  "stop": 17,
+  "N": 169
  }
 }
