@@ -192,99 +192,7 @@
    }
   ]
  },
- "tpex_swagger": [
-  [
-   "/tpex_mainboard_margin_balance",
-   "上櫃股票融資融券餘額 上櫃股票融資融券餘額"
-  ],
-  [
-   "/tpex_margin_sbl",
-   "上櫃股票融券借券賣出餘額 上櫃股票融券借券賣出餘額"
-  ],
-  [
-   "/tpex_margin_trading_term",
-   "上櫃融資融券暫停融券賣出預告表 上櫃融資融券暫停融券賣出預告表"
-  ],
-  [
-   "/tpex_margin_trading_adjust",
-   "上櫃融資融券調整成數 上櫃融資融券調整成數"
-  ],
-  [
-   "/tpex_margin_trading_lend",
-   "上櫃融資融券標借 上櫃融資融券標借"
-  ],
-  [
-   "/tpex_margin_trading_margin_mark",
-   "上櫃平盤下得融(借)券賣出之證券名單 上櫃平盤下得融(借)券賣出之證券名單"
-  ],
-  [
-   "/tpex_margin_trading_margin_used",
-   "上櫃融資融券使用率報表 上櫃融資融券使用率報表"
-  ],
-  [
-   "/tpex_margin_trading_short_sell",
-   "上櫃融資融券增減排行表 上櫃融資融券增減排行表"
-  ],
-  [
-   "/tpex_short_sell",
-   "上櫃當日融券賣出與借券賣出成交量值 上櫃當日融券賣出與借券賣出成交量值"
-  ],
-  [
-   "/tpex_intraday_fee",
-   "上櫃應付現股當日沖銷券差借券費率 上櫃應付現股當日沖銷券差借券費率"
-  ]
- ],
- "tpex_base": "https://www.tpex.org.tw/openapi/v1",
- "tpex_flat": {
-  "path": "/tpex_margin_trading_margin_mark",
-  "err": "HTTP Error 525: <none>"
- },
- "tpex_stop": {
-  "path": "/tpex_margin_trading_term",
-  "rows": 14,
-  "keys": [
-   "Date",
-   "SecuritiesCompanyCode",
-   "CompanyName",
-   "ShortSaleSuspensionStartDate",
-   "ShortSaleSuspensionEndDate",
-   "Reason"
-  ],
-  "first": {
-   "Date": "1151223",
-   "SecuritiesCompanyCode": "00950B",
-   "CompanyName": "凱基A級公司債",
-   "ShortSaleSuspensionStartDate": "1151228",
-   "ShortSaleSuspensionEndDate": "1151231",
-   "Reason": ""
-  },
-  "sample": [
-   {
-    "Date": "1151223",
-    "SecuritiesCompanyCode": "00959B",
-    "CompanyName": "大華投等美債15Y+",
-    "ShortSaleSuspensionStartDate": "1151228",
-    "ShortSaleSuspensionEndDate": "1151231",
-    "Reason": ""
-   },
-   {
-    "Date": "1151223",
-    "SecuritiesCompanyCode": "00966B",
-    "CompanyName": "統一ESG投等債15+",
-    "ShortSaleSuspensionStartDate": "1151228",
-    "ShortSaleSuspensionEndDate": "1151231",
-    "Reason": ""
-   },
-   {
-    "Date": "1151223",
-    "SecuritiesCompanyCode": "00983B",
-    "CompanyName": "大華優利美公債20",
-    "ShortSaleSuspensionStartDate": "1151228",
-    "ShortSaleSuspensionEndDate": "1151231",
-    "Reason": ""
-   }
-  ]
- },
+ "tpex_swagger": "ERR HTTP Error 525: <none>",
  "srk": {
   "days": 30,
   "asof": "20261222",
@@ -306,7 +214,7 @@
    "B": 1,
    "L": 1002
   },
-  "stop": 30,
+  "stop": 16,
   "N": 163
  }
 }
