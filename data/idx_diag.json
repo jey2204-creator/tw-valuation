@@ -1,12 +1,12 @@
 {
- "at": "2026-12-25 03:55:48",
+ "at": "2026-12-25 04:24:19",
  "req": [
   {
    "tag": "twse-ohlc",
    "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json",
    "status": 200,
    "len": 1309,
-   "sec": 1.5,
+   "sec": 1.0,
    "rows": 18
   },
   {
@@ -38,7 +38,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 1747,
-   "sec": 0.3,
+   "sec": 2.5,
    "fields": [
     "日期",
     "成交張數",
@@ -62,7 +62,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 1270,
-   "sec": 2.3,
+   "sec": 2.4,
    "fields": [
     "日期",
     "開市",
@@ -106,7 +106,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=10y&interval=1mo",
    "status": 200,
    "len": 13508,
-   "sec": 1.6,
+   "sec": 1.5,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
@@ -186,7 +186,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=10y&interval=1mo",
    "status": 200,
    "len": 13866,
-   "sec": 1.6,
+   "sec": 1.5,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
@@ -269,7 +269,7 @@
    "url": "api.stock.naver.com/chart/domestic/index/KOSPI/day?startDateTime=202411250000&endDateTime=202612252359",
    "status": 200,
    "len": 84168,
-   "sec": 1.6,
+   "sec": 1.5,
    "keys": [
     "accumulatedTradingVolume",
     "closePrice",
@@ -338,7 +338,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=10y&interval=1mo",
    "status": 200,
    "len": 12621,
-   "sec": 1.6,
+   "sec": 1.5,
    "rows": 121,
    "last_ts": [
     "2026-11-01 00:00:00+00:00",
@@ -390,7 +390,7 @@
    "last_ts": [
     "2026-11-01 00:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-24 19:48:50+00:00"
+    "2026-12-24 20:18:53+00:00"
    ],
    "sample": [
     "2026-12-25",
@@ -440,7 +440,7 @@
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-24 14:46:18+00:00"
+    "2026-12-24 15:14:51+00:00"
    ],
    "sample": [
     "2026-12-25",
@@ -468,7 +468,7 @@
    "day": "20261224",
    "row": [
     25187.15,
-    60.6,
+    60.9,
     25111.05,
     25258.41,
     25108.72
