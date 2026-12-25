@@ -283,7 +283,7 @@
  },
  "tpex_stop": {
   "path": "/tpex_margin_trading_term",
-  "rows": 14,
+  "rows": 12,
   "keys": [
    "Date",
    "SecuritiesCompanyCode",
@@ -293,7 +293,7 @@
    "Reason"
   ],
   "first": {
-   "Date": "1151224",
+   "Date": "1151225",
    "SecuritiesCompanyCode": "00950B",
    "CompanyName": "凱基A級公司債",
    "ShortSaleSuspensionStartDate": "1151228",
@@ -302,7 +302,7 @@
   },
   "sample": [
    {
-    "Date": "1151224",
+    "Date": "1151225",
     "SecuritiesCompanyCode": "00959B",
     "CompanyName": "大華投等美債15Y+",
     "ShortSaleSuspensionStartDate": "1151228",
@@ -310,7 +310,7 @@
     "Reason": ""
    },
    {
-    "Date": "1151224",
+    "Date": "1151225",
     "SecuritiesCompanyCode": "00966B",
     "CompanyName": "統一ESG投等債15+",
     "ShortSaleSuspensionStartDate": "1151228",
@@ -318,7 +318,7 @@
     "Reason": ""
    },
    {
-    "Date": "1151224",
+    "Date": "1151225",
     "SecuritiesCompanyCode": "00983B",
     "CompanyName": "大華優利美公債20",
     "ShortSaleSuspensionStartDate": "1151228",
@@ -348,7 +348,7 @@
    "B": 0,
    "L": 1742
   },
-  "stop": 31,
+  "stop": 29,
   "N": 140
  }
 }
