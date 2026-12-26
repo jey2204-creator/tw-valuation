@@ -1,12 +1,12 @@
 {
- "at": "2026-12-26 04:15",
+ "at": "2026-12-26 14:21",
  "ok": true,
  "try": [
   {
    "src": "stockanalysis",
    "url": "https://stockanalysis.com/etf/dram/holdings/",
    "status": 200,
-   "len": 97902,
+   "len": 101206,
    "lines": 25,
    "n": 11,
    "tot": 100.6,
@@ -174,7 +174,7 @@
    ]
   ],
   [
-   "WIB.0 02.23.27",
+   "XIB.0 02.23.27",
    "United States Treasury Bill 02/23/2027",
    3.31,
    400000000.0,
