@@ -1,0 +1,39 @@
+name: 董監持股
+# 個股頁「董監持股」卡（data/dir_s/）。證交所／櫃買開放資料「董監事持股餘額明細」，每月更新（公司每月 15 日前申報上月），
+# 開放資料只有最新一個月 → 每天抓一次、每月存一份累積歷史。來源見 fetch_dir.py。
+on:
+  push:
+    branches: [main]
+    paths: ["fetch_dir.py", ".github/workflows/dir.yml"]
+  schedule:
+    - cron: "40 23 * * *"    # 台北 07:40 每天（資料月沒變就不會有新提交）
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: dir
+  cancel-in-progress: false
+jobs:
+  dir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 抓董監持股
+        run: python fetch_dir.py
+      - name: 提交
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/dir data/dir_s data/dir_diag.json 2>/dev/null || git add data/dir_diag.json
+          git diff --cached --quiet && exit 0
+          git commit -m "dir: $(TZ=Asia/Taipei date '+%F %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep 10
+          done
+          exit 1
