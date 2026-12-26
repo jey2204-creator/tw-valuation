@@ -171,7 +171,7 @@ def show_rows(rows):
         if k == "o":
             continue
         key = ("p" if k == "p" else "b" if k == "b" else "d", r[1])
-        if key in seen or (k == "b" and ("d", r[1]) in seen):
+        if key in seen or (k == "b" and (("d", r[1]) in seen or ("p", r[1]) in seen)):
             continue
         seen.add(key)
         title = r[0].replace("之法人代表人", "代表").replace("本人", "").replace("獨立董事", "獨董")
