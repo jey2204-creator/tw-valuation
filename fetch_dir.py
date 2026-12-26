@@ -8,9 +8,10 @@
 
 輸出：
   data/dir/YYYYMM.json        = {代號: [董監持股股數, 設質股數, 董監人數]}（每月一份，留 KEEP 個月）
-  data/dir_s/<前兩碼>.json     = {m:[YYYYMM…], d:{代號:{ym, sh(已發行股數), t:[持股, 設質, 關係人持股, 關係人設質],
+  data/dir_s/<前兩碼>.json     = {m:[YYYYMM…], d:{代號:{ym, sh(已發行股數), n(董監人數),
                                  h:[[持股, 設質] 或 null …對應 m], r:[[職稱, 姓名, 選任時持股, 目前持股, 設質股數, 種類]…]}}}
-     種類：d＝董事／監察人本人（計入合計）、i＝獨立董事（計入）、p＝法人代表人（不計入，持股算在法人董事名下）、o＝其他（經理人、大股東，不計入）
+     t＝[董監持股, 設質股數, 選任時持股]（同名只算一次）
+     種類：d＝董事／監察人本人（計入合計）、i＝獨立董事（計入）、p＝法人代表人（不計入，持股算在法人董事名下）、b＝持股 10% 以上大股東（不計入）；經理人不放進分片
   data/dir_diag.json          = 欄位名稱、職稱分布、樣本（對不上時查這裡）
 失敗時保留舊檔，不讓排程失敗。
 用法：python fetch_dir.py
@@ -99,6 +100,8 @@ def kind_of(title):
         return "i"
     if "董事" in t or "監察人" in t:
         return "d"
+    if "大股東" in t:
+        return "b"
     return "o"
 
 
@@ -151,13 +154,29 @@ def fetch_market(name, base, path, swagger_url):
 
 def total(rows):
     """董監本人合計；同一個人掛兩個職稱（董事長兼總經理）只算一次"""
-    seen, t = set(), [0, 0, 0, 0]
+    seen, t = set(), [0, 0, 0]
     for title, nm, elect, cur, pl, k, rcur, rpl in rows:
         if k not in ("d", "i") or nm in seen:
             continue
         seen.add(nm)
-        t[0] += cur; t[1] += pl; t[2] += rcur; t[3] += rpl
+        t[0] += cur; t[1] += pl; t[2] += elect
     return t, len(seen)
+
+
+def show_rows(rows):
+    """明細表：董監本人（同名只留第一列）→ 獨董 → 法人代表人 → 持股 10% 以上大股東；經理人不放"""
+    seen, out = set(), []
+    for r in rows:
+        k = r[5]
+        if k == "o":
+            continue
+        key = ("p" if k == "p" else "b" if k == "b" else "d", r[1])
+        if key in seen or (k == "b" and ("d", r[1]) in seen):
+            continue
+        seen.add(key)
+        title = r[0].replace("之法人代表人", "代表").replace("本人", "").replace("獨立董事", "獨董")
+        out.append([title, r[1], r[2], r[3], r[4], k])
+    return sorted(out, key=lambda r: ("dipb".index(r[5]), -r[3]))
 
 
 def main():
@@ -201,11 +220,10 @@ def main():
     SH.mkdir(parents=True, exist_ok=True)
     shards = {}
     for c, o in allc.items():
-        rows = sorted(o["rows"], key=lambda r: ("dipo".index(r[5]), -r[3]))
         shards.setdefault(c[:2], {})[c] = {
             "ym": o["ym"] or ym, "sh": shares.get(c), "t": o["t"], "n": o["n"],
             "h": [(h[c][:2] if c in h else None) for h in hist],
-            "r": [r[:6] for r in rows]}
+            "r": show_rows(o["rows"])}
     for g, d in shards.items():
         (SH / f"{g}.json").write_text(json.dumps({"m": ms, "d": d}, ensure_ascii=False, separators=(",", ":")), "utf-8")
     for c in ("2330", "2317", "2610", "5531", "3491"):
