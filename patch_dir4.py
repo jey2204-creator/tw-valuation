@@ -17,7 +17,7 @@ def rep(old, new, n=1):
     s = s.replace(old, new)
 
 rep('董監持股 <small>月｜公司申報</small></h2>',
-    '董監持股 <small style="min-width:0;overflow:hidden;text-overflow:ellipsis">月｜申報</small><span class="segm" id="dirSeg" style="margin-left:auto;flex-shrink:0" hidden><button type="button" aria-pressed="true" data-u="z">張數</button><button type="button" aria-pressed="false" data-u="v">市值</button></span></h2>')
+    '董監持股 <small style="min-width:0;overflow:hidden;text-overflow:ellipsis">月</small><span class="segm" id="dirSeg" style="margin-left:auto;flex-shrink:0" hidden><button type="button" aria-pressed="true" data-u="z">張數</button><button type="button" aria-pressed="false" data-u="v">市值</button></span></h2>')
 rep("let DIRD=null,DIRM=null,DIRT=null,", "let DIRU=(()=>{try{return localStorage.getItem('dirU')==='v'?'v':'z'}catch(e){return 'z'}})(),DIRD=null,DIRM=null,DIRT=null,")
 rep("plr=hold>0?pl/hold*100:null,zh=v=>Math.abs(v)>=1e7?fmt(v/1e7,Math.abs(v)>=1e9?0:1)+'萬張':fmt(Math.round(v/1000))+'張';",
     "plr=hold>0?pl/hold*100:null,zh0=v=>Math.abs(v)>=1e7?fmt(v/1e7,Math.abs(v)>=1e9?0:1)+'萬張':fmt(Math.round(v/1000))+'張';\n"
