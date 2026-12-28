@@ -72,7 +72,21 @@
   ],
   "notes": []
  },
- "twse_swagger": "ERR <urlopen error _ssl.c:994: The handshake operation timed out>",
+ "twse_swagger": [
+  [
+   "/exchangeReport/BFI84U",
+   "集中市場停資停券預告表 集中市場停資停券預告表"
+  ],
+  [
+   "/exchangeReport/MI_MARGN",
+   "集中市場融資融券餘額 集中市場融資融券餘額"
+  ],
+  [
+   "/SBL/TWT96U",
+   "上市上櫃股票當日可借券賣出股數 上市上櫃股票當日可借券賣出股數"
+  ]
+ ],
+ "twse_base": "/v1",
  "twse_flat": {
   "url": "https://www.twse.com.tw/rwd/zh/marginTrading/TWT92U?response=json",
   "rows": 1255,
@@ -140,44 +154,7 @@
  },
  "twse_stop": {
   "path": "/exchangeReport/BFI84U",
-  "rows": 17,
-  "keys": [
-   "Code",
-   "Name",
-   "StartDate",
-   "EndDate",
-   "Reason"
-  ],
-  "first": {
-   "Code": "00400A",
-   "Name": "主動國泰動能高息",
-   "StartDate": "1151231",
-   "EndDate": "1160106",
-   "Reason": "分配收益"
-  },
-  "sample": [
-   {
-    "Code": "00406A",
-    "Name": "主動中信台灣收益",
-    "StartDate": "1151228",
-    "EndDate": "1151231",
-    "Reason": "分配收益"
-   },
-   {
-    "Code": "00939",
-    "Name": "統一台灣高息動能",
-    "StartDate": "1151228",
-    "EndDate": "1151231",
-    "Reason": "分配收益"
-   },
-   {
-    "Code": "00940",
-    "Name": "元大台灣價值高息",
-    "StartDate": "1151231",
-    "EndDate": "1160106",
-    "Reason": "分配收益"
-   }
-  ]
+  "err": "Expecting value: line 1 column 1 (char 0)"
  },
  "tpex_swagger": [
   [
@@ -335,7 +312,7 @@
    "B": 0,
    "L": 1742
   },
-  "stop": 29,
+  "stop": 12,
   "N": 140
  }
 }
