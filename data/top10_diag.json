@@ -1,0 +1,15 @@
+{
+ "errors": [
+  "3491: 下載失敗: <urlopen error [Errno -2] Name or service not known>"
+ ],
+ "index": 1964,
+ "todo": 1964,
+ "done_this_run": 13,
+ "bad_this_run": {
+  "掃描檔 (沒有文字)": 1,
+  "姓名欄抽不到": 2
+ },
+ "total_ok": 10,
+ "total_fail": 3,
+ "left": 1951
+}
