@@ -1276,7 +1276,7 @@ function renderDir(){
     ['選任以來',dE==null?'—':hold===elect?'0%':sg(dE,Math.abs(dE)<10?1:0),dE,elect?(hold===elect?'沒有變動':(hold>elect?'+':'−')+zh(Math.abs(hold-elect))):'&nbsp;']]
     .map(([a,b,c,i,k])=>`<div class="${sign(c==null||Math.abs(c)<0.005?null:c)}"><span>${a}</span><b${k==='bad'?' style="color:var(--up)"':''}>${b}</b><i>${i}</i></div>`).join('');
   const showRel=rel&&(rel[1]>0||(sh?rel[0]/sh>=0.001:rel[0]>0));$('dirRel').hidden=!showRel;
-  if(showRel)$('dirRel').innerHTML=`👪 關係人另持 <strong>${zh(rel[0])}</strong>`+(sh?` (${fmt(rel[0]/sh*100,rel[0]/sh<0.01?2:1)}%)`:'')+(rel[1]>0?`・質押 <strong${rplr>=50?' style="color:var(--up)"':''}>${fmt(rplr,0)}%</strong>`:'・沒有質押')+(pct!=null&&sh?`・連董監合計 ${fmt(pct+rel[0]/sh*100,1)}%`:'');
+  if(showRel)$('dirRel').innerHTML=`👪 關係人另持 <strong>${zh(rel[0])}</strong>`+(sh?` (${fmt(rel[0]/sh*100,rel[0]/sh<0.01?2:1)}%)`:'')+(rel[1]>0?`・質押 <strong${rplr>=50?' style="color:var(--up)"':''}>${fmt(rplr,0)}%</strong>`:'・沒有質押')+(pct!=null&&sh?`・合計 ${fmt(pct+rel[0]/sh*100,1)}%`:'');
   // 明細表
   const R=o.r||[],kn={d:'',i:'',p:'p',b:'b'};
   $('dirMore').hidden=!R.length;$('dirSum').textContent=`董監明細 ${o.n} 人`+(R.some(r=>r[5]==='b')?'＋大股東':'');

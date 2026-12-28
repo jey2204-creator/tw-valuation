@@ -34,7 +34,7 @@ rep("'🟢 沒有警訊':'質押比低、持股沒有明顯減少'}[tag[1]];",
 # 關係人一行
 rep("  // 明細表\n",
     "  const showRel=rel&&(rel[1]>0||(sh?rel[0]/sh>=0.001:rel[0]>0));$('dirRel').hidden=!showRel;\n"
-    "  if(showRel)$('dirRel').innerHTML=`👪 關係人另持 <strong>${zh(rel[0])}</strong>`+(sh?` (${fmt(rel[0]/sh*100,rel[0]/sh<0.01?2:1)}%)`:'')+(rel[1]>0?`・質押 <strong${rplr>=50?' style=\"color:var(--up)\"':''}>${fmt(rplr,0)}%</strong>`:'・沒有質押')+(pct!=null&&sh?`・連董監合計 ${fmt(pct+rel[0]/sh*100,1)}%`:'');\n"
+    "  if(showRel)$('dirRel').innerHTML=`👪 關係人另持 <strong>${zh(rel[0])}</strong>`+(sh?` (${fmt(rel[0]/sh*100,rel[0]/sh<0.01?2:1)}%)`:'')+(rel[1]>0?`・質押 <strong${rplr>=50?' style=\"color:var(--up)\"':''}>${fmt(rplr,0)}%</strong>`:'・沒有質押')+(pct!=null&&sh?`・合計 ${fmt(pct+rel[0]/sh*100,1)}%`:'');\n"
     "  // 明細表\n")
 rep("`・本站累積 ${H.length} 個月`)+' <span style=\"opacity:.5\">v1226a</span>';",
     "`・本站累積 ${H.length} 個月`)+(lack&&lack[2]?`・不足成數名單 ${+lack[2].slice(4,6)}/${+lack[2].slice(6)} 出表`:'')+' <span style=\"opacity:.5\">v1228a</span>';")
