@@ -1,20 +1,20 @@
 {
- "at": "2026-12-28 17:19:25",
+ "at": "2026-12-28 19:16:01",
  "req": [
   {
    "tag": "twse-ohlc",
    "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json",
    "status": 200,
    "len": 1371,
-   "sec": 1.0,
+   "sec": 1.3,
    "rows": 19
   },
   {
    "tag": "twse-val",
    "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json",
    "status": 200,
-   "len": 1939,
-   "sec": 4.2,
+   "len": 2114,
+   "sec": 4.8,
    "fields": [
     "日期",
     "成交股數",
@@ -25,9 +25,9 @@
    ],
    "sample": [
     "115/12/28",
-    "7,839,138,340",
-    "540,628,265,811",
-    "3,167,042",
+    "7,871,991,020",
+    "546,716,153,171",
+    "3,167,069",
     "37,870.34",
     "-169.68"
    ],
@@ -126,7 +126,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=2y&interval=1d",
    "status": 200,
    "len": 47228,
-   "sec": 1.6,
+   "sec": 1.7,
    "rows": 501,
    "last_ts": [
     "2026-12-22 09:30:00+00:00",
@@ -186,7 +186,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=10y&interval=1mo",
    "status": 200,
    "len": 13863,
-   "sec": 1.6,
+   "sec": 1.7,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
@@ -246,7 +246,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=2y&interval=1d",
    "status": 200,
    "len": 49287,
-   "sec": 1.6,
+   "sec": 1.7,
    "rows": 485,
    "last_ts": [
     "2026-12-23 09:00:00+00:00",
@@ -266,7 +266,7 @@
    "url": "api.stock.naver.com/chart/domestic/index/KOSPI/day?startDateTime=202411280000&endDateTime=202612282359",
    "status": 200,
    "len": 83835,
-   "sec": 1.5,
+   "sec": 1.4,
    "keys": [
     "accumulatedTradingVolume",
     "closePrice",
@@ -282,7 +282,7 @@
     "openPrice": 5173.2,
     "highPrice": 5234.55,
     "lowPrice": 5125.49,
-    "accumulatedTradingVolume": 175205,
+    "accumulatedTradingVolume": 200860,
     "foreignRetentionRate": 0.0
    },
    "rows": 506
@@ -292,7 +292,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10y&interval=1mo",
    "status": 200,
    "len": 13751,
-   "sec": 0.1,
+   "sec": 0.3,
    "rows": 121,
    "last_ts": [
     "2026-11-01 00:00:00+00:00",
@@ -351,8 +351,8 @@
    "tag": "yahoo-TWD=X-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/TWD%3DX?range=2y&interval=1d",
    "status": 200,
-   "len": 55606,
-   "sec": 1.6,
+   "len": 55607,
+   "sec": 1.7,
    "skip": [
     "2025-01-01",
     "2025-04-17",
@@ -365,7 +365,7 @@
    "last_ts": [
     "2026-12-24 00:00:00+00:00",
     "2026-12-25 00:00:00+00:00",
-    "2026-12-28 09:19:49+00:00"
+    "2026-12-28 11:16:29+00:00"
    ],
    "sample": [
     "2026-12-24",
@@ -379,28 +379,28 @@
    "tag": "yahoo-TWD=X-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/TWD%3DX?range=10y&interval=1mo",
    "status": 200,
-   "len": 13903,
-   "sec": 1.6,
+   "len": 13904,
+   "sec": 1.7,
    "rows": 121,
    "last_ts": [
     "2026-11-01 00:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-28 09:19:54+00:00"
+    "2026-12-28 11:16:30+00:00"
    ],
    "sample": [
     "2026-12-28",
     32.98,
     33.09,
     32.98,
-    33.04
+    33.06
    ]
   },
   {
    "tag": "yahoo-DX-Y.NYB-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?range=2y&interval=1d",
    "status": 200,
-   "len": 56619,
-   "sec": 1.7,
+   "len": 56597,
+   "sec": 1.8,
    "skip": [
     "2026-11-08",
     "2026-11-15",
@@ -429,20 +429,20 @@
    "tag": "yahoo-DX-Y.NYB-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?range=10y&interval=1mo",
    "status": 200,
-   "len": 13553,
-   "sec": 1.6,
+   "len": 13554,
+   "sec": 1.7,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-28 04:09:57+00:00"
+    "2026-12-28 06:06:33+00:00"
    ],
    "sample": [
     "2026-12-28",
     106.15,
     106.46,
     106.06,
-    106.45
+    106.34
    ]
   }
  ],
@@ -455,8 +455,8 @@
   "twse": 38,
   "tpex": 38,
   "days": 260,
-  "T00": 261,
-  "O00": 261
+  "T00": 260,
+  "O00": 260
  },
  "us": {
   "IXIC": {
@@ -522,7 +522,7 @@
    "day": "20261228",
    "row": [
     5139.09,
-    1.75,
+    2.01,
     5173.2,
     5234.55,
     5125.49
@@ -574,7 +574,7 @@
    "day": "20261228",
    "row": [
     37870.34,
-    5406.3,
+    5467.2,
     37965.71,
     38220.84,
     37208.29
