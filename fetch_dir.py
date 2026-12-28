@@ -13,6 +13,8 @@
      t＝[董監持股, 設質股數, 選任時持股]（同名只算一次）
      種類：d＝董事／監察人本人（計入合計）、i＝獨立董事（計入）、p＝法人代表人（不計入，持股算在法人董事名下）、b＝持股 10% 以上大股東（不計入）；經理人不放進分片
   data/dir_diag.json          = 欄位名稱、職稱分布、樣本（對不上時查這裡）
+  另外每檔可能有 rel:[關係人持股, 關係人設質, 人數]（董監＋法人代表人的配偶、未成年子女、利用他人名義，夫妻互列的只算一邊，估計值）
+              與 lack:[董事不足股數, 監察人不足股數, 董事應持有, 監察人應持有]（「持股不足法定成數彙總表」，有不足才有）
 失敗時保留舊檔，不讓排程失敗。
 用法：python fetch_dir.py
 """
@@ -74,8 +76,8 @@ def ym_of(v):
     return None
 
 
-def discover(swagger_url):
-    """swagger 裡標題含「董監事持股餘額明細」的路徑"""
+def discover(swagger_url, key="董監事持股餘額", no=()):
+    """swagger 裡標題含關鍵字的路徑"""
     try:
         sw = get(swagger_url, tries=2)
     except Exception as e:
@@ -85,7 +87,7 @@ def discover(swagger_url):
     for p, m in (sw.get("paths") or {}).items():
         g = m.get("get") or {}
         t = (g.get("summary") or "") + (g.get("description") or "")
-        if "董監事持股餘額" in t:
+        if key in t and not any(x in t for x in no):
             hit.append(p)
         if any(w in t for w in ("董監", "董事", "設質", "質權", "內部人")):
             near[p] = (g.get("summary") or "")[:60]
@@ -163,6 +165,56 @@ def total(rows):
     return t, len(seen)
 
 
+def relatives(rows):
+    """董監＋法人代表人的關係人（配偶、未成年子女、利用他人名義）持股與設質，估計值。
+    夫妻都在名單上時會互相把對方連同共用的他人名義持股列進去 → 成對的只算金額大的那一邊。回傳 [持股, 設質, 人數]"""
+    P, seen = [], set()
+    for title, nm, elect, cur, pl, k, rcur, rpl in rows:
+        if k not in ("d", "i", "p") or nm in seen:
+            continue
+        seen.add(nm)
+        if rcur > 0:
+            P.append((rcur, rpl, cur))
+    P.sort(reverse=True)
+    kept = []
+    for R, RP, own in P:
+        if any(abs((R - o2) - (R2 - own)) <= 0.05 * max(R, R2) for R2, _, o2 in kept):
+            continue
+        kept.append((R, RP, own))
+    return [sum(x[0] for x in kept), sum(x[1] for x in kept), len(kept)]
+
+
+def fetch_lack():
+    """董事、監察人持股不足法定成數彙總表 → {代號: [董事不足股數, 監察人不足股數, 董事應持有股數, 監察人應持有股數]}"""
+    out = {}
+    for name, base, _p, sw in SRC:
+        hit, near = discover(sw, "持股不足法定成數", no=("連續",))
+        diag["src"][name + "_lack"] = {"hit": hit}
+        for p in hit:
+            try:
+                rows = get(base + p)
+            except Exception as e:
+                errs.append(f"{name} {p}: {e}")
+                continue
+            if not isinstance(rows, list) or not rows:
+                diag["src"][name + "_lack"][p] = 0
+                continue
+            diag["src"][name + "_lack"][p] = {"rows": len(rows), "fields": list(rows[0].keys()), "sample": rows[:2]}
+            for r in rows:
+                q = {re.sub(r"\s+", "", k): v for k, v in r.items()}
+                c = str(pick(q, "公司代號", "SecuritiesCompanyCode", "Code") or "").strip()
+                if not (len(c) == 4 and c.isdigit()):
+                    continue
+                dk = [k for k in q if "董事" in k and "監察人" not in k.split("-")[0]]
+                sk = [k for k in q if "監察人" in k.split("-")[0] and "董事" not in k.split("-")[0]]
+                f = lambda ks, w: next((num(q[k]) for k in ks if w in k), None)
+                dl, sl = f(dk, "不足股數") or 0, f(sk, "不足股數") or 0
+                out[c] = [int(dl), int(sl), int(f(dk, "應持有") or 0), int(f(sk, "應持有") or 0)]
+    diag["lack_n"] = sum(1 for v in out.values() if v[0] > 0 or v[1] > 0)
+    diag["lack_all"] = len(out)
+    return out
+
+
 def show_rows(rows):
     """明細表：董監本人（同名只留第一列）→ 獨董 → 法人代表人 → 持股 10% 以上大股東；經理人不放"""
     seen, out = set(), []
@@ -186,6 +238,11 @@ def main():
             allc.update(fetch_market(*s))
         except Exception as e:
             errs.append(f"{s[0]}: {e}")
+    lack = {}
+    try:
+        lack = fetch_lack()
+    except Exception as e:
+        errs.append(f"不足成數: {e}")
     diag["errors"] = errs
     diag["codes"] = len(allc)
     if len(allc) < 800:                         # 抓不到或太少 → 保留舊檔
@@ -224,6 +281,11 @@ def main():
             "ym": o["ym"] or ym, "sh": shares.get(c), "t": o["t"], "n": o["n"],
             "h": [(h[c][:2] if c in h else None) for h in hist],
             "r": show_rows(o["rows"])}
+        rel = relatives(o["rows"])
+        if rel[0] > 0:
+            shards[c[:2]][c]["rel"] = rel
+        if c in lack and (lack[c][0] > 0 or lack[c][1] > 0):
+            shards[c[:2]][c]["lack"] = lack[c]
     for g, d in shards.items():
         (SH / f"{g}.json").write_text(json.dumps({"m": ms, "d": d}, ensure_ascii=False, separators=(",", ":")), "utf-8")
     for c in ("2330", "2317", "2610", "5531", "3491"):
@@ -231,11 +293,12 @@ def main():
             o = allc[c]
             diag.setdefault("check", {})[c] = {"t": o["t"], "n": o["n"], "sh": shares.get(c),
                                                "pct": round(o["t"][0] / shares[c] * 100, 2) if shares.get(c) else None,
-                                               "rows": o["rows"][:25]}
+                                               "rel": relatives(o["rows"]), "lack": lack.get(c), "rows": o["rows"][:25]}
     pl = sorted(((o["t"][1] / o["t"][0] * 100, c) for c, o in allc.items() if o["t"][0] > 0), reverse=True)
     diag["pledge_ge50"] = sum(1 for p, c in pl if p >= 50)
     diag["pledge_top"] = [[c, round(p, 1)] for p, c in pl[:15]]
     diag["months"] = ms
+    diag["lack_list"] = sorted(c for c, v in lack.items() if v[0] > 0 or v[1] > 0)[:80]
     (OUT / "dir_diag.json").write_text(json.dumps(diag, ensure_ascii=False, indent=1), "utf-8")
     print(f"董監持股：{len(allc)} 檔・資料月 {ym}・累積 {len(ms)} 個月・質押比≥50% {diag['pledge_ge50']} 家")
 
