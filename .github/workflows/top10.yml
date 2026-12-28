@@ -6,8 +6,7 @@ on:
     branches: [main]
     paths: ["fetch_top10.py", ".github/workflows/top10.yml"]
   schedule:
-    - cron: "20 17 * * *"    # 台北 01:20 每天（補完後每次只花幾秒）
-    - cron: "20 20 * * *"    # 台北 04:20
+    - cron: "20 */2 * * *"   # 每 2 小時（第一次約 2,000 檔要跑好幾輪；補完後每次只花幾秒）
   workflow_dispatch:
 permissions:
   contents: write
@@ -24,9 +23,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: 抓年報前十大股東
-        env:
-          TOP10_BUDGET: "200"
-        run: pip install -q pdfplumber && python fetch_top10.py 3532 2330 2344 6488 1301 3491 5531
+        run: pip install -q pdfplumber && python fetch_top10.py
       - name: 提交
         if: always()
         run: |
