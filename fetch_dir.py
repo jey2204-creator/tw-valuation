@@ -14,7 +14,8 @@
      種類：d＝董事／監察人本人（計入合計）、i＝獨立董事（計入）、p＝法人代表人（不計入，持股算在法人董事名下）、b＝持股 10% 以上大股東（不計入）；經理人不放進分片
   data/dir_diag.json          = 欄位名稱、職稱分布、樣本（對不上時查這裡）
   另外每檔可能有 rel:[關係人持股, 關係人設質, 人數]（董監＋法人代表人的配偶、未成年子女、利用他人名義，夫妻互列的只算一邊，估計值）
-              與 lack:[董事不足股數, 監察人不足股數, 董事應持有, 監察人應持有]（「持股不足法定成數彙總表」，有不足才有）
+              與 lack:[董事目前還差幾股（用本月持股重算）, 董事應持有股數, 彙總表出表日 YYYYMMDD, 監察人不足股數]
+              （「持股不足法定成數彙總表」t187ap08_L／mopsfin_t187ap08_O 列名的公司，且本月持股仍不足才有）
 失敗時保留舊檔，不讓排程失敗。
 用法：python fetch_dir.py
 """
@@ -166,21 +167,41 @@ def total(rows):
 
 
 def relatives(rows):
-    """董監＋法人代表人的關係人（配偶、未成年子女、利用他人名義）持股與設質，估計值。
-    夫妻都在名單上時會互相把對方連同共用的他人名義持股列進去 → 成對的只算金額大的那一邊。回傳 [持股, 設質, 人數]"""
-    P, seen = [], set()
+    """董監＋法人代表人的關係人（配偶、未成年子女、利用他人名義）持股與設質，估計值，只算「董監持股以外」的部分。
+    1. 關係人持股剛好等於某位董監本人的持股（法人董事就是他的他人名義）→ 已經算在董監持股裡，不算。
+    2. 夫妻都在名單上會互列對方（連同共用的他人名義持股）→ 成對的各自扣掉對方已計入董監的持股，只留大的那一邊。
+    回傳 [持股, 設質, 人數]"""
+    P, seen, owns = [], set(), {}
     for title, nm, elect, cur, pl, k, rcur, rpl in rows:
         if k not in ("d", "i", "p") or nm in seen:
             continue
         seen.add(nm)
+        cnt = k in ("d", "i")
+        if cnt and cur > 0:
+            owns[nm] = cur
         if rcur > 0:
-            P.append((rcur, rpl, cur))
-    P.sort(reverse=True)
-    kept = []
-    for R, RP, own in P:
-        if any(abs((R - o2) - (R2 - own)) <= 0.05 * max(R, R2) for R2, _, o2 in kept):
+            P.append([rcur, rpl, cur, pl, cnt, nm])
+    P.sort(key=lambda x: -x[0])
+    used, kept = set(), []
+    for i, x in enumerate(P):
+        if i in used:
             continue
-        kept.append((R, RP, own))
+        R, RP, own, opl, cnt, nm = x
+        if any(v == R and n != nm for n, v in owns.items()):          # 規則 1
+            continue
+        best = (R, RP)
+        for j in range(i + 1, len(P)):
+            if j in used:
+                continue
+            R2, RP2, own2, opl2, cnt2, nm2 = P[j]
+            if abs((R - own2) - (R2 - own)) <= 0.05 * max(R, R2):      # 規則 2：一對
+                used.add(j)
+                a = (R - (own2 if cnt2 else 0), max(0, RP - (opl2 if cnt2 else 0)))
+                b = (R2 - (own if cnt else 0), max(0, RP2 - (opl if cnt else 0)))
+                best = max(a, b)
+                break
+        if best[0] > 0:
+            kept.append(best)
     return [sum(x[0] for x in kept), sum(x[1] for x in kept), len(kept)]
 
 
@@ -209,7 +230,7 @@ def fetch_lack():
                 sk = [k for k in q if "監察人" in k.split("-")[0] and "董事" not in k.split("-")[0]]
                 f = lambda ks, w: next((num(q[k]) for k in ks if w in k), None)
                 dl, sl = f(dk, "不足股數") or 0, f(sk, "不足股數") or 0
-                out[c] = [int(dl), int(sl), int(f(dk, "應持有") or 0), int(f(sk, "應持有") or 0)]
+                out[c] = [int(dl), int(sl), int(f(dk, "應持有") or 0), int(f(sk, "應持有") or 0), ym_of(q.get("出表日期")) and str(int(str(q["出表日期"]).strip()[:3]) + 1911) + str(q["出表日期"]).strip()[3:7]]
     diag["lack_n"] = sum(1 for v in out.values() if v[0] > 0 or v[1] > 0)
     diag["lack_all"] = len(out)
     return out
@@ -285,7 +306,14 @@ def main():
         if rel[0] > 0:
             shards[c[:2]][c]["rel"] = rel
         if c in lack and (lack[c][0] > 0 or lack[c][1] > 0):
-            shards[c[:2]][c]["lack"] = lack[c]
+            # 彙總表不常更新（2026/12 抓到的是 8/19 出表）→ 用這個月的持股重算：一般董事（不含獨董）本人持股 vs 應持有股數，已補足就不標
+            seen, curd = set(), 0
+            for r in o["rows"]:
+                if r[5] == "d" and "監察人" not in r[0] and r[1] not in seen:
+                    seen.add(r[1]); curd += r[3]
+            short = lack[c][2] - curd if lack[c][0] > 0 else 0
+            if short > 0 or lack[c][1] > 0:
+                shards[c[:2]][c]["lack"] = [max(short, 0), lack[c][2], lack[c][4], lack[c][1]]
     for g, d in shards.items():
         (SH / f"{g}.json").write_text(json.dumps({"m": ms, "d": d}, ensure_ascii=False, separators=(",", ":")), "utf-8")
     for c in ("2330", "2317", "2610", "5531", "3491"):
