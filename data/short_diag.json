@@ -72,21 +72,7 @@
   ],
   "notes": []
  },
- "twse_swagger": [
-  [
-   "/exchangeReport/BFI84U",
-   "集中市場停資停券預告表 集中市場停資停券預告表"
-  ],
-  [
-   "/exchangeReport/MI_MARGN",
-   "集中市場融資融券餘額 集中市場融資融券餘額"
-  ],
-  [
-   "/SBL/TWT96U",
-   "上市上櫃股票當日可借券賣出股數 上市上櫃股票當日可借券賣出股數"
-  ]
- ],
- "twse_base": "/v1",
+ "twse_swagger": "ERR <urlopen error _ssl.c:994: The handshake operation timed out>",
  "twse_flat": {
   "url": "https://www.twse.com.tw/rwd/zh/marginTrading/TWT92U?response=json",
   "rows": 1255,
