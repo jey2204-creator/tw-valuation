@@ -1,0 +1,42 @@
+name: 前十大股東
+# 個股頁「董監持股」卡的「前十大股東」（data/top10/）。公開資訊觀測站「年報前十大股東相互間關係彙總表」的 PDF，一年一次。
+# 一檔一份 PDF → 每次跑 20 分鐘、主題成份股優先，補完後只在年報換新（檔名變）時重抓。來源見 fetch_top10.py。
+on:
+  push:
+    branches: [main]
+    paths: ["fetch_top10.py", ".github/workflows/top10.yml"]
+  schedule:
+    - cron: "20 17 * * *"    # 台北 01:20 每天（補完後每次只花幾秒）
+    - cron: "20 20 * * *"    # 台北 04:20
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: top10
+  cancel-in-progress: false
+jobs:
+  top10:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 抓年報前十大股東
+        env:
+          TOP10_BUDGET: "200"
+        run: pip install -q pdfplumber && python fetch_top10.py 3532 2330 2344 6488 1301 3491 5531
+      - name: 提交
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/top10 data/top10_state.json data/top10_diag.json 2>/dev/null || git add data/top10_diag.json
+          git diff --cached --quiet && exit 0
+          git commit -m "top10: $(TZ=Asia/Taipei date '+%F %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            sleep 10
+          done
+          exit 1
