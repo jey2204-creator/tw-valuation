@@ -622,10 +622,11 @@ details.ind.hot summary b{color:var(--up)}
   <div class="sx thin" id="dirK" hidden></div>
   <p class="foot" id="dirRel" hidden style="margin:3px 0 0"></p>
   <details class="ind" id="dirMore" hidden><summary><span id="dirSum">董監明細</span><span>▾</span></summary><div class="tbl"><table id="tbDir"></table></div></details>
+  <details class="ind" id="dirTop" hidden><summary><span id="dirTopSum">前十大股東</span><span>▾</span></summary><div class="tbl"><table id="tbTop"></table></div><p class="foot" id="fTop" style="padding:0 10px 6px"></p></details>
   <p class="foot" id="fDir"></p>
   <p class="foot" id="fDir2" hidden></p>
 </section>
-<style>#dir .take.tight{margin-bottom:4px}#dirMore summary{padding:7px 10px;font-size:13px}#dirMore .tbl{padding:0 6px 4px}#tbDir{font-size:12px}#tbDir th,#tbDir td{padding:4px 3px}#tbDir th:nth-child(-n+2),#tbDir td:nth-child(-n+2){text-align:left;font-family:inherit}#tbDir td:nth-child(2){max-width:6.5em;overflow:hidden;text-overflow:ellipsis}#tbDir tr.p td{color:var(--muted)}#tbDir tr.b td{font-style:italic}#tbDir td.hi{color:var(--up);font-weight:600}</style>
+<style>#dir .take.tight{margin-bottom:4px}#dirMore summary,#dirTop summary{padding:7px 10px;font-size:13px}#dirTop .tbl{padding:0 6px 4px}#tbTop{font-size:12px}#tbTop th,#tbTop td{padding:4px 3px}#tbTop th:first-child,#tbTop td:first-child{text-align:left;font-family:inherit;max-width:14em;overflow:hidden;text-overflow:ellipsis}#tbTop tr.in td{color:var(--muted)}#tbTop td i{font-style:normal;font-size:10px;border:1px solid var(--line);border-radius:4px;padding:0 3px;margin-left:3px}#dirTopSum{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#dirMore .tbl{padding:0 6px 4px}#tbDir{font-size:12px}#tbDir th,#tbDir td{padding:4px 3px}#tbDir th:nth-child(-n+2),#tbDir td:nth-child(-n+2){text-align:left;font-family:inherit}#tbDir td:nth-child(2){max-width:6.5em;overflow:hidden;text-overflow:ellipsis}#tbDir tr.p td{color:var(--muted)}#tbDir tr.b td{font-style:italic}#tbDir td.hi{color:var(--up);font-weight:600}</style>
 <section class="card" id="margin">
   <h2>三率 <small>季｜%</small></h2>
   <p class="take" id="tMar"></p>
@@ -1235,21 +1236,23 @@ function renderTdw(){
 $('tdw').addEventListener('click',e=>{if(!TDW||!e.target.closest('#tdwK,[data-tdwt],#tTdw .pill'))return;const o=$('tdw').classList.toggle('open');$('tdw').querySelectorAll('.tdwx').forEach(x=>x.hidden=!o);$('fTdw2').hidden=!o;const t=$('tdw').querySelector('[data-tdwt]');if(t)t.textContent=o?'收起 ▴':'說明 ▾'});
 $('tdwSeg').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b||!TDW)return;TDWN=+b.dataset.n;try{localStorage.setItem('tdwN',TDWN)}catch(_){}renderTdw()});
 // ---- 董監持股（每月申報）：讀本站 data/dir_s/<前兩碼>.json 分片（fetch_dir.py；證交所／櫃買開放資料「董監事持股餘額明細」） ----
-let DIRD=null,DIRM=null,DIRID=null,DIRIO=null,DIRL=null;
+let DIRD=null,DIRM=null,DIRT=null,DIRID=null,DIRIO=null,DIRL=null;
 async function loadDir(id){
   if(DIRL===id)return;DIRL=id;
   $('tDir').innerHTML='<div class="y10msg">⏳ 載入董監持股…</div>';
   try{
-    const g=String(id).slice(0,2);let v=null,m=null;
+    const g=String(id).slice(0,2);let v=null,m=null,tp=null;
+    const tpP=/^\d\d$/.test(g)?fetch(`data/top10/${g}.json?t=${Math.floor(Date.now()/3e5)}`).then(r=>r.ok?r.json():null).then(j=>j&&j[id]||null).catch(()=>null):Promise.resolve(null);
     if(/^\d\d$/.test(g)){const r=await fetch(`data/dir_s/${g}.json?t=${Math.floor(Date.now()/3e5)}`);if(r.ok){const j=await r.json();v=j.d&&j.d[id]||null;m=j.m||[]}}
+    tp=await tpP;
     if(DIRID!==id)return;DIRL=null;
     if(!v){$('tDir').innerHTML='<div class="y10msg">這檔沒有董監持股申報資料 (ETF、興櫃或剛上市)</div>';return}
-    DIRD=v;DIRM=m;renderDir();
+    DIRD=v;DIRM=m;DIRT=tp;renderDir();
   }catch(e){DIRL=null;if(DIRID!==id)return;$('tDir').innerHTML=`<div class="y10msg">⚠️ ${e.message}<br><button type="button" id="dirRe">重試</button></div>`;$('dirRe').onclick=()=>loadDir(id)}
 }
 function dirInit(id){
   if(DIRID===id&&(DIRD||DIRL===id)){if(DIRD)renderDir();return}
-  DIRID=id;DIRD=null;DIRL=null;$('dirK').hidden=true;$('dirK').innerHTML='';$('dirRel').hidden=true;$('fDir').textContent='';$('dirMore').hidden=true;$('dirMore').open=false;$('fDir2').hidden=true;$('dir').classList.remove('open');
+  DIRID=id;DIRD=null;DIRL=null;$('dirK').hidden=true;$('dirK').innerHTML='';$('dirRel').hidden=true;$('fDir').textContent='';$('dirMore').hidden=true;$('dirMore').open=false;$('dirTop').hidden=true;$('dirTop').open=false;DIRT=null;$('fDir2').hidden=true;$('dir').classList.remove('open');
   $('tDir').innerHTML='<div class="y10msg">滑到這裡會自動載入</div>';
   if(DIRIO)DIRIO.disconnect();
   if(!('IntersectionObserver' in window)){loadDir(id);return}
@@ -1282,8 +1285,15 @@ function renderDir(){
   $('dirMore').hidden=!R.length;$('dirSum').textContent=`董監明細 ${o.n} 人`+(R.some(r=>r[5]==='b')?'＋大股東':'');
   $('tbDir').innerHTML='<tr><th>職稱</th><th>姓名</th><th>持股</th><th>占股本</th><th>質押</th></tr>'+R.map(r=>{const q=r[3]>0?r[4]/r[3]*100:null;
     return `<tr class="${kn[r[5]]}"><td>${r[5]==='p'?'↳代表':r[0]}</td><td title="${r[1]}">${r[1]}</td><td>${r[3]?zh(r[3]):'0'}</td><td>${sh&&r[3]?fmt(r[3]/sh*100,2)+'%':'—'}</td><td class="${q>=50?'hi':''}">${q?fmt(q,0)+'%':'—'}</td></tr>`}).join('');
+  // 年報前十大股東：董監已經列在上面的標「董」變灰，重點是不在董監名單裡的大股東
+  const T=DIRT&&DIRT.r&&DIRT.r.length?DIRT:null;$('dirTop').hidden=!T;
+  if(T){const nz=x=>String(x).toUpperCase().replace(/臺/g,'台').replace(/日商|美商|英商|株式會社|CORPORATION|CORP\.?|CO\.?,?LTD\.?|INC\.?|股份有限公司|有限公司|[(（]股[)）]公司|公司|[\s,.，、()（）]/g,''),ins=new Set(R.filter(r=>r[5]==='d'||r[5]==='i').map(r=>nz(r[1]))),sn=x=>String(x).replace(/^.*?(受託保管|託管)/,'').replace(/股份有限公司|[(（]股[)）]公司|有限公司/g,'');
+    const X=T.r.map(r=>({n:r[0],s:r[1],p:r[2],in:ins.has(nz(r[0]))})),out=X.filter(x=>!x.in)[0],mt=String(T.mt||'');
+    $('dirTopSum').innerHTML=(out?'前十大':'前十大股東')+(out?`・非董監最大 <strong>${sn(out.n).slice(0,8)}</strong> ${fmt(out.p,out.p<10?2:1)}%`:'');
+    $('tbTop').innerHTML='<tr><th>股東</th><th>持股</th><th>占股本</th></tr>'+X.map(x=>`<tr class="${x.in?'in':''}"><td title="${x.n}">${sn(x.n)}${x.in?'<i>董</i>':''}</td><td>${zh(x.s)}</td><td>${fmt(x.p,2)}%</td></tr>`).join('');
+    $('fTop').textContent=`${mt.slice(0,4)} 年報 (${+mt.slice(4,6)}/${+mt.slice(6)} 股東會)，停止過戶日的名冊，一年更新一次；灰字「董」＝已列在上面的董監。持股數是當時的，之後的買賣不會反映。`}
   const ym=String(o.ym||'');
-  $('fDir').innerHTML=`${ym.slice(0,4)}/${ym.slice(4)} 月底申報`+(H.length<2?'・月變化從下個月開始顯示':`・本站累積 ${H.length} 個月`)+(lack&&lack[2]?`・不足成數名單 ${+lack[2].slice(4,6)}/${+lack[2].slice(6)} 出表`:'')+' <span style="opacity:.5">v1228a</span>';
+  $('fDir').innerHTML=`${ym.slice(0,4)}/${ym.slice(4)} 月底申報`+(H.length<2?'・月變化從下個月開始顯示':`・本站累積 ${H.length} 個月`)+(lack&&lack[2]?`・不足成數名單 ${+lack[2].slice(4,6)}/${+lack[2].slice(6)} 出表`:'')+' <span style="opacity:.5">v1228b</span>';
   $('fDir2').hidden=!$('dir').classList.contains('open');
   $('fDir2').textContent='董監持股＝全體董事、監察人 (含獨立董事) 本人名下的股數 ÷ 已發行股數，同一人掛兩個職稱只算一次；法人董事派的代表人 (表中 ↳、灰字) 個人持股不計入，斜體是持股 10% 以上的大股東。質押比＝董監設質股數 ÷ 董監持股：≥50% 🔴、30～50% 🟠 (股價大跌會被銀行追繳，補不出來就斷頭賣股)。選任以來＝目前持股對比當選時持股，少 20% 以上 🟠；減資、改選換人也會讓這個數字變動，要搭配明細看。連續 3 個月減少 🟠。持股不足成數 🟠：公司被主管機關列在「董事、監察人持股不足法定成數」名單 (不常更新)，而且用這個月的董事持股重算仍低於應持有股數；差額沒有算法人代表人分戶與信託股數，會略為高估。👪 關係人＝董監與法人代表人的配偶、未成年子女、利用他人名義持有的股數，只算董監持股以外的部分；夫妻都在名單上時會互相申報，本站只算一邊，是估計值。關係人質押 ≥50% 且持股占股本 1% 以上 🟠。大型股、外資或官股主導的公司董監持股本來就低，看變化與質押比，比看持股高低重要。資料落後：公司每月 15 日前申報上個月底的數字，看到時通常已過 2～6 週。資料：證交所、櫃買中心開放資料 (本站每天排程檢查)。';
 }
