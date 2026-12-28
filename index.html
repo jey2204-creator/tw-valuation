@@ -620,6 +620,7 @@ details.ind.hot summary b{color:var(--up)}
   <h2 style="display:flex;align-items:center;gap:8px;white-space:nowrap">董監持股 <small>月｜公司申報</small></h2>
   <p class="take tight" id="tDir"></p>
   <div class="sx thin" id="dirK" hidden></div>
+  <p class="foot" id="dirRel" hidden style="margin:3px 0 0"></p>
   <details class="ind" id="dirMore" hidden><summary><span id="dirSum">董監明細</span><span>▾</span></summary><div class="tbl"><table id="tbDir"></table></div></details>
   <p class="foot" id="fDir"></p>
   <p class="foot" id="fDir2" hidden></p>
@@ -1248,7 +1249,7 @@ async function loadDir(id){
 }
 function dirInit(id){
   if(DIRID===id&&(DIRD||DIRL===id)){if(DIRD)renderDir();return}
-  DIRID=id;DIRD=null;DIRL=null;$('dirK').hidden=true;$('dirK').innerHTML='';$('fDir').textContent='';$('dirMore').hidden=true;$('dirMore').open=false;$('fDir2').hidden=true;$('dir').classList.remove('open');
+  DIRID=id;DIRD=null;DIRL=null;$('dirK').hidden=true;$('dirK').innerHTML='';$('dirRel').hidden=true;$('fDir').textContent='';$('dirMore').hidden=true;$('dirMore').open=false;$('fDir2').hidden=true;$('dir').classList.remove('open');
   $('tDir').innerHTML='<div class="y10msg">滑到這裡會自動載入</div>';
   if(DIRIO)DIRIO.disconnect();
   if(!('IntersectionObserver' in window)){loadDir(id);return}
@@ -1264,8 +1265,9 @@ function renderDir(){
   const dM=pv&&pv.h?(hold/pv.h-1)*100:null,dMp=pv&&sh?(hold-pv.h)/sh*100:null;
   let st=0;for(let i=L;i>0;i--){if(H[i].h<H[i-1].h)st++;else break}
   const dE=elect>0?(hold/elect-1)*100:null;
-  const tag=!hold?['','⚪ 董監沒有持股']:plr>=50?['bad','🔴 質押偏高']:plr>=30?['mid','🟠 質押留意']:st>=3?['mid','🟠 連續減持']:dE!=null&&dE<=-20?['mid','🟠 任內減持']:['ok','🟢 沒有警訊'];
-  const short={'⚪ 董監沒有持股':'全體董監申報持股為 0 (常見於外資母公司、法人代表制)','🔴 質押偏高':`董監把 <strong>${fmt(plr,0)}%</strong> 的持股拿去質押，股價急跌時可能被迫賣股`,'🟠 質押留意':`董監質押了 <strong>${fmt(plr,0)}%</strong> 的持股，留意大跌時的追繳壓力`,'🟠 連續減持':`董監持股已連 <strong>${st} 個月</strong>減少`,'🟠 任內減持':`董監持股比選任時少 <strong>${fmt(-dE,0)}%</strong>`,'🟢 沒有警訊':'質押比低、持股沒有明顯減少'}[tag[1]];
+  const rel=o.rel||null,rplr=rel&&rel[0]>0?rel[1]/rel[0]*100:null,relBig=rel&&(sh?rel[0]/sh>=0.01:rel[0]>=hold*0.2),lack=o.lack&&(o.lack[0]>0||o.lack[3]>0)?o.lack:null;
+  const tag=!hold&&!lack?['','⚪ 董監沒有持股']:plr>=50?['bad','🔴 質押偏高']:lack?['mid','🟠 持股不足成數']:plr>=30?['mid','🟠 質押留意']:st>=3?['mid','🟠 連續減持']:dE!=null&&dE<=-20?['mid','🟠 任內減持']:rplr>=50&&relBig?['mid','🟠 關係人質押高']:['ok','🟢 沒有警訊'];
+  const short={'⚪ 董監沒有持股':'全體董監申報持股為 0 (常見於外資母公司、法人代表制)','🔴 質押偏高':`董監把 <strong>${fmt(plr,0)}%</strong> 的持股拿去質押，股價急跌時可能被迫賣股`,'🟠 質押留意':`董監質押了 <strong>${fmt(plr,0)}%</strong> 的持股，留意大跌時的追繳壓力`,'🟠 連續減持':`董監持股已連 <strong>${st} 個月</strong>減少`,'🟠 任內減持':`董監持股比選任時少 <strong>${fmt(-dE,0)}%</strong>`,'🟢 沒有警訊':'質押比低、持股沒有明顯減少','🟠 持股不足成數':lack?(lack[0]>0?`全體董事持股低於法定成數，還差 <strong>${zh(lack[0])}</strong>`:'全體監察人持股低於法定成數'):'','🟠 關係人質押高':`董監本人質押不高，但關係人持股有 <strong>${fmt(rplr||0,0)}%</strong> 拿去質押`}[tag[1]];
   $('tDir').innerHTML=`<span class="pill ${tag[0]}">${tag[1]}</span> ${short}`+(tag[0]==='ok'&&pct!=null&&pct<3?'・持股比低，看變化比看高低有用':'')+` <span class="y10tip" data-dirt>${$('dir').classList.contains('open')?'收起 ▴':'說明 ▾'}</span>`;
   const sg=(v,d=1,u='%')=>v==null?'':(v>0?'+':'')+fmt(v,d)+u;
   $('dirK').hidden=false;$('dirK').innerHTML=[
@@ -1273,15 +1275,17 @@ function renderDir(){
     ['質押比',plr==null?'—':plr?fmt(plr,plr<1?2:1)+'%':'0%',null,pl?zh(pl):'沒有質押',plr>=30?(plr>=50?'bad':'mid'):''],
     ['選任以來',dE==null?'—':hold===elect?'0%':sg(dE,Math.abs(dE)<10?1:0),dE,elect?(hold===elect?'沒有變動':(hold>elect?'+':'−')+zh(Math.abs(hold-elect))):'&nbsp;']]
     .map(([a,b,c,i,k])=>`<div class="${sign(c==null||Math.abs(c)<0.005?null:c)}"><span>${a}</span><b${k==='bad'?' style="color:var(--up)"':''}>${b}</b><i>${i}</i></div>`).join('');
+  const showRel=rel&&(rel[1]>0||(sh?rel[0]/sh>=0.001:rel[0]>0));$('dirRel').hidden=!showRel;
+  if(showRel)$('dirRel').innerHTML=`👪 關係人另持 <strong>${zh(rel[0])}</strong>`+(sh?` (${fmt(rel[0]/sh*100,rel[0]/sh<0.01?2:1)}%)`:'')+(rel[1]>0?`・質押 <strong${rplr>=50?' style="color:var(--up)"':''}>${fmt(rplr,0)}%</strong>`:'・沒有質押')+(pct!=null&&sh?`・合計 ${fmt(pct+rel[0]/sh*100,1)}%`:'');
   // 明細表
   const R=o.r||[],kn={d:'',i:'',p:'p',b:'b'};
   $('dirMore').hidden=!R.length;$('dirSum').textContent=`董監明細 ${o.n} 人`+(R.some(r=>r[5]==='b')?'＋大股東':'');
   $('tbDir').innerHTML='<tr><th>職稱</th><th>姓名</th><th>持股</th><th>占股本</th><th>質押</th></tr>'+R.map(r=>{const q=r[3]>0?r[4]/r[3]*100:null;
     return `<tr class="${kn[r[5]]}"><td>${r[5]==='p'?'↳代表':r[0]}</td><td title="${r[1]}">${r[1]}</td><td>${r[3]?zh(r[3]):'0'}</td><td>${sh&&r[3]?fmt(r[3]/sh*100,2)+'%':'—'}</td><td class="${q>=50?'hi':''}">${q?fmt(q,0)+'%':'—'}</td></tr>`}).join('');
   const ym=String(o.ym||'');
-  $('fDir').innerHTML=`${ym.slice(0,4)}/${ym.slice(4)} 月底申報`+(H.length<2?'・月變化從下個月開始顯示':`・本站累積 ${H.length} 個月`)+' <span style="opacity:.5">v1226a</span>';
+  $('fDir').innerHTML=`${ym.slice(0,4)}/${ym.slice(4)} 月底申報`+(H.length<2?'・月變化從下個月開始顯示':`・本站累積 ${H.length} 個月`)+(lack&&lack[2]?`・不足成數名單 ${+lack[2].slice(4,6)}/${+lack[2].slice(6)} 出表`:'')+' <span style="opacity:.5">v1228a</span>';
   $('fDir2').hidden=!$('dir').classList.contains('open');
-  $('fDir2').textContent='董監持股＝全體董事、監察人 (含獨立董事) 本人名下的股數 ÷ 已發行股數，同一人掛兩個職稱只算一次；法人董事派的代表人 (表中 ↳、灰字) 個人持股不計入，斜體是持股 10% 以上的大股東。質押比＝董監設質股數 ÷ 董監持股：≥50% 🔴、30～50% 🟠 (股價大跌會被銀行追繳，補不出來就斷頭賣股)。選任以來＝目前持股對比當選時持股，少 20% 以上 🟠；減資、改選換人也會讓這個數字變動，要搭配明細看。連續 3 個月減少 🟠。大型股、外資或官股主導的公司董監持股本來就低，看變化與質押比，比看持股高低重要。資料落後：公司每月 15 日前申報上個月底的數字，看到時通常已過 2～6 週。資料：證交所、櫃買中心開放資料 (本站每天排程檢查)。';
+  $('fDir2').textContent='董監持股＝全體董事、監察人 (含獨立董事) 本人名下的股數 ÷ 已發行股數，同一人掛兩個職稱只算一次；法人董事派的代表人 (表中 ↳、灰字) 個人持股不計入，斜體是持股 10% 以上的大股東。質押比＝董監設質股數 ÷ 董監持股：≥50% 🔴、30～50% 🟠 (股價大跌會被銀行追繳，補不出來就斷頭賣股)。選任以來＝目前持股對比當選時持股，少 20% 以上 🟠；減資、改選換人也會讓這個數字變動，要搭配明細看。連續 3 個月減少 🟠。持股不足成數 🟠：公司被主管機關列在「董事、監察人持股不足法定成數」名單 (不常更新)，而且用這個月的董事持股重算仍低於應持有股數；差額沒有算法人代表人分戶與信託股數，會略為高估。👪 關係人＝董監與法人代表人的配偶、未成年子女、利用他人名義持有的股數，只算董監持股以外的部分；夫妻都在名單上時會互相申報，本站只算一邊，是估計值。關係人質押 ≥50% 且持股占股本 1% 以上 🟠。大型股、外資或官股主導的公司董監持股本來就低，看變化與質押比，比看持股高低重要。資料落後：公司每月 15 日前申報上個月底的數字，看到時通常已過 2～6 週。資料：證交所、櫃買中心開放資料 (本站每天排程檢查)。';
 }
 $('dir').addEventListener('click',e=>{if(!DIRD||!e.target.closest('[data-dirt],#tDir .pill'))return;const o=$('dir').classList.toggle('open');$('fDir2').hidden=!o;const t=$('dir').querySelector('[data-dirt]');if(t)t.textContent=o?'收起 ▴':'說明 ▾'});
 // ---- 逐日籌碼（chip.json）：每天 [收盤, 成交張, 外資, 投信, 自營, 融資增減, 融券增減, 融資餘額] ----
