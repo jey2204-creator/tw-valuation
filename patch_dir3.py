@@ -33,7 +33,7 @@ rep("$('dirMore').hidden=true;$('dirMore').open=false;", "$('dirMore').hidden=tr
 rep("  const ym=String(o.ym||'');\n",
     "  // 年報前十大股東：董監已經列在上面的標「董」變灰，重點是不在董監名單裡的大股東\n"
     "  const T=DIRT&&DIRT.r&&DIRT.r.length?DIRT:null;$('dirTop').hidden=!T;\n"
-    "  if(T){const nz=x=>String(x).toUpperCase().replace(/臺/g,'台').replace(/日商|美商|英商|株式會社|CORPORATION|CORP\\.?|CO\\.?,?LTD\\.?|INC\\.?|股份有限公司|有限公司|[(（]股[)）]公司|公司|[\\s,.，、()（）]/g,''),ins=new Set(R.filter(r=>r[5]==='d'||r[5]==='i').map(r=>nz(r[1]))),sn=x=>String(x).replace(/股份有限公司|[(（]股[)）]公司|有限公司/g,'');\n"
+    "  if(T){const nz=x=>String(x).toUpperCase().replace(/臺/g,'台').replace(/日商|美商|英商|株式會社|CORPORATION|CORP\\.?|CO\\.?,?LTD\\.?|INC\\.?|股份有限公司|有限公司|[(（]股[)）]公司|公司|[\\s,.，、()（）]/g,''),ins=new Set(R.filter(r=>r[5]==='d'||r[5]==='i').map(r=>nz(r[1]))),sn=x=>String(x).replace(/^.*?(受託保管|託管)/,'').replace(/股份有限公司|[(（]股[)）]公司|有限公司/g,'');\n"
     "    const X=T.r.map(r=>({n:r[0],s:r[1],p:r[2],in:ins.has(nz(r[0]))})),out=X.filter(x=>!x.in)[0],mt=String(T.mt||'');\n"
     "    $('dirTopSum').innerHTML='前十大股東'+(out?`・非董監最大 <strong>${sn(out.n).slice(0,8)}</strong> ${fmt(out.p,out.p<10?2:1)}%`:'');\n"
     "    $('tbTop').innerHTML='<tr><th>股東</th><th>持股</th><th>占股本</th></tr>'+X.map(x=>`<tr class=\"${x.in?'in':''}\"><td title=\"${x.n}\">${sn(x.n)}${x.in?'<i>董</i>':''}</td><td>${zh(x.s)}</td><td>${fmt(x.p,2)}%</td></tr>`).join('');\n"
