@@ -238,7 +238,49 @@
  "tpex_base": "https://www.tpex.org.tw/openapi/v1",
  "tpex_flat": {
   "path": "/tpex_margin_trading_margin_mark",
-  "err": "The read operation timed out"
+  "rows": 857,
+  "keys": [
+   "Date",
+   "SecuritiesCompanyCode",
+   "CompanyName",
+   "BannedFromMarginShortSelling",
+   "BannedFromSBLShortSelling",
+   "SubjectToUptickRule"
+  ],
+  "first": {
+   "Date": "1151229",
+   "SecuritiesCompanyCode": "00411A",
+   "CompanyName": "主動統一前沿科技",
+   "BannedFromMarginShortSelling": "",
+   "BannedFromSBLShortSelling": "",
+   "SubjectToUptickRule": ""
+  },
+  "sample": [
+   {
+    "Date": "1151229",
+    "SecuritiesCompanyCode": "00679B",
+    "CompanyName": "元大美債20年",
+    "BannedFromMarginShortSelling": "",
+    "BannedFromSBLShortSelling": "",
+    "SubjectToUptickRule": ""
+   },
+   {
+    "Date": "1151229",
+    "SecuritiesCompanyCode": "00687B",
+    "CompanyName": "國泰20年美債",
+    "BannedFromMarginShortSelling": "",
+    "BannedFromSBLShortSelling": "",
+    "SubjectToUptickRule": ""
+   },
+   {
+    "Date": "1151229",
+    "SecuritiesCompanyCode": "00694B",
+    "CompanyName": "富邦美債1-3",
+    "BannedFromMarginShortSelling": "",
+    "BannedFromSBLShortSelling": "",
+    "SubjectToUptickRule": ""
+   }
+  ]
  },
  "tpex_stop": {
   "path": "/tpex_margin_trading_term",
@@ -297,17 +339,17 @@
   "md": "20261228",
   "fd": {
    "twse": "20261229",
-   "tpex": null
+   "tpex": "20261229"
   },
   "n": 2252,
-  "flat": 1255,
+  "flat": 2112,
   "flatmarks": {
-   "F": 1255,
-   "X": 16,
+   "F": 2112,
+   "X": 42,
    "B": 0,
-   "L": 1002
+   "L": 1742
   },
   "stop": 29,
-  "N": 166
+  "N": 140
  }
 }
