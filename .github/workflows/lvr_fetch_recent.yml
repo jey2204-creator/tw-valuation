@@ -1,0 +1,73 @@
+name: 實價登錄行情板 抓每 10 天資料
+run-name: lvr recent ${{ inputs.tag }}
+# 抓內政部「前期全部＋本期」(每月 1、11、21 日發布)，以及比行情板更新的每季檔;結果覆蓋到獨立分支(單一 commit，不動 main)。
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "識別字"
+        required: false
+        default: "manual"
+      after:
+        description: "行情板 data.js 目前最新的季別(例 115S3);留空就讀 base 分支的 summary.json"
+        required: false
+        default: ""
+      codes:
+        description: "縣市代碼"
+        required: false
+        default: "IQP"
+      base:
+        description: "每季資料的分支(讀 summary.json 的 latest)"
+        required: false
+        default: "lvr-data"
+      branch:
+        description: "結果要放的分支"
+        required: false
+        default: "lvr-recent"
+permissions:
+  contents: write
+concurrency:
+  group: lvr-recent-${{ inputs.branch || 'lvr-recent' }}
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 決定 after
+        id: a
+        env:
+          IN_AFTER: ${{ inputs.after }}
+          IN_BASE: ${{ inputs.base || 'lvr-data' }}
+        run: |
+          A="$IN_AFTER"
+          if [ -z "$A" ]; then
+            git fetch -q --depth 1 origin "$IN_BASE"
+            A=$(git show FETCH_HEAD:summary.json | python -c "import json,sys;print(json.load(sys.stdin)['latest'])")
+          fi
+          echo "after=$A" >> "$GITHUB_OUTPUT"
+          echo "after=$A"
+      - name: 抓前期全部＋本期
+        env:
+          LVR_AFTER: ${{ steps.a.outputs.after }}
+          LVR_CODES: ${{ inputs.codes || 'IQP' }}
+        run: python lvr/fetch_lvr_recent.py out
+      - name: 壓縮並覆蓋結果分支
+        env:
+          IN_TAG: ${{ inputs.tag }}
+          BR: ${{ inputs.branch || 'lvr-recent' }}
+        run: |
+          cd out
+          gzip -9 -n main.json land.json
+          printf '%s\n' "$IN_TAG" > tag.txt
+          ls -la
+          git init -q -b "$BR"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "lvr recent $IN_TAG"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$BR:$BR"
