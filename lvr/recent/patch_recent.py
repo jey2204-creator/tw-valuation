@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""每 10 天資料(recent.js)＋成交明細「每日成交」檢視(2026-12-29，嘉義・雲林板)。
+"""每 10 天資料(recent.js)＋成交明細「每日成交」檢視(2026-12-29，嘉義・雲林板;12-30 改成 12 個台灣板通用)。
 用法:python3 patch_recent.py <舊 index.html> <新 index.html>
 每一處都要剛好對到(次數不對就停)。"""
 import sys
@@ -45,8 +45,11 @@ function nwPill(r){return r._n?"<span class='pill nw' title='每 10 天資料"+(
 function dayLabel(d){return roc(d)+"("+"日一二三四五六".charAt(new Date(Math.floor(d/10000),Math.floor(d/100)%100-1,d%100).getDay())+")";}''')
 
 # 5 資料說明
-rep('''"登記的嘉義縣市、雲林縣資料":"")''',
-    '''"登記的嘉義縣市、雲林縣資料"+(RCT?"，含每 10 天資料 "+RCT.n.toLocaleString()+" 筆("+(RCT.regTo?"成屋登記到 "+roc(RCT.regTo):"")+(RCT.preTo?"、預售成交到 "+roc(RCT.preTo):"")+"，明細標「新」)":""):"")''')
+import re
+m5 = re.findall(r'"登記的[^"]{1,40}資料":""\)', s)
+if len(m5) != 1:
+    sys.exit('資料說明那一句對不到(%d 次)' % len(m5))
+rep(m5[0], m5[0][:-len(':"")')] + '''+(RCT?"，含每 10 天資料 "+RCT.n.toLocaleString()+" 筆("+(RCT.regTo?"成屋登記到 "+roc(RCT.regTo):"")+(RCT.preTo?"、預售成交到 "+roc(RCT.preTo):"")+"，明細標「新」)":""):"")''')
 
 # 6 成交明細:新標籤、每日分組
 rep('''  var oneD=!!$("fDist").value;
