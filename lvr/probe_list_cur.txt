@@ -1,0 +1,16 @@
+# 嘉義・雲林行情板:內政部實價登錄「本期(每 10 天)」開放資料實測(2026-12-29)
+opendata.html	https://plvr.land.moi.gov.tw/DownloadOpenData
+hist_list.txt	https://plvr.land.moi.gov.tw/DownloadHistory_ajax_list
+cur_Q_A.csv	https://plvr.land.moi.gov.tw/Download?fileName=Q_lvr_land_A.csv
+cur_Q_B.csv	https://plvr.land.moi.gov.tw/Download?fileName=Q_lvr_land_B.csv
+cur_Q_A_land.csv	https://plvr.land.moi.gov.tw/Download?fileName=Q_lvr_land_A_land.csv
+cur_Q_B_land.csv	https://plvr.land.moi.gov.tw/Download?fileName=Q_lvr_land_B_land.csv
+cur_I_A.csv	https://plvr.land.moi.gov.tw/Download?fileName=I_lvr_land_A.csv
+cur_P_A.csv	https://plvr.land.moi.gov.tw/Download?fileName=P_lvr_land_A.csv
+cur_all.zip	https://plvr.land.moi.gov.tw/Download?type=zip&fileName=lvr_landcsv.zip
+s115S4_Q_A.csv	https://plvr.land.moi.gov.tw/DownloadSeason?season=115S4&fileName=Q_lvr_land_A.csv
+s115S3_Q_A.csv	https://plvr.land.moi.gov.tw/DownloadSeason?season=115S3&fileName=Q_lvr_land_A.csv
+s115S3_Q_B.csv	https://plvr.land.moi.gov.tw/DownloadSeason?season=115S3&fileName=Q_lvr_land_B.csv
+h1221_zip	https://plvr.land.moi.gov.tw/DownloadHistory?type=history&fileName=20261221
+h1211_zip	https://plvr.land.moi.gov.tw/DownloadHistory?type=history&fileName=20261211
+h1001_zip	https://plvr.land.moi.gov.tw/DownloadHistory?type=history&fileName=20261001
