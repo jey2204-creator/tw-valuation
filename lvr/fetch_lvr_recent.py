@@ -21,6 +21,7 @@ BASE = "https://plvr.land.moi.gov.tw"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 CODES = os.environ.get("LVR_CODES", "IQP").upper()
 AFTER = os.environ.get("LVR_AFTER", "").strip()
+NOFILE = []
 
 
 def get(path, tries=4, binary=False):
@@ -87,8 +88,8 @@ def take_zip(blob, src, main_d, land_d, log):
                 fn = f"{c}_lvr_land_{t}{suf}.csv"
                 n = names.get(fn.lower())
                 if not n:
-                    if t == "A":
-                        log.append([src, fn, "zip 裡沒有這個檔"])
+                    if t == "A" and not suf:
+                        NOFILE.append([src, fn])  # 小縣市某一期可能沒有檔;交給建置時的檢查判斷
                     continue
                 txt = zf.read(n).decode("utf-8-sig", errors="replace")
                 if not ok_csv(txt):
@@ -170,8 +171,8 @@ def main():
                     if st2 == 200 and ok_csv(t2):
                         dst[f"{s}_{fn}"] = t2
                         n += 1
-                    elif tk == "A":
-                        log.append([s, fn, st2, t2[:40]])
+                    elif tk == "A" and not suf:
+                        NOFILE.append([s, fn])
                     time.sleep(0.2)
         extra.append({"season": s, "files": n})
 
@@ -182,9 +183,9 @@ def main():
         with open(p, "w", encoding="utf-8") as fh:
             fh.write(dump(obj))
         sizes[name] = os.path.getsize(p)
-    need = all(f"{c}A" in p["rows"] for p in periods for c in CODES)
+    need = all(any(f"{c}A" in p["rows"] for c in CODES) for p in periods)
     summary = {"after": AFTER, "codes": CODES, "histListed": len(hist), "periods": periods, "extraSeasons": extra,
-               "main": len(main_d), "land": len(land_d), "bytes": sizes, "log": log,
+               "main": len(main_d), "land": len(land_d), "bytes": sizes, "log": log, "noFile": NOFILE,
                "fetchedAt": now.strftime("%Y-%m-%d %H:%M")}
     summary["ok"] = bool(not log and need and len(periods) == len(hist) + (1 if any(p["cur"] for p in periods) else 0))
     with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as fh:
