@@ -120,7 +120,7 @@ header.quote .search{margin-top:8px}
 #srank .mrow{flex-wrap:wrap;margin-top:10px}#srank .lst td:first-child{font-family:var(--f-num);color:var(--muted);font-size:12px;white-space:nowrap}#srank .lst td.co{font-family:var(--f-body);color:var(--fg);white-space:normal}#srank .lst td.co .nm{font-size:13.5px}#srank .lst th:nth-child(2),#srank .lst td:nth-child(2){text-align:left}#srank .lst .ind{font-size:11px;color:var(--muted);display:block}#sMore{width:100%;margin:6px 0 2px}.sback{font-size:12.5px;color:var(--accent);text-decoration:none;margin-left:8px}.lst .cap.sal{font-size:10.5px}.ail3{color:var(--up)!important;border-color:var(--up)!important}.ail2{color:var(--warm)!important;border-color:var(--warm)!important}.ail1{color:var(--ai1)!important;border-color:var(--ai1)!important}.ail0{color:var(--muted)!important;border-color:var(--muted)!important}.lst .cap.ai{font-size:10.5px;display:flex;align-items:center;gap:1px 3px;margin-top:1px;flex-wrap:wrap}.lst .cap.ai .flag{margin-left:0;font-family:var(--f-body)}.lst .cap.ai .sm{font-family:var(--f-body)}.meta.ai{margin-top:4px}.meta.ai b{color:var(--fg);font-family:var(--f-num);font-size:13px}.meta.ai .flag{font-size:11px;padding:0 5px;vertical-align:0;margin-left:0}.meta.ai a{color:var(--accent);text-decoration:none}.meta.ai .old{color:var(--warm)}.meta.sal b{color:var(--fg);font-family:var(--f-num);font-size:13px}
 .live{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:0 7px;color:var(--muted)}
 .dim .chart{opacity:.35;transition:opacity .2s}
-.err{color:var(--up);font-size:13px}
+.err{color:var(--up);font-size:13px}.err.lf{color:var(--ink,inherit);background:var(--card);border:1px solid var(--line);border-left:4px solid var(--up);border-radius:12px;padding:14px 14px 12px;margin:10px 0;font-size:14px;line-height:1.6}.err.lf b{display:block;color:var(--up);font-size:15.5px;margin-bottom:4px}.err.lf small{display:block;color:var(--muted);font-size:12px;margin-top:6px}.lfbtn{margin-top:10px;font:inherit;font-size:14px;font-weight:700;color:var(--accent);background:transparent;border:1.5px solid var(--accent);border-radius:999px;padding:7px 18px;cursor:pointer}.lstale{background:color-mix(in srgb,var(--warm) 12%,transparent);border:1px solid color-mix(in srgb,var(--warm) 45%,transparent);border-radius:10px;padding:8px 10px;margin:8px 0;font-size:12.5px;line-height:1.55;display:flex;gap:8px;align-items:center;justify-content:space-between}.lstale[hidden]{display:none}.lstale .lfbtn{margin-top:0;flex:none;padding:5px 14px;font-size:13px}body.lfail[data-view=stock] section.card,body.lfail[data-view=stock] nav.chips,body.lfail[data-view=stock] #valStrip,body.lfail[data-view=stock] #pegNote,body.lfail[data-view=stock] #px,body.lfail[data-view=stock] #asof,body.lfail[data-view=stock] .chgw,body.lfail[data-view=stock] #sal,body.lfail[data-view=stock] #aiL,body.lfail[data-view=stock] #indCmp{display:none!important}
 .note{font-size:12px;color:var(--muted);margin-top:18px;line-height:1.6}
 @media (max-width:380px){.stats{grid-template-columns:repeat(2,1fr)}.name{font-size:20px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -576,6 +576,7 @@ details.ind.hot summary b{color:var(--up)}
     <a href="#rev">營收</a><a href="#kl">K線</a><a href="#chip">籌碼</a><a href="#tdw">大戶</a><a href="#dir">董監</a><a href="#margin">三率</a><a href="#eps">EPS</a><a href="#np" id="chipNp">淨利</a><a href="#y10">10年</a><a href="#capex" id="chipCx">資本支出</a><a href="#cf" id="chipCf">現金流</a><a href="#inv" id="chipInv">存貨</a><a href="#guide" id="chipGd" hidden>財測</a><a href="#fwd">預估EPS</a><a href="#pe">本益比河流</a><a href="#pegh" id="chipPG">PEG位階</a><a href="#pb">淨值比河流</a>
   </nav>
 <p class="err" id="err" hidden></p>
+<div class="lstale" id="lStale" hidden></div>
 
 <section class="card" id="rev">
   <h2>月營收 <small>億元｜近 36 個月</small></h2>
@@ -2657,14 +2658,44 @@ async function getData(id){
   try{const r=await fetch(`data/${id}.json?t=${Date.now()}`);if(r.ok)return await r.json()}catch(e){}
   const k=(EMG.some(e=>e[0]===id)?'liveE1_':'live6_')+id,c=store.get(k);
   if(c&&Date.now()-c.t<6*3600e3)return c.d;
-  const d=await live(id);store.set(k,{t:Date.now(),d});return d;
+  try{const d=await live(id);liveSave(k,{t:Date.now(),d});return d}
+  catch(e){if(c&&c.d&&c.d.riv&&c.d.q&&c.d.rev)return {...c.d,staleAt:c.t||0,staleWhy:lfMsg(e)};throw e}   // 2026-12-29：即時查詢失敗 → 用這支手機上次存的 (標示日期)
+}
+// 即時查詢結果存 localStorage；空間滿了就從最舊的個股開始丟，直到存得下 (原本存不下就默默放棄)
+function liveSave(k,v){let s;try{s=JSON.stringify(v)}catch(e){return}
+  for(let n=0;n<60;n++){try{localStorage.setItem(k,s);return}catch(e){
+    let ok=null,ot=Infinity;try{for(let i=0;i<localStorage.length;i++){const kk=localStorage.key(i);if(!/^live(6|E1)_/.test(kk)||kk===k)continue;
+      const m=/^\{"t":(\d+)/.exec(localStorage.getItem(kk)||''),t=m?+m[1]:0;if(t<ot){ot=t;ok=kk}}}catch(_){return}
+    if(!ok)return;try{localStorage.removeItem(ok)}catch(_){return}}}}
+const lfMsg=e=>{const m=String(e&&e.message||e||'');return /load failed|failed to fetch|networkerror|network request|timed? ?out|abort/i.test(m)?'連不到資料來源 (FinMind)。可能是網路不穩，或免費查詢額度用完 (約 1 小時後恢復)':m};
+const lfTime=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+let LSEQ=0;
+function lfRetry(id){const k=document.body.classList.contains('lfail')?null:curSec();D=null;load(id).then(()=>{if(k)requestAnimationFrame(()=>goSec(k))})}
+// ① 載入失敗：不留上一檔的圖與數字，只剩「哪一檔失敗、為什麼、重試」
+function lfShow(id,e){
+  D=null;const nm=nameOf(id);
+  {const it=LIST.find(x=>x[0]===id);$('meta').textContent=it?`${it[2]}・${it[3]}`:''}
+  $('code').textContent=id;$('nm').textContent=nm;document.title=`${id} ${nm} 載入失敗`;$('asof').textContent='';$('asof').dataset.d='';
+  document.body.classList.add('lfail');$('lStale').hidden=true;
+  const el=$('err');el.classList.add('lf');
+  el.innerHTML=`<b>${esc(nm)} ${esc(id)} 資料載入失敗</b>${esc(lfMsg(e))}<small>這檔在這支手機還沒有存過資料，所以沒有舊資料可以先顯示。底部的 ‹ › 仍可切到其他檔。</small><button type="button" class="lfbtn" id="lfBtn">重試</button>`;
+  el.hidden=false;$('lfBtn').onclick=()=>lfRetry(id);scrollTo(0,0);
+}
+function lfStale(d){
+  const el=$('lStale');if(!d.staleAt){el.hidden=true;return}
+  const t=lfTime(d.staleAt);
+  el.innerHTML=`<span>⚠️ 即時查詢失敗，以下是 <b>${t}</b> 存在這支手機的舊資料 (收盤 ${esc(String(d.last&&d.last.date||'').slice(5).replace('-','/'))})。</span><button type="button" class="lfbtn" id="lsBtn">重試</button>`;
+  el.hidden=false;$('lsBtn').onclick=()=>lfRetry(d.id);
+  document.querySelectorAll('section.card>h2').forEach(h=>h.dataset.who=`${$('nm').textContent} ${d.id} ⚠️${t.split(' ')[0]} 舊資料`);
 }
 async function load(id){
-  document.body.classList.add('dim');$('asof').textContent=`載入 ${id} 中…`;$('asof').dataset.d='';$('asof').classList.remove('stale');$('err').hidden=true;
+  const seq=++LSEQ;   // 2026-12-29：連按 ‹ › 時只認最後一次，慢回來的舊結果直接丟掉
+  document.body.classList.add('dim');document.body.classList.remove('lfail');$('asof').textContent=`載入 ${id} 中…`;$('asof').dataset.d='';$('asof').classList.remove('stale');$('err').hidden=true;$('err').classList.remove('lf');$('lStale').hidden=true;
   try{
     const d=await getData(id);
+    if(seq!==LSEQ)return;
     if(!d.riv.length||d.q.length<2||!d.rev.length)throw new Error(`${id} 的歷史資料不足 (新上市、或財報格式不支援)，無法繪圖`);
-    await injectFlash(d);injectGuide(d);
+    await injectFlash(d);if(seq!==LSEQ)return;injectGuide(d);
     D=d;L=D.last;R=D.riv;Q=D.q;V=D.rev;
     PEM=bands(R.map(r=>r[4]));PBM=bands(R.map(r=>r[5]));
     const m0=(()=>{const lq=qInfo(Q[Q.length-1][0]);let y=lq.y,n=lq.n+1;if(n>4){n=1;y++}
@@ -2678,13 +2709,13 @@ async function load(id){
     salLine(id);aiLine(id);indCmp(id);
     document.title=`${D.id} ${$('nm').textContent} 估值看板`;
     document.querySelectorAll('section.card>h2').forEach(h=>h.dataset.who=`${$('nm').textContent} ${D.id}`);
-    header();render();
+    header();render();lfStale(d);
     try{const L=Q[Q.length-1],m=L[0].match(/^(\d\d)Q(\d)$/);if(m&&L[5]!=null){const P=Q.find(x=>x[0]===`${String(+m[1]-1).padStart(2,'0')}Q${m[2]}`),pv=P?P[5]:null;
       const el=store.get('epsLocal')||{};el[id]=[L[0],L[5],pv,pv!=null&&pv>0?+((L[5]/pv-1)*100).toFixed(1):null,L[3]!=null&&L[4]>L[3]+5?1:0];
       if(Q.length>=8){const e4=+sum(Q.slice(-4).map(x=>x[5])).toFixed(2),p4=+sum(Q.slice(-8,-4).map(x=>x[5])).toFixed(2);el[id].push(e4,p4,p4>0?+((e4/p4-1)*100).toFixed(1):null,Q.slice(-4).some(pgAbn)?1:0)}
       store.set('epsLocal',el)}}catch(e){}
     const rec=(store.get('recent')||[]).filter(x=>x!==id);rec.unshift(id);store.set('recent',rec.slice(0,8));
-  }catch(e){$('err').textContent='資料載入失敗：'+e.message;$('err').hidden=false;$('asof').textContent=''}
+  }catch(e){if(seq!==LSEQ)return;lfShow(id,e)}
   document.body.classList.remove('dim');
 }
 // ---------- 同業切換（底部固定列）：依「從哪個主題進來」的成份股順序切換，並停在同一個圖表區塊 ----------
@@ -3350,7 +3381,7 @@ function stockExtras(id){
 $('fav').addEventListener('click',()=>{const id=D&&D.id;if(!id)return;let f=store.get('fav')||[];if(f.includes(id))f=f.filter(x=>x!==id);else if(f.length>=FAVMAX){$('fav').textContent='自選已滿 '+FAVMAX+' 檔';setTimeout(()=>stockExtras(id),2500);return}else f=[...f,id];store.set('fav',f);applyCfg();stockExtras(id)});
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));bkTrack(h);try{applyCfg()}catch(e){}
-  const show=v=>{pnShut();if(v!=='stock'){$('pnav').hidden=true;document.body.classList.remove('pn')}document.body.dataset.view=v;['home','theme','tlist','tedit','flist','srank','hmap'].forEach(k=>$(k).hidden=v!==k)};
+  const show=v=>{pnShut();if(v!=='stock')document.body.classList.remove('lfail');if(v!=='stock'){$('pnav').hidden=true;document.body.classList.remove('pn')}document.body.dataset.view=v;['home','theme','tlist','tedit','flist','srank','hmap'].forEach(k=>$(k).hidden=v!==k)};
   if(/^\d{4,6}[A-Z]?$/.test(h)){show('stock');stockExtras(h);const k=KEEP;KEEP=null;if(!D||D.id!==h){if(!k)scrollTo(0,0);load(h).then(()=>{if(k)requestAnimationFrame(()=>goSec(k))})}else{setTimeout(()=>Object.values(charts).forEach(c=>c.resize()),0);k?goSec(k):scrollTo(0,0)}}
   else if(h==='f'){show('flist');document.title='編輯自選';$('fQ').value='';$('fRes').hidden=true;$('fAddMsg').textContent='';$('fMsg').textContent='';renderFav();scrollTo(0,0)}
   else if(h==='h'){show('hmap');document.title='主題熱力圖';renderHmap();hlKick();if(VPREV!=='stock')scrollTo(0,0)}
