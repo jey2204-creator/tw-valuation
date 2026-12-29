@@ -24,21 +24,27 @@ on:
         description: "結果要放的分支"
         required: false
         default: "lvr-hist"
+      codes:
+        description: "縣市代碼(逗號分隔)；空白＝嘉義市、嘉義縣、雲林縣(I,Q,P)"
+        required: false
+        default: ""
 permissions:
   contents: write
 concurrency:
-  group: lvr-hist
+  group: lvr-hist-${{ inputs.branch || 'lvr-hist' }}
   cancel-in-progress: false
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: 抓舊季別成屋主檔與土地明細
+        env:
+          LVR_HIST_CODES: ${{ inputs.codes }}
         run: python lvr/fetch_lvr_hist.py out "${{ inputs.from }}" "${{ inputs.to }}" "${{ inputs.kind || 'A' }}"
       - name: 壓縮並覆蓋 lvr-hist 分支
         run: |

@@ -7,8 +7,9 @@ import json, os, sys, time
 sys.path.insert(0, os.path.dirname(__file__))
 from fetch_lvr import get, ok_csv  # noqa: E402
 
-FILES = ["I_lvr_land_A.csv", "Q_lvr_land_A.csv", "P_lvr_land_A.csv",
-         "I_lvr_land_A_land.csv", "Q_lvr_land_A_land.csv", "P_lvr_land_A_land.csv"]
+# 2026-12-29:環境變數 LVR_HIST_CODES 可以換縣市代碼(逗號分隔，例:A 台北市)；沒設就是嘉義市、嘉義縣、雲林縣(I,Q,P)，和原本相同。
+CODES = [c.strip().upper() for c in os.environ.get("LVR_HIST_CODES", "").split(",") if c.strip()] or ["I", "Q", "P"]
+FILES = [c + "_lvr_land_A.csv" for c in CODES] + [c + "_lvr_land_A_land.csv" for c in CODES]
 
 
 def seasons(a, b):
@@ -43,7 +44,7 @@ def main():
     for name, obj in (("main.json", main_d), ("land.json", land_d)):
         with open(os.path.join(out_dir, name), "w", encoding="utf-8") as fh:
             fh.write(dump(obj))
-    summary = {"from": a, "to": b, "main": len(main_d), "land": len(land_d), "log": log, "rows": rows}
+    summary = {"from": a, "to": b, "codes": CODES, "main": len(main_d), "land": len(land_d), "log": log, "rows": rows}
     with open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8") as fh:
         fh.write(json.dumps(summary, ensure_ascii=False, indent=1))
     print(json.dumps({k: v for k, v in summary.items() if k != "rows"}, ensure_ascii=False))
