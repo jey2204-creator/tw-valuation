@@ -28,50 +28,7 @@
   ],
   "notes": []
  },
- "mO": {
-  "rows": 931,
-  "fields": [
-   "代號",
-   "名稱",
-   "前資餘額(張)",
-   "資買",
-   "資賣",
-   "現償",
-   "資餘額",
-   "資屬證金",
-   "資使用率(%)",
-   "資限額",
-   "前券餘額(張)",
-   "券賣",
-   "券買",
-   "券償",
-   "券餘額",
-   "券屬證金",
-   "券使用率(%)",
-   "券限額",
-   "資券相抵(張)",
-   "備註"
-  ],
-  "marks": [
-   "",
-   "*",
-   "11     C",
-   "11    B",
-   "11    BC",
-   "11   A",
-   "11   A C",
-   "11OX   C",
-   "11OX  BC",
-   "11OX A",
-   "61      D",
-   "61OX    D",
-   "@",
-   "OX",
-   "OX        !",
-   "X"
-  ],
-  "notes": []
- },
+ "mO_err": "HTTP Error 525: <none>",
  "twse_swagger": [
   [
    "/exchangeReport/BFI84U",
@@ -284,7 +241,7 @@
  },
  "tpex_stop": {
   "path": "/tpex_margin_trading_term",
-  "rows": 12,
+  "rows": 10,
   "keys": [
    "Date",
    "SecuritiesCompanyCode",
@@ -294,7 +251,7 @@
    "Reason"
   ],
   "first": {
-   "Date": "1151228",
+   "Date": "1151229",
    "SecuritiesCompanyCode": "00950B",
    "CompanyName": "凱基A級公司債",
    "ShortSaleSuspensionStartDate": "1151228",
@@ -303,7 +260,7 @@
   },
   "sample": [
    {
-    "Date": "1151228",
+    "Date": "1151229",
     "SecuritiesCompanyCode": "00959B",
     "CompanyName": "大華投等美債15Y+",
     "ShortSaleSuspensionStartDate": "1151228",
@@ -311,7 +268,7 @@
     "Reason": ""
    },
    {
-    "Date": "1151228",
+    "Date": "1151229",
     "SecuritiesCompanyCode": "00966B",
     "CompanyName": "統一ESG投等債15+",
     "ShortSaleSuspensionStartDate": "1151228",
@@ -319,7 +276,7 @@
     "Reason": ""
    },
    {
-    "Date": "1151228",
+    "Date": "1151229",
     "SecuritiesCompanyCode": "00983B",
     "CompanyName": "大華優利美公債20",
     "ShortSaleSuspensionStartDate": "1151228",
@@ -341,7 +298,7 @@
    "twse": "20261229",
    "tpex": "20261229"
   },
-  "n": 2252,
+  "n": 1321,
   "flat": 2112,
   "flatmarks": {
    "F": 2112,
@@ -349,7 +306,7 @@
    "B": 0,
    "L": 1742
   },
-  "stop": 29,
-  "N": 140
+  "stop": 27,
+  "N": 66
  }
 }
