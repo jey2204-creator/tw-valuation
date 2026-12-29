@@ -1,0 +1,122 @@
+{
+ "opendata.html": {
+  "url": "https://plvr.land.moi.gov.tw/DownloadOpenData",
+  "status": 200,
+  "ctype": "text/html;charset=UTF-8",
+  "size": 30850,
+  "final": "https://plvr.land.moi.gov.tw/DownloadOpenData",
+  "sec": 1.1
+ },
+ "hist_list.txt": {
+  "url": "https://plvr.land.moi.gov.tw/DownloadHistory_ajax_list",
+  "status": 200,
+  "ctype": "text/html;charset=UTF-8",
+  "size": 21165,
+  "final": "https://plvr.land.moi.gov.tw/DownloadHistory_ajax_list",
+  "sec": 0.7
+ },
+ "cur_Q_A.csv": {
+  "url": "https://plvr.land.moi.gov.tw/Download?fileName=Q_lvr_land_A.csv",
+  "status": 200,
+  "ctype": "application/octet-stream",
+  "size": 31895,
+  "final": "https://plvr.land.moi.gov.tw/Download?fileName=Q_lvr_land_A.csv",
+  "sec": 0.8
+ },
+ "cur_Q_B.csv": {
+  "url": "https://plvr.land.moi.gov.tw/Download?fileName=Q_lvr_land_B.csv",
+  "status": 200,
+  "ctype": "application/octet-stream",
+  "size": 3444,
+  "final": "https://plvr.land.moi.gov.tw/Download?fileName=Q_lvr_land_B.csv",
+  "sec": 0.8
+ },
+ "cur_Q_A_land.csv": {
+  "url": "https://plvr.land.moi.gov.tw/Download?fileName=Q_lvr_land_A_land.csv",
+  "status": 200,
+  "ctype": "application/octet-stream",
+  "size": 22628,
+  "final": "https://plvr.land.moi.gov.tw/Download?fileName=Q_lvr_land_A_land.csv",
+  "sec": 0.9
+ },
+ "cur_Q_B_land.csv": {
+  "url": "https://plvr.land.moi.gov.tw/Download?fileName=Q_lvr_land_B_land.csv",
+  "status": 200,
+  "ctype": "application/octet-stream",
+  "size": 1412,
+  "final": "https://plvr.land.moi.gov.tw/Download?fileName=Q_lvr_land_B_land.csv",
+  "sec": 0.6
+ },
+ "cur_I_A.csv": {
+  "url": "https://plvr.land.moi.gov.tw/Download?fileName=I_lvr_land_A.csv",
+  "status": 200,
+  "ctype": "application/octet-stream",
+  "size": 20431,
+  "final": "https://plvr.land.moi.gov.tw/Download?fileName=I_lvr_land_A.csv",
+  "sec": 0.7
+ },
+ "cur_P_A.csv": {
+  "url": "https://plvr.land.moi.gov.tw/Download?fileName=P_lvr_land_A.csv",
+  "status": 200,
+  "ctype": "application/octet-stream",
+  "size": 55959,
+  "final": "https://plvr.land.moi.gov.tw/Download?fileName=P_lvr_land_A.csv",
+  "sec": 1.2
+ },
+ "cur_all.zip": {
+  "url": "https://plvr.land.moi.gov.tw/Download?type=zip&fileName=lvr_landcsv.zip",
+  "status": 200,
+  "ctype": "application/octet-stream",
+  "size": 1762340,
+  "final": "https://plvr.land.moi.gov.tw/Download?type=zip&fileName=lvr_landcsv.zip",
+  "sec": 1.9
+ },
+ "s115S4_Q_A.csv": {
+  "url": "https://plvr.land.moi.gov.tw/DownloadSeason?season=115S4&fileName=Q_lvr_land_A.csv",
+  "status": 200,
+  "ctype": "text/html;charset=UTF-8",
+  "size": 441,
+  "final": "https://plvr.land.moi.gov.tw/DownloadSeason?season=115S4&fileName=Q_lvr_land_A.csv",
+  "sec": 0.6
+ },
+ "s115S3_Q_A.csv": {
+  "url": "https://plvr.land.moi.gov.tw/DownloadSeason?season=115S3&fileName=Q_lvr_land_A.csv",
+  "status": 200,
+  "ctype": "application/octet-stream",
+  "size": 454915,
+  "final": "https://plvr.land.moi.gov.tw/DownloadSeason?season=115S3&fileName=Q_lvr_land_A.csv",
+  "sec": 1.1
+ },
+ "s115S3_Q_B.csv": {
+  "url": "https://plvr.land.moi.gov.tw/DownloadSeason?season=115S3&fileName=Q_lvr_land_B.csv",
+  "status": 200,
+  "ctype": "application/octet-stream",
+  "size": 11799,
+  "final": "https://plvr.land.moi.gov.tw/DownloadSeason?season=115S3&fileName=Q_lvr_land_B.csv",
+  "sec": 0.5
+ },
+ "h1221_zip": {
+  "url": "https://plvr.land.moi.gov.tw/DownloadHistory?type=history&fileName=20261221",
+  "status": 200,
+  "ctype": "text/html;charset=UTF-8",
+  "size": 441,
+  "final": "https://plvr.land.moi.gov.tw/DownloadHistory?type=history&fileName=20261221",
+  "sec": 0.5
+ },
+ "h1211_zip": {
+  "url": "https://plvr.land.moi.gov.tw/DownloadHistory?type=history&fileName=20261211",
+  "status": 200,
+  "ctype": "application/octet-stream",
+  "size": 13163843,
+  "final": "https://plvr.land.moi.gov.tw/DownloadHistory?type=history&fileName=20261211",
+  "sec": 4.0
+ },
+ "h1001_zip": {
+  "url": "https://plvr.land.moi.gov.tw/DownloadHistory?type=history&fileName=20261001",
+  "status": 200,
+  "ctype": "application/octet-stream",
+  "size": 14649768,
+  "final": "https://plvr.land.moi.gov.tw/DownloadHistory?type=history&fileName=20261001",
+  "sec": 2.9
+ }
+}
