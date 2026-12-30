@@ -192,7 +192,7 @@
    }
   ]
  },
- "tpex_swagger": "ERR <urlopen error [Errno 104] Connection reset by peer>",
+ "tpex_swagger": "ERR The read operation timed out",
  "srk": {
   "days": 30,
   "asof": "20261229",
