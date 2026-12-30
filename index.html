@@ -2740,8 +2740,9 @@ function goSec(sec){const s=$(sec);if(!s||!s.offsetParent){scrollTo(0,0);return}
 // 2026-12-30：定位後盯 6 秒，上面的卡補資料把它推走就再對齊；使用者一碰畫面就停
 let PINT=null;
 function pinStop(){if(PINT){clearInterval(PINT);PINT=null}}
-function pinSec(sec){pinStop();goSec(sec);const t0=Date.now();
-  PINT=setInterval(()=>{const s=$(sec);if(Date.now()-t0>6000||!s||!s.offsetParent||document.body.dataset.view!=='stock'){pinStop();return}
+function pinSec(sec){pinStop();goSec(sec);const t0=Date.now();let ly=-1;
+  PINT=setInterval(()=>{if(scrollY!==ly){ly=scrollY;return}   // 還在滑動中 (平滑捲動動畫) 先不插手，停下來才檢查
+    const s=$(sec);if(Date.now()-t0>6000||!s||!s.offsetParent||document.body.dataset.view!=='stock'){pinStop();return}
     const nb=document.querySelector('nav.chips'),want=nb.offsetHeight+6,at=s.getBoundingClientRect().top;
     const end=scrollY+innerHeight>=document.documentElement.scrollHeight-2;   // 已捲到最底、卡片還在下面 → 再捲也沒用
     if(at-want<-2||(at-want>2&&!end))goSec(sec)},120)}
@@ -2790,7 +2791,7 @@ function bkRestore(h){if(VPREV!=='stock'||!ORIGIN||h!==ORIGIN.h)return;const y=O
 document.addEventListener('click',e=>{if(document.body.dataset.view!=='stock')return;const a=e.target.closest('a[href^="#"]');if(!a)return;
   const h=decodeURIComponent(a.getAttribute('href').slice(1));if(!isStk(h)||e.metaKey||e.ctrlKey)return;e.preventDefault();if(h!==(D&&D.id))swapTo(h)},true);
 // 圖表捷徑（營收、籌碼…）只捲動到該圖，不改網址、不新增瀏覽紀錄，↩ 才會一律回來源頁
-document.querySelector('nav.chips').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();goSec(a.getAttribute('href').slice(1))});
+document.querySelector('nav.chips').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();pinSec(a.getAttribute('href').slice(1))});
 $('pnPrev').addEventListener('click',()=>pnGo(-1));$('pnNext').addEventListener('click',()=>pnGo(1));
 // ---------- 搜尋 ----------
 function row(s){return `<button type="button" data-id="${s[0]}"><span class="rid">${s[0]}</span><span>${s[1]}</span><span class="rmeta">${s[2]||''}${s[3]?'・'+s[3]:''}</span></button>`}
