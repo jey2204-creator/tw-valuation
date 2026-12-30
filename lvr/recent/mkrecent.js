@@ -9,8 +9,8 @@
    build 腳本的每季筆數門檻不適用，檢查改在這裡做;不通過就不輸出(--force 只供試算)。「RECENTB」這個字串要保留。 */
 "use strict";
 const fs=require('fs'),path=require('path'),os=require('os'),cp=require('child_process');
-const FORCE=process.argv.includes('--force');let CODES='';
-const A=process.argv.slice(2).filter(x=>{if(x==='--force')return false;const m=/^--codes=([A-Za-z]+)$/.exec(x);if(m){CODES=m[1].toUpperCase();return false;}return true;});
+const FORCE=process.argv.includes('--force');let CODES='',PJB='',BCF='';
+const A=process.argv.slice(2).filter(x=>{if(x==='--force')return false;const m=/^--codes=([A-Za-z]+)$/.exec(x);if(m){CODES=m[1].toUpperCase();return false;}let n=/^--pjres=(.+)$/.exec(x);if(n){PJB=n[1];return false;}n=/^--buildcase=(.+)$/.exec(x);if(n){BCF=n[1];return false;}return true;});
 function fail(m){console.log(JSON.stringify({ok:false,error:m}));process.exit(1);}
 if(A.length<8)fail('用法:node mkrecent.js <build.js> <main.json> <land.json> <recent main.json> <recent land.json> <recent summary.json> <data.js> <recent.js> [--codes=IQP]');
 const [BUILD,BM,BL,RM,RL,RS,DATAJS,OUT]=A;
@@ -62,6 +62,11 @@ const tm=path.join(tmp,'m.json'),tl=path.join(tmp,'l.json'),fd=path.join(tmp,'f'
 fs.writeFileSync(tm,JSON.stringify(base));fs.writeFileSync(tl,JSON.stringify(bland));base=bland=rmain=rland=null;
 run(tm,tl,fd);
 const ON=load(ONDIR),FULL=load(fd),D=FULL.dict;
+/* 成屋對備查建案(2026-12-30):--pjres=<build_pjres.js> --buildcase=<buildcase.json> 都有給時，用同一份合併後的原始檔跑 build_pjres.js，
+   只取新成交的對照，放進 RECENTB.pj={p:[...],r:{編號:p 的索引}}(頁面載入時併進 PJRES)。失敗不影響 recent.js 其他內容。 */
+let PJ=null,pjErr='';
+if(PJB&&BCF&&CODES){try{const po=path.join(tmp,'pjres.js'),r2=cp.spawnSync(process.execPath,['--max-old-space-size=5000',path.resolve(PJB),CODES.toLowerCase(),tm,tl,path.resolve(BCF),po,path.join(tmp,'pjrep.json')],{encoding:'utf8',maxBuffer:1<<26});
+  if(r2.status!==0||!fs.existsSync(po))pjErr='build_pjres 失敗:'+String(r2.stdout||r2.stderr).slice(0,200);else{const w={};new Function('window',fs.readFileSync(po,'utf8'))(w);PJ=w.PJRES;if(!PJ||!PJ.p||!PJ.r)pjErr='build_pjres 輸出不對';}}catch(e){pjErr=String(e).slice(0,200);}}
 try{fs.rmSync(tmp,{recursive:true,force:true});}catch(e){}
 const onId=new Map();ON.rows.forEach(a=>onId.set(a[0],a[26]||0));
 const fullId=new Set(FULL.rows.map(a=>a[0]));
@@ -80,6 +85,10 @@ const pIdx={};pubUse.forEach((p,i)=>{pIdx[p]=i;});
 const pb=[],rows=fresh.map(a=>{a=a.slice();pb.push(idPub[a[0]]!==undefined?pIdx[idPub[a[0]]]:-1);
   a[2]=id('d',D.d[a[2]]);a[4]=id('t',D.t[a[4]]);a[8]=id('y',D.y[a[8]]);
   if(a.length>18&&a[18]>=0)a[18]=id('s',D.s[a[18]]);if(a.length>22&&a[22]>=0)a[22]=id('p',D.p[a[22]]);if(a.length>26&&a[26])a[26]=gmap[a[26]];if(a.length>28&&a[28]>=0)a[28]=id('h',D.h[a[28]]);return a;});
+let pj=null,pjStat=null;
+if(PJ&&!pjErr){const pp=[],pi={},rr={};let young=0,hit=0;
+  rows.forEach(a=>{const bld=!a[3]&&nd.t[a[4]]!=='土地'&&nd.t[a[4]]!=='車位';if(bld&&a[9]>=0&&a[9]<=5)young++;const i=PJ.r[a[0]];if(i==null||!PJ.p[i])return;if(pi[i]===undefined){pi[i]=pp.length;pp.push(PJ.p[i]);}rr[a[0]]=pi[i];if(bld&&a[9]>=0&&a[9]<=5)hit++;});
+  pj={p:pp,r:rr};pjStat={matched:Object.keys(rr).length,projects:pp.length,young5:young,young5Matched:hit};}
 const pinfo=pubUse.map(p=>{const x=(rsum.periods||[]).find(q=>q.pub===p)||{};return {pub:p,desc:x.desc||''};});
 const dnum=(y,m,d)=>(+y+1911)*10000+(+m)*100+(+d);
 let regTo=0,preTo=0;pinfo.forEach(p=>{let m=/登記日期.*?至\s*(\d+)年(\d+)月(\d+)日之買賣/.exec(p.desc);if(m)regTo=Math.max(regTo,dnum(m[1],m[2],m[3]));m=/交易日期.*?至\s*(\d+)年(\d+)月(\d+)日之預售/.exec(p.desc);if(m)preTo=Math.max(preTo,dnum(m[1],m[2],m[3]));});
@@ -109,5 +118,5 @@ const stat={};let unMax=0;nd.c.forEach(c=>{const L=byC[c]||[],sec=L.filter(a=>a.
 const summary={ok:!problems.length,base:ON.seasons,baseRows:ON.rows.length,pseudo,periods:pubUse,dropped:pubDrop,extraSeasons:extraList,rows:rows.length,byCounty:stat,maxDate:maxD,regTo,preTo,recent6mPct:rows.length?Math.round(nRecent/rows.length*100):0,futureDropped:future,gidNew:gnew-9000000,gp:gp.length};
 if(problems.length){summary.problems=problems;if(!FORCE){console.log(JSON.stringify(summary));process.exit(1);}}
 const asof=now.toISOString().slice(0,10);
-fs.writeFileSync(OUT,'window.RECENTB='+JSON.stringify({v:1,asof,base:ON.seasons,periods:pinfo,extra:extraList.map(label),regTo,preTo,dict:nd,rows,pb,gp}).replace(/</g,'\\u003c')+';');
-summary.bytes=fs.statSync(OUT).size;console.log(JSON.stringify(summary));
+fs.writeFileSync(OUT,'window.RECENTB='+JSON.stringify({v:1,asof,base:ON.seasons,periods:pinfo,extra:extraList.map(label),regTo,preTo,dict:nd,rows,pb,gp,pj:pj||undefined}).replace(/</g,'\\u003c')+';');
+if(pjStat)summary.pj=pjStat;if(pjErr)summary.pjError=pjErr;summary.bytes=fs.statSync(OUT).size;console.log(JSON.stringify(summary));

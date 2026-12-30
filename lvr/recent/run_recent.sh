@@ -32,10 +32,13 @@ while IFS='|' read -r b dir codes br bs; do
   if [ ! -s "$B/main.json" ] || [ -z "${REUSE:-}" ]; then
     get main.json.gz "$br" "$B/main.json.gz" && get land.json.gz "$br" "$B/land.json.gz" && gunzip -f "$B/main.json.gz" "$B/land.json.gz" || { echo "$b FAIL 下載 $br"; continue; }
   fi
+  # 備查建案檔(成屋對備查建案用);抓不到就不做建案對照，其他照常
+  PJARG=""; if [ ! -s "$B/buildcase.json" ]; then get buildcase.json.gz "$br" "$B/buildcase.json.gz" 2>/dev/null && gunzip -f "$B/buildcase.json.gz" 2>/dev/null; fi
+  [ -s "$B/buildcase.json" ] && PJARG="--pjres=$LVR/multi/build_pjres.js --buildcase=$B/buildcase.json"
   if [ ! -f "$SITE/$dir/data.js" ]; then echo "$b FAIL 找不到 $dir/data.js"; continue; fi
   rm -f "$W/out/$b/recent.js"
-  node --max-old-space-size=5000 "$HERE/mkrecent.js" "$bs" "$B/main.json" "$B/land.json" "$W/rall/main.json" "$W/rall/land.json" "$W/rall/summary.json" "$SITE/$dir/data.js" "$W/out/$b/recent.js" --codes="$codes" > "$W/out/$b/summary.json"; rc=$?
-  [ -z "${REUSE:-}" ] && rm -f "$B/main.json" "$B/land.json"
+  node --max-old-space-size=5000 "$HERE/mkrecent.js" "$bs" "$B/main.json" "$B/land.json" "$W/rall/main.json" "$W/rall/land.json" "$W/rall/summary.json" "$SITE/$dir/data.js" "$W/out/$b/recent.js" --codes="$codes" $PJARG > "$W/out/$b/summary.json"; rc=$?
+  [ -z "${REUSE:-}" ] && rm -f "$B/main.json" "$B/land.json" "$B/buildcase.json"
   if [ $rc -ne 0 ] || [ ! -s "$W/out/$b/recent.js" ]; then echo "$b FAIL 檢查沒過:$(head -c 600 "$W/out/$b/summary.json")"; continue; fi
   grep -q 'RECENTB' "$W/out/$b/recent.js" || { echo "$b FAIL 輸出不對"; continue; }
   res=""
@@ -49,6 +52,6 @@ while IFS='|' read -r b dir codes br bs; do
       *) res="$res [$dest:比線上舊，不更新 $c]";;
     esac
   done
-  echo "$b OK $(node -e "const s=JSON.parse(require('fs').readFileSync('$W/out/$b/summary.json','utf8'));console.log('新成交 '+s.rows+' 筆、'+s.periods.length+' 期(最後一期 '+(s.periods[s.periods.length-1]||'無')+')、最新成交日 '+s.maxDate+(s.extraSeasons.length?'、含新的每季檔 '+s.extraSeasons.join(','):'')+(s.futureDropped?'、丟掉日期不合理 '+s.futureDropped+' 筆':''))")$res"
+  echo "$b OK $(node -e "const s=JSON.parse(require('fs').readFileSync('$W/out/$b/summary.json','utf8'));console.log('新成交 '+s.rows+' 筆、'+s.periods.length+' 期(最後一期 '+(s.periods[s.periods.length-1]||'無')+')、最新成交日 '+s.maxDate+(s.extraSeasons.length?'、含新的每季檔 '+s.extraSeasons.join(','):'')+(s.futureDropped?'、丟掉日期不合理 '+s.futureDropped+' 筆':'')+(s.pj?'、對到建案 '+s.pj.matched+' 筆('+s.pj.projects+' 個建案;屋齡 5 年內成屋 '+s.pj.young5+' 筆中對到 '+s.pj.young5Matched+')':'')+(s.pjError?'、建案對照沒做:'+s.pjError:''))")$res"
 done <<< "$BOARDS"
 echo "CHANGED=$CHANGED"
