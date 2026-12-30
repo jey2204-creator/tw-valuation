@@ -36,7 +36,10 @@ def page():
 html = page()
 m = re.search(r'name="__RequestVerificationToken"[^>]*value="([^"]+)"', html)
 if not m:
+    m = re.search(r'value="([^"]+)"[^>]*name="__RequestVerificationToken"', html)
+if not m:
     summ["problems"].append("找不到 token")
+    summ["debug"] = {"len": len(html), "head": re.sub(r"\s+", " ", html)[:600], "has": "RequestVerificationToken" in html}
     done(1)
 TOK = m.group(1)
 def sel(sid):
