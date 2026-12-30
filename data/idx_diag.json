@@ -1,5 +1,5 @@
 {
- "at": "2026-12-31 00:27:10",
+ "at": "2026-12-31 01:13:47",
  "req": [
   {
    "tag": "twse-ohlc",
@@ -38,7 +38,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 1930,
-   "sec": 0.3,
+   "sec": 3.3,
    "fields": [
     "日期",
     "成交張數",
@@ -62,7 +62,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 1447,
-   "sec": 2.7,
+   "sec": 2.3,
    "fields": [
     "日期",
     "開市",
@@ -85,7 +85,7 @@
    "tag": "yahoo-^IXIC-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=2y&interval=1d",
    "status": 200,
-   "len": 49946,
+   "len": 49945,
    "sec": 0.1,
    "rows": 501,
    "last_ts": [
@@ -105,28 +105,28 @@
    "tag": "yahoo-^IXIC-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=10y&interval=1mo",
    "status": 200,
-   "len": 13518,
+   "len": 13519,
    "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-30 11:27:19+00:00"
+    "2026-12-30 12:13:56+00:00"
    ],
    "sample": [
-    "2026-12-30",
+    "2026-12-31",
     24973.02,
     24999.65,
-    24760,
-    24769.12
+    24742.93,
+    24763.45
    ]
   },
   {
    "tag": "yahoo-^SOX-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=2y&interval=1d",
    "status": 200,
-   "len": 47300,
-   "sec": 1.7,
+   "len": 47303,
+   "sec": 1.6,
    "rows": 501,
    "last_ts": [
     "2026-12-28 09:30:00+00:00",
@@ -145,28 +145,28 @@
    "tag": "yahoo-^SOX-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=10y&interval=1mo",
    "status": 200,
-   "len": 12967,
+   "len": 12962,
    "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-30 11:27:20+00:00"
+    "2026-12-30 12:14:02+00:00"
    ],
    "sample": [
-    "2026-12-30",
+    "2026-12-31",
     9689.24,
     9714.92,
-    9518.68,
-    9527.8
+    9508.11,
+    9528.85
    ]
   },
   {
    "tag": "yahoo-^GSPC-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=2y&interval=1d",
    "status": 200,
-   "len": 51903,
-   "sec": 1.7,
+   "len": 51901,
+   "sec": 1.6,
    "rows": 501,
    "last_ts": [
     "2026-12-28 09:30:00+00:00",
@@ -191,22 +191,22 @@
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-30 11:27:26+00:00"
+    "2026-12-30 12:14:05+00:00"
    ],
    "sample": [
-    "2026-12-30",
+    "2026-12-31",
     7397.32,
     7401.7,
-    7350.11,
-    7352.23
+    7343.81,
+    7346.93
    ]
   },
   {
    "tag": "yahoo-^DJI-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=2y&interval=1d",
    "status": 200,
-   "len": 46801,
-   "sec": 1.7,
+   "len": 46803,
+   "sec": 1.8,
    "rows": 501,
    "last_ts": [
     "2026-12-28 09:30:00+00:00",
@@ -225,20 +225,20 @@
    "tag": "yahoo-^DJI-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=10y&interval=1mo",
    "status": 200,
-   "len": 12638,
+   "len": 12633,
    "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-30 11:27:29+00:00"
+    "2026-12-30 12:14:08+00:00"
    ],
    "sample": [
-    "2026-12-30",
+    "2026-12-31",
     50448.66,
     50495.69,
-    50136.48,
-    50142.59
+    50085.49,
+    50093.1
    ]
   },
   {
@@ -246,7 +246,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=2y&interval=1d",
    "status": 200,
    "len": 49463,
-   "sec": 1.7,
+   "sec": 1.6,
    "skip": [
     "2026-12-30"
    ],
@@ -269,7 +269,7 @@
    "url": "api.stock.naver.com/chart/domestic/index/KOSPI/day?startDateTime=202412010000&endDateTime=202612312359",
    "status": 200,
    "len": 83834,
-   "sec": 1.4,
+   "sec": 1.6,
    "keys": [
     "accumulatedTradingVolume",
     "closePrice",
@@ -295,7 +295,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10y&interval=1mo",
    "status": 200,
    "len": 13754,
-   "sec": 0.2,
+   "sec": 0.1,
    "rows": 121,
    "last_ts": [
     "2026-11-01 00:00:00+00:00",
@@ -315,7 +315,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=2y&interval=1d",
    "status": 200,
    "len": 44907,
-   "sec": 1.7,
+   "sec": 1.6,
    "skip": [
     "2026-12-30"
    ],
@@ -358,7 +358,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/TWD%3DX?range=2y&interval=1d",
    "status": 200,
    "len": 55775,
-   "sec": 1.7,
+   "sec": 1.6,
    "skip": [
     "2025-01-01",
     "2025-04-17",
@@ -391,14 +391,14 @@
    "last_ts": [
     "2026-11-01 00:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-30 16:27:35+00:00"
+    "2026-12-30 17:14:15+00:00"
    ],
    "sample": [
     "2026-12-31",
     33,
     33.12,
     32.99,
-    33.08
+    33.06
    ]
   },
   {
@@ -406,7 +406,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?range=2y&interval=1d",
    "status": 200,
    "len": 56809,
-   "sec": 1.7,
+   "sec": 1.6,
    "skip": [
     "2026-11-08",
     "2026-11-15",
@@ -441,14 +441,14 @@
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-30 11:17:42+00:00"
+    "2026-12-30 12:04:19+00:00"
    ],
    "sample": [
-    "2026-12-30",
+    "2026-12-31",
     106.77,
     107.02,
     106.7,
-    106.89
+    107
    ]
   }
  ],
