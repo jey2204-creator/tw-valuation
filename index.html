@@ -2670,7 +2670,7 @@ function liveSave(k,v){let s;try{s=JSON.stringify(v)}catch(e){return}
 const lfMsg=e=>{const m=String(e&&e.message||e||'');return /load failed|failed to fetch|networkerror|network request|timed? ?out|abort/i.test(m)?'連不到資料來源 (FinMind)。可能是網路不穩，或免費查詢額度用完 (約 1 小時後恢復)':m};
 const lfTime=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
 let LSEQ=0;
-function lfRetry(id){const k=document.body.classList.contains('lfail')?null:curSec();D=null;load(id).then(()=>{if(k)requestAnimationFrame(()=>goSec(k))})}
+function lfRetry(id){const k=document.body.classList.contains('lfail')?null:curSec();D=null;load(id).then(()=>{if(k)requestAnimationFrame(()=>pinSec(k))})}
 // ① 載入失敗：不留上一檔的圖與數字，只剩「哪一檔失敗、為什麼、重試」
 function lfShow(id,e){
   D=null;const nm=nameOf(id);
@@ -2737,6 +2737,15 @@ function curSec(){const nb=document.querySelector('nav.chips').getBoundingClient
   const top=secs.find(s=>s.getBoundingClientRect().bottom>nb+40);return top?top.id:secs[secs.length-1].id}
 function goSec(sec){const s=$(sec);if(!s||!s.offsetParent){scrollTo(0,0);return}
   const nb=document.querySelector('nav.chips').offsetHeight;scrollTo(0,s.getBoundingClientRect().top+scrollY-nb-6)}
+// 2026-12-30：定位後盯 6 秒，上面的卡補資料把它推走就再對齊；使用者一碰畫面就停
+let PINT=null;
+function pinStop(){if(PINT){clearInterval(PINT);PINT=null}}
+function pinSec(sec){pinStop();goSec(sec);const t0=Date.now();
+  PINT=setInterval(()=>{const s=$(sec);if(Date.now()-t0>6000||!s||!s.offsetParent||document.body.dataset.view!=='stock'){pinStop();return}
+    const nb=document.querySelector('nav.chips'),want=nb.offsetHeight+6,at=s.getBoundingClientRect().top;
+    const end=scrollY+innerHeight>=document.documentElement.scrollHeight-2;   // 已捲到最底、卡片還在下面 → 再捲也沒用
+    if(at-want<-2||(at-want>2&&!end))goSec(sec)},120)}
+['touchstart','wheel','mousedown','keydown'].forEach(ev=>addEventListener(ev,pinStop,{passive:true,capture:true}));
 function pnGo(d){if(!PN)return;const id=PN.ids[PN.i+d];if(!id)return;KEEP=curSec();swapTo(id)}
 // 中間「n/N ▴」→ 底部清單，點任一檔直接跳過去（同樣停在目前的圖表區塊）
 let SHEET_SEC=null;
@@ -3382,7 +3391,7 @@ $('fav').addEventListener('click',()=>{const id=D&&D.id;if(!id)return;let f=stor
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));bkTrack(h);try{applyCfg()}catch(e){}
   const show=v=>{pnShut();if(v!=='stock')document.body.classList.remove('lfail');if(v!=='stock'){$('pnav').hidden=true;document.body.classList.remove('pn')}document.body.dataset.view=v;['home','theme','tlist','tedit','flist','srank','hmap'].forEach(k=>$(k).hidden=v!==k)};
-  if(/^\d{4,6}[A-Z]?$/.test(h)){show('stock');stockExtras(h);const k=KEEP;KEEP=null;if(!D||D.id!==h){if(!k)scrollTo(0,0);load(h).then(()=>{if(k)requestAnimationFrame(()=>goSec(k))})}else{setTimeout(()=>Object.values(charts).forEach(c=>c.resize()),0);k?goSec(k):scrollTo(0,0)}}
+  if(/^\d{4,6}[A-Z]?$/.test(h)){show('stock');stockExtras(h);const k=KEEP;KEEP=null;if(!D||D.id!==h){if(!k)scrollTo(0,0);pinStop();load(h).then(()=>{if(k)requestAnimationFrame(()=>pinSec(k))})}else{setTimeout(()=>Object.values(charts).forEach(c=>c.resize()),0);k?pinSec(k):scrollTo(0,0)}}
   else if(h==='f'){show('flist');document.title='編輯自選';$('fQ').value='';$('fRes').hidden=true;$('fAddMsg').textContent='';$('fMsg').textContent='';renderFav();scrollTo(0,0)}
   else if(h==='h'){show('hmap');document.title='主題熱力圖';renderHmap();hlKick();if(VPREV!=='stock')scrollTo(0,0)}
   else if(h==='s'){show('srank');document.title='薪資排行';renderSal();scrollTo(0,0)}
