@@ -238,6 +238,16 @@ def rgrp(r):
     return "4房以上"
 
 
+CLS = ["社宅", "一般包租代管", "無"]
+
+
+def cls(r):
+    v = r[10]
+    if "社會住宅" in v:
+        return "社宅"
+    return "一般包租代管" if v else "無"
+
+
 def stat(rs):
     u = [r[7] for r in rs if OKU(r[7])]
     t = [r[6] for r in rs if r[6] > 0]
@@ -256,6 +266,17 @@ for code in CODES:
     for y in sorted({r[2] // 100 for r in cr}):
         if y >= 2018:
             o["byYear"][y] = stat([r for r in cr if r[2] // 100 == y])
+    o["byCls"] = {k: stat([r for r in a if cls(r) == k]) for k in CLS}
+    o["byClsPrev"] = {k: stat([r for r in b if cls(r) == k]) for k in CLS}
+    mk = [r for r in a if cls(r) != "社宅"]
+    o["mkByType"] = {k: stat([r for r in mk if rgrp(r) == k]) for k in ["套房雅房", "1房以下", "2房", "3房", "4房以上", "透天"]}
+    o["shByType"] = {k: stat([r for r in a if cls(r) == "社宅" and rgrp(r) == k]) for k in ["套房雅房", "2房", "3房"]}
+    mt = collections.defaultdict(list)
+    for r in mk:
+        mt[r[1]].append(r)
+    ms = [stat(v) for v in mt.values()]
+    o["mkTownN"] = {"total": len(tl0) if False else len(ms), "ge100": sum(1 for s in ms if s["nUnit"] >= 100), "ge30": sum(1 for s in ms if s["nUnit"] >= 30), "ge10": sum(1 for s in ms if s["nUnit"] >= 10)}
+    o["mkByYear"] = {y: stat([r for r in cr if r[2] // 100 == y and cls(r) != "社宅"]) for y in sorted({r[2] // 100 for r in cr}) if y >= 2022}
     o["svcShare"] = round(sum(1 for r in a if r[10] and r[10] not in ("無", "")) / len(a), 3) if a else None
     towns = collections.defaultdict(list)
     for r in a:
@@ -280,6 +301,9 @@ summary = {
     "counters": {k: dict(v.most_common(25)) for k, v in cnt.items()}, "noteKeywords": dict(kwc.most_common()),
     "tw": {"w1": stat(allw), "w0": stat([r for r in rows if inw(r[2], w0)]),
            "byType": {k: stat([r for r in allw if rgrp(r) == k]) for k in ["套房雅房", "1房以下", "2房", "3房", "4房以上", "透天"]},
+           "byCls": {k: stat([r for r in allw if cls(r) == k]) for k in CLS},
+           "mkByType": {k: stat([r for r in allw if cls(r) != "社宅" and rgrp(r) == k]) for k in ["套房雅房", "1房以下", "2房", "3房", "4房以上", "透天"]},
+           "clsByYear": {y: {k: sum(1 for r in rows if r[2] // 100 == y and cls(r) == k) for k in CLS} for y in range(2021, 2027)},
            "byGrp": {k: stat([r for r in allw if r[3] == k]) for k in ["apt", "walk", "house", "suite"]},
            "unitPct": {"p1": q(.01), "p5": q(.05), "p25": q(.25), "p50": q(.5), "p75": q(.75), "p95": q(.95), "p99": q(.99)},
            "unitOutOfRange": sum(1 for r in allw if r[7] is not None and not OKU(r[7])), "unitNone": sum(1 for r in allw if r[7] is None)},
