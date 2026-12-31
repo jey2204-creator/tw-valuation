@@ -1,0 +1,47 @@
+name: 全台租金 租賃實價登錄實測
+run-name: lvr rent probe ${{ inputs.tag }}
+# 全台租金第 1 步:抓 22 縣市租賃檔(*_lvr_land_C.csv)只做統計，結果覆蓋到分支 lvr-rent-probe(單一 commit，不動 main)。手動執行。
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "識別字"
+        required: false
+        default: "manual"
+      codes:
+        description: "只抓這些縣市代碼(逗號分隔，測試用;空白=全台)"
+        required: false
+        default: ""
+      seasons:
+        description: "季數"
+        required: false
+        default: "20"
+permissions:
+  contents: write
+concurrency:
+  group: lvr-rent-probe
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          LVR_CODES: ${{ inputs.codes }}
+          LVR_SEASONS: ${{ inputs.seasons }}
+        run: python lvr/rent/probe_rent.py out
+      - name: 覆蓋 lvr-rent-probe 分支
+        run: |
+          cd out
+          echo '${{ inputs.tag }}' > tag.txt
+          ls -la
+          git init -q -b lvr-rent-probe
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "rent probe ${{ inputs.tag }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" lvr-rent-probe:lvr-rent-probe
