@@ -1,12 +1,12 @@
 {
- "at": "2027-01-01 01:51:07",
+ "at": "2027-01-01 02:29:01",
  "req": [
   {
    "tag": "twse-ohlc",
    "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20270101&response=json",
    "status": 200,
    "len": 61,
-   "sec": 0.9,
+   "sec": 1.1,
    "rows": 0
   },
   {
@@ -14,7 +14,7 @@
    "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20270101&response=json",
    "status": 200,
    "len": 51,
-   "sec": 4.4,
+   "sec": 4.2,
    "rows": 0
   },
   {
@@ -22,7 +22,7 @@
    "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json",
    "status": 200,
    "len": 1557,
-   "sec": 4.7,
+   "sec": 4.2,
    "rows": 22
   },
   {
@@ -30,7 +30,7 @@
    "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json",
    "status": 200,
    "len": 2358,
-   "sec": 4.4,
+   "sec": 4.0,
    "fields": [
     "日期",
     "成交股數",
@@ -54,7 +54,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2027%2F01%2F01&id=&response=json",
    "status": 200,
    "len": 651,
-   "sec": 0.5,
+   "sec": 0.3,
    "rows": 0
   },
   {
@@ -70,7 +70,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2027%2F01%2F01&id=&response=json",
    "status": 200,
    "len": 209,
-   "sec": 2.3,
+   "sec": 2.2,
    "rows": 0
   },
   {
@@ -78,7 +78,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inxh?date=2027%2F01%2F01&id=&response=json",
    "status": 200,
    "len": 11504,
-   "sec": 3.2,
+   "sec": 3.8,
    "head": "<!DOCTYPE html><html lang=\"zh-Hant-tw\"><head><title>404 - 證券櫃檯買賣中心</title><meta charset=\"utf-8\"><meta na",
    "rows": 0
   },
@@ -87,7 +87,7 @@
    "url": "www.tpex.org.tw/web/stock/iNdex_info/inxh/Inx_result.php?l=zh-tw&d=116/01&o=json",
    "status": 200,
    "len": 209,
-   "sec": 2.4,
+   "sec": 2.3,
    "rows": 0
   },
   {
@@ -95,7 +95,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 1990,
-   "sec": 2.5,
+   "sec": 2.3,
    "fields": [
     "日期",
     "成交張數",
@@ -117,27 +117,9 @@
   {
    "tag": "tpex-ohlc-new",
    "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2026%2F12%2F01&id=&response=json",
-   "status": 0,
-   "len": 42,
-   "sec": 32.1,
-   "head": "TimeoutError: The read operation timed out",
-   "rows": 0
-  },
-  {
-   "tag": "tpex-ohlc-new2",
-   "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inxh?date=2026%2F12%2F01&id=&response=json",
-   "status": 200,
-   "len": 11504,
-   "sec": 8.7,
-   "head": "<!DOCTYPE html><html lang=\"zh-Hant-tw\"><head><title>404 - 證券櫃檯買賣中心</title><meta charset=\"utf-8\"><meta na",
-   "rows": 0
-  },
-  {
-   "tag": "tpex-ohlc-old",
-   "url": "www.tpex.org.tw/web/stock/iNdex_info/inxh/Inx_result.php?l=zh-tw&d=115/12&o=json",
    "status": 200,
    "len": 1505,
-   "sec": 2.5,
+   "sec": 8.0,
    "fields": [
     "日期",
     "開市",
@@ -160,8 +142,8 @@
    "tag": "yahoo-^IXIC-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=2y&interval=1d",
    "status": 200,
-   "len": 49939,
-   "sec": 0.1,
+   "len": 49944,
+   "sec": 0.2,
    "rows": 501,
    "last_ts": [
     "2026-12-29 09:30:00+00:00",
@@ -180,27 +162,27 @@
    "tag": "yahoo-^IXIC-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=10y&interval=1mo",
    "status": 200,
-   "len": 13507,
+   "len": 13512,
    "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-31 12:52:16+00:00"
+    "2026-12-31 13:29:32+00:00"
    ],
    "sample": [
     "2027-01-01",
     24691.88,
     24704.32,
-    24284.12,
-    24294.54
+    24283.2,
+    24338.6
    ]
   },
   {
    "tag": "yahoo-^SOX-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=2y&interval=1d",
    "status": 200,
-   "len": 47294,
+   "len": 47298,
    "sec": 1.6,
    "rows": 501,
    "last_ts": [
@@ -220,27 +202,27 @@
    "tag": "yahoo-^SOX-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=10y&interval=1mo",
    "status": 200,
-   "len": 12963,
+   "len": 12967,
    "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-31 12:52:20+00:00"
+    "2026-12-31 13:29:38+00:00"
    ],
    "sample": [
     "2027-01-01",
     9466.01,
     9479.74,
     9257.6,
-    9272.93
+    9283.11
    ]
   },
   {
    "tag": "yahoo-^GSPC-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=2y&interval=1d",
    "status": 200,
-   "len": 51903,
+   "len": 51907,
    "sec": 1.6,
    "rows": 501,
    "last_ts": [
@@ -260,27 +242,27 @@
    "tag": "yahoo-^GSPC-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EGSPC?range=10y&interval=1mo",
    "status": 200,
-   "len": 13864,
-   "sec": 1.7,
+   "len": 13866,
+   "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-31 12:52:25+00:00"
+    "2026-12-31 13:29:43+00:00"
    ],
    "sample": [
     "2027-01-01",
     7314.37,
     7322.6,
-    7219.27,
-    7220.8
+    7217.92,
+    7230.61
    ]
   },
   {
    "tag": "yahoo-^DJI-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=2y&interval=1d",
    "status": 200,
-   "len": 46805,
+   "len": 46796,
    "sec": 1.6,
    "rows": 501,
    "last_ts": [
@@ -300,20 +282,20 @@
    "tag": "yahoo-^DJI-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EDJI?range=10y&interval=1mo",
    "status": 200,
-   "len": 12631,
+   "len": 12636,
    "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-31 12:52:29+00:00"
+    "2026-12-31 13:29:46+00:00"
    ],
    "sample": [
     "2027-01-01",
     49843.87,
     49843.87,
-    49244.16,
-    49251.03
+    49236.86,
+    49306.09
    ]
   },
   {
@@ -341,7 +323,7 @@
    "url": "api.stock.naver.com/chart/domestic/index/KOSPI/day?startDateTime=202412020000&endDateTime=202701012359",
    "status": 200,
    "len": 83834,
-   "sec": 1.5,
+   "sec": 1.4,
    "keys": [
     "accumulatedTradingVolume",
     "closePrice",
@@ -367,7 +349,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10y&interval=1mo",
    "status": 200,
    "len": 13752,
-   "sec": 0.1,
+   "sec": 0.2,
    "rows": 121,
    "last_ts": [
     "2026-11-01 00:00:00+00:00",
@@ -387,7 +369,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EN225?range=2y&interval=1d",
    "status": 200,
    "len": 44933,
-   "sec": 1.6,
+   "sec": 1.7,
    "rows": 486,
    "last_ts": [
     "2026-12-28 09:00:00+00:00",
@@ -455,26 +437,26 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/TWD%3DX?range=10y&interval=1mo",
    "status": 200,
    "len": 13901,
-   "sec": 1.6,
+   "sec": 1.7,
    "rows": 121,
    "last_ts": [
     "2026-11-01 00:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-31 17:52:04+00:00"
+    "2026-12-31 18:29:02+00:00"
    ],
    "sample": [
     "2027-01-01",
     33.05,
     33.16,
     33.02,
-    33.12
+    33.11
    ]
   },
   {
    "tag": "yahoo-DX-Y.NYB-1d",
    "url": "query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?range=2y&interval=1d",
    "status": 200,
-   "len": 56781,
+   "len": 56776,
    "sec": 1.6,
    "skip": [
     "2026-11-08",
@@ -504,13 +486,13 @@
    "tag": "yahoo-DX-Y.NYB-1mo",
    "url": "query1.finance.yahoo.com/v8/finance/chart/DX-Y.NYB?range=10y&interval=1mo",
    "status": 200,
-   "len": 13529,
-   "sec": 1.6,
+   "len": 13530,
+   "sec": 1.7,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
     "2026-12-01 00:00:00+00:00",
-    "2026-12-31 12:42:41+00:00"
+    "2026-12-31 13:19:58+00:00"
    ],
    "sample": [
     "2027-01-01",
@@ -524,7 +506,7 @@
  "notes": [],
  "tpex_good": {
   "val": "new",
-  "ohlc": "old"
+  "ohlc": "new"
  },
  "n": {
   "twse": 44,
