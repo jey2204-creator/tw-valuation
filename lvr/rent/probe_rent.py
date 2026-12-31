@@ -144,7 +144,7 @@ def parse(text, tag, county):
         cnt["交易標的"][target] += 1
         cnt["建物型態"][typ[:12]] += 1
         grp = tgroup(typ)
-        has_bld = "建物" in target or "房地" in target
+        has_bld = "房屋" in target or "建物" in target or "房地" in target
         if not (grp and has_bld):
             continue
         cnt["住宅:主要用途"][use[:10]] += 1
