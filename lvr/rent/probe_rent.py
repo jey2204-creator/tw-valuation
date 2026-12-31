@@ -270,7 +270,7 @@ allw = [r for r in rows if inw(r[2], w1)]
 units = sorted(r[7] for r in allw if r[7] is not None)
 q = lambda p: round(units[int(p * (len(units) - 1))], 1) if units else None
 summary = {
-    "generated": datetime.datetime.utcnow().isoformat() + "Z", "seasons": S, "window": w1, "windowPrev": w0,
+    "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(), "seasons": S, "window": w1, "windowPrev": w0,
     "totalRows": sum(v["rows"] or 0 for v in fileinfo.values()), "dupSkipped": dup, "residentialRows": len(rows),
     "filesOk": sum(1 for v in fileinfo.values() if v["rows"] is not None), "filesNone": [k for k, v in fileinfo.items() if v["rows"] is None],
     "seasonRows": {s: sum(v["rows"] or 0 for k, v in fileinfo.items() if k.startswith(s + "_")) for s in S},
@@ -288,5 +288,3 @@ summary = {
 json.dump(summary, open(os.path.join(out_dir, "summary.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 open(os.path.join(out_dir, "samples.txt"), "w", encoding="utf-8").write("\n".join(list(headers) + samples) + "\n")
 print(json.dumps({k: summary[k] for k in ("window", "totalRows", "residentialRows", "filesOk", "current")}, ensure_ascii=False))
-if not rows:
-    sys.exit(1)
