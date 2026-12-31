@@ -237,7 +237,7 @@
  "tpex_base": "https://www.tpex.org.tw/openapi/v1",
  "tpex_flat": {
   "path": "/tpex_margin_trading_margin_mark",
-  "err": "The read operation timed out"
+  "err": "<urlopen error _ssl.c:994: The handshake operation timed out>"
  },
  "tpex_stop": {
   "path": "/tpex_margin_trading_term",
