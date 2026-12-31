@@ -1,0 +1,51 @@
+name: 全台總覽 租金面板 抓租賃實價登錄並彙總
+run-name: lvr rent fetch ${{ inputs.tag }}
+# 全台總覽頁「租金」面板專用。只輸出彙總(rent_agg.json)，覆蓋到獨立分支 lvr-data-rent(單一 commit，不動 main)。手動或由排程的 Claude 觸發。
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "識別字"
+        required: false
+        default: "manual"
+      codes:
+        description: "只抓這些縣市代碼(逗號分隔，測試用;空白=全台 22 縣市)"
+        required: false
+        default: ""
+      seasons:
+        description: "每季檔抓幾季"
+        required: false
+        default: "13"
+permissions:
+  contents: write
+concurrency:
+  group: lvr-fetch-rent
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 抓租賃檔並彙總
+        env:
+          LVR_CODES: ${{ inputs.codes }}
+          LVR_SEASONS: ${{ inputs.seasons }}
+        run: python lvr/fetch_lvr_rent.py out
+      - name: 覆蓋資料分支
+        run: |
+          B=lvr-data-rent
+          if [ -n "${{ inputs.codes }}" ]; then B=lvr-data-rent-test; fi
+          cd out
+          gzip -9 -n rent_agg.json
+          echo '${{ inputs.tag }}' > tag.txt
+          ls -la
+          git init -q -b $B
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "lvr rent data ${{ inputs.tag }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" $B:$B
