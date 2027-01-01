@@ -283,7 +283,7 @@
  },
  "tpex_stop": {
   "path": "/tpex_margin_trading_term",
-  "rows": 9,
+  "rows": 3,
   "keys": [
    "Date",
    "SecuritiesCompanyCode",
@@ -293,36 +293,28 @@
    "Reason"
   ],
   "first": {
-   "Date": "1151231",
-   "SecuritiesCompanyCode": "00950B",
-   "CompanyName": "凱基A級公司債",
-   "ShortSaleSuspensionStartDate": "1151228",
-   "ShortSaleSuspensionEndDate": "1151231",
+   "Date": "1160101",
+   "SecuritiesCompanyCode": "5483",
+   "CompanyName": "中美晶",
+   "ShortSaleSuspensionStartDate": "1151229",
+   "ShortSaleSuspensionEndDate": "1160104",
    "Reason": ""
   },
   "sample": [
    {
-    "Date": "1151231",
-    "SecuritiesCompanyCode": "00959B",
-    "CompanyName": "大華投等美債15Y+",
-    "ShortSaleSuspensionStartDate": "1151228",
-    "ShortSaleSuspensionEndDate": "1151231",
+    "Date": "1160101",
+    "SecuritiesCompanyCode": "5536",
+    "CompanyName": "聖暉*",
+    "ShortSaleSuspensionStartDate": "1160105",
+    "ShortSaleSuspensionEndDate": "1160108",
     "Reason": ""
    },
    {
-    "Date": "1151231",
-    "SecuritiesCompanyCode": "00966B",
-    "CompanyName": "統一ESG投等債15+",
-    "ShortSaleSuspensionStartDate": "1151228",
-    "ShortSaleSuspensionEndDate": "1151231",
-    "Reason": ""
-   },
-   {
-    "Date": "1151231",
-    "SecuritiesCompanyCode": "00983B",
-    "CompanyName": "大華優利美公債20",
-    "ShortSaleSuspensionStartDate": "1151228",
-    "ShortSaleSuspensionEndDate": "1151231",
+    "Date": "1160101",
+    "SecuritiesCompanyCode": "6561",
+    "CompanyName": "是方",
+    "ShortSaleSuspensionStartDate": "1151230",
+    "ShortSaleSuspensionEndDate": "1160105",
     "Reason": ""
    }
   ]
@@ -348,7 +340,7 @@
    "B": 0,
    "L": 1742
   },
-  "stop": 19,
+  "stop": 13,
   "N": 139
  }
 }
