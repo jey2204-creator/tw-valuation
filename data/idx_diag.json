@@ -1,12 +1,12 @@
 {
- "at": "2027-01-02 00:30:48",
+ "at": "2027-01-02 01:12:30",
  "req": [
   {
    "tag": "twse-ohlc",
    "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20270101&response=json",
    "status": 200,
    "len": 61,
-   "sec": 0.6,
+   "sec": 0.9,
    "rows": 0
   },
   {
@@ -14,7 +14,7 @@
    "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20270101&response=json",
    "status": 200,
    "len": 51,
-   "sec": 3.8,
+   "sec": 4.2,
    "rows": 0
   },
   {
@@ -22,7 +22,7 @@
    "url": "www.twse.com.tw/rwd/zh/TAIEX/MI_5MINS_HIST?date=20261201&response=json",
    "status": 200,
    "len": 1557,
-   "sec": 3.6,
+   "sec": 4.2,
    "rows": 22
   },
   {
@@ -30,7 +30,7 @@
    "url": "www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date=20261201&response=json",
    "status": 200,
    "len": 2358,
-   "sec": 3.6,
+   "sec": 4.2,
    "fields": [
     "日期",
     "成交股數",
@@ -52,9 +52,9 @@
   {
    "tag": "tpex-val-new",
    "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2027%2F01%2F01&id=&response=json",
-   "status": 525,
-   "len": 1236,
-   "sec": 13.9,
+   "status": 200,
+   "len": 651,
+   "sec": 0.3,
    "rows": 0
   },
   {
@@ -62,7 +62,7 @@
    "url": "www.tpex.org.tw/web/stock/aftertrading/daily_trading_index/st41_result.php?l=zh-tw&d=116/01&o=json",
    "status": 200,
    "len": 651,
-   "sec": 5.0,
+   "sec": 2.7,
    "rows": 0
   },
   {
@@ -70,7 +70,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inx?date=2027%2F01%2F01&id=&response=json",
    "status": 200,
    "len": 209,
-   "sec": 2.2,
+   "sec": 3.0,
    "rows": 0
   },
   {
@@ -78,7 +78,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/indexInfo/inxh?date=2027%2F01%2F01&id=&response=json",
    "status": 200,
    "len": 11504,
-   "sec": 10.7,
+   "sec": 3.6,
    "head": "<!DOCTYPE html><html lang=\"zh-Hant-tw\"><head><title>404 - 證券櫃檯買賣中心</title><meta charset=\"utf-8\"><meta na",
    "rows": 0
   },
@@ -87,7 +87,7 @@
    "url": "www.tpex.org.tw/web/stock/iNdex_info/inxh/Inx_result.php?l=zh-tw&d=116/01&o=json",
    "status": 200,
    "len": 209,
-   "sec": 14.7,
+   "sec": 2.2,
    "rows": 0
   },
   {
@@ -95,7 +95,7 @@
    "url": "www.tpex.org.tw/www/zh-tw/afterTrading/tradingIndex?date=2026%2F12%2F01&id=&response=json",
    "status": 200,
    "len": 1990,
-   "sec": 2.5,
+   "sec": 2.3,
    "fields": [
     "日期",
     "成交張數",
@@ -143,7 +143,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EIXIC?range=2y&interval=1d",
    "status": 200,
    "len": 49846,
-   "sec": 0.2,
+   "sec": 0.1,
    "rows": 501,
    "last_ts": [
     "2026-12-29 09:30:00+00:00",
@@ -203,7 +203,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=10y&interval=1mo",
    "status": 200,
    "len": 12960,
-   "sec": 1.5,
+   "sec": 1.6,
    "rows": 121,
    "last_ts": [
     "2026-10-31 23:00:00+00:00",
@@ -323,7 +323,7 @@
    "url": "api.stock.naver.com/chart/domestic/index/KOSPI/day?startDateTime=202412030000&endDateTime=202701022359",
    "status": 200,
    "len": 83668,
-   "sec": 1.0,
+   "sec": 1.4,
    "keys": [
     "accumulatedTradingVolume",
     "closePrice",
@@ -349,7 +349,7 @@
    "url": "query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=10y&interval=1mo",
    "status": 200,
    "len": 13746,
-   "sec": 0.5,
+   "sec": 0.1,
    "rows": 121,
    "last_ts": [
     "2026-11-01 00:00:00+00:00",
