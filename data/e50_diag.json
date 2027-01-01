@@ -1,11 +1,11 @@
 {
- "at": "2027-01-01 22:53",
+ "at": "2027-01-02 00:30",
  "ok": true,
  "tries": [
   {
    "src": "moneydj",
    "status": 200,
-   "len": 64500,
+   "len": 64499,
    "head": " <!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"> <html xmlns=\"http://www.w3.org/1999/xhtml\" > <meta HTTP-EQUIV=\"C",
    "n": 50,
    "ok": true,
