@@ -1,16 +1,12 @@
 {
  "errors": [
-  "4426: 下載失敗: 不是 PDF",
-  "8908: 下載失敗: 沒有連結",
-  "8916: 下載失敗: 沒有連結"
+  "4426: 下載失敗: 不是 PDF"
  ],
  "index": 1963,
- "todo": 17,
- "done_this_run": 14,
- "bad_this_run": {
-  "掃描檔 (沒有文字)": 1
- },
- "total_ok": 1752,
+ "todo": 3,
+ "done_this_run": 2,
+ "bad_this_run": {},
+ "total_ok": 1754,
  "total_fail": 208,
- "left": 3
+ "left": 1
 }
