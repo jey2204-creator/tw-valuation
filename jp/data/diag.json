@@ -1,5 +1,5 @@
 {
- "asof": "2027-01-01 05:36 JST",
+ "asof": "2027-01-02 02:35 JST",
  "errors": [],
  "stocks": {
   "8035": {
@@ -1006,16 +1006,16 @@
   }
  },
  "tdnet": {
-  "days_scanned": 2,
+  "days_scanned": 1,
   "rows": 0,
   "new_records": 0,
   "backfill": false
  },
  "fx_src": {
-  "usdtwd": 33.11600112915039,
-  "usdjpy": 162.93099975585938
+  "usdtwd": 33.06679916381836,
+  "usdjpy": 162.5500030517578
  },
- "fx_jpytwd": 0.20325,
+ "fx_jpytwd": 0.20343,
  "rs_x20": {
   "8035": 8,
   "6857": 8,
