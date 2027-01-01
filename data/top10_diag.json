@@ -1,32 +1,16 @@
 {
  "errors": [
   "4426: 下載失敗: 不是 PDF",
-  "8034: 下載失敗: 沒有連結",
-  "8066: 下載失敗: 沒有連結",
-  "8201: 下載失敗: 沒有連結",
-  "8215: 下載失敗: 沒有連結",
-  "8222: 下載失敗: 沒有連結",
-  "8341: 下載失敗: 沒有連結",
-  "8906: 下載失敗: 沒有連結",
   "8908: 下載失敗: 沒有連結",
-  "8916: 下載失敗: 沒有連結",
-  "8917: 下載失敗: 沒有連結",
-  "8921: 下載失敗: 沒有連結",
-  "8924: 下載失敗: 沒有連結",
-  "8926: 下載失敗: <urlopen error [Errno -2] Name or service not known>",
-  "9919: 下載失敗: <urlopen error [Errno -2] Name or service not known>",
-  "9928: 下載失敗: <urlopen error [Errno -2] Name or service not known>",
-  "9935: 下載失敗: <urlopen error [Errno -2] Name or service not known>"
+  "8916: 下載失敗: 沒有連結"
  ],
  "index": 1963,
- "todo": 109,
- "done_this_run": 92,
+ "todo": 17,
+ "done_this_run": 14,
  "bad_this_run": {
-  "抽不到表格": 1,
-  "姓名欄抽不到": 6,
-  "掃描檔 (沒有文字)": 3
+  "掃描檔 (沒有文字)": 1
  },
- "total_ok": 1739,
- "total_fail": 207,
- "left": 17
+ "total_ok": 1752,
+ "total_fail": 208,
+ "left": 3
 }
